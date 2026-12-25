@@ -1,0 +1,51 @@
+/* Inline wordmark and controls keep the terminal's original proportions. */
+:root { --red:#eea81a; }
+#restart {display:flex;align-items:center;gap:8px;white-space:nowrap}
+#restart img {display:block;width:32px;height:32px;object-fit:cover;border-radius:8px}
+#restart strong {font:750 20px/1 Inter,Arial,sans-serif;letter-spacing:-1.15px}
+#restart:hover:enabled,#author:hover:enabled,#inscription:hover:enabled{color:#84550d}
+#banner .identity h1 svg {display:block;width:100%;height:auto;overflow:visible}
+#banner .tagline {flex-basis:100%;font:620 clamp(17px,2.27cqw,31px)/1.22 Inter,Arial,sans-serif;letter-spacing:-.053em;margin:0 0 10px}
+#banner .spec h2 {font:450 clamp(12px,1.1cqw,15px)/1.5 'Geist Mono',monospace;letter-spacing:-.045em}
+#banner .spec {align-items:center;column-gap:1em}
+#banner .spec #author {color:#555;min-height:30px;font-size:clamp(11px,1.025cqw,14px)}
+#banner .spec #author:hover {color:#84550d}
+#banner .spec #author::before {content:'·';margin-right:1em}
+.compact #banner .spec .tagline {display:none}
+#intro:not(.compact) #bird{align-self:center}
+#intro:not(.compact) #banner .poster{overflow:visible}
+#intro:not(.compact) #banner{overflow:clip}
+#info h3 {font:700 1.15rem/1.4 Inter,sans-serif;letter-spacing:-.04em;margin-top:1.3rem}
+#inscription svg {flex-shrink:0}
+#info .receipt-status {margin-top:8px;line-height:1.6}
+@media (max-width:850px){
+ #banner .spec #author::before {content:none}
+ #banner .spec {display:flex;flex-direction:column;align-items:flex-start}
+ #banner .tagline {font-size:18px}
+ #restart strong {font-size:17px}
+ #restart img {width:27px;height:27px}
+}
+@media (max-width:640px){
+ #restart {gap:4px;margin-right:5px}
+ #restart strong {display:none}
+ #banner .spec {align-items:center;gap:0}
+ #banner .spec .tagline {font-size:clamp(15px,4.3vw,20px);margin:0 0 6px}
+ #banner .spec #author {font-size:11px;min-height:24px}
+ #banner .spec h2 {font-size:12px}
+ #banner .identity h1 {min-width:0}
+}
+@media (max-height:700px) and (max-width:640px) {
+ #banner .spec {align-items:flex-start}
+ #banner .spec .tagline {font-size:14px}
+}
+
+
+@media (max-width:850px) {
+  #banner .spec {flex-wrap:nowrap;}
+  #banner .spec .tagline {flex:none}
+}
+@media (max-width:640px) {
+  #banner .spec {width:100%;text-align:center}
+  #banner .spec #author {margin:0}
+}
+@media (max-height:700px) and (max-width:640px) {#banner .spec{text-align:left}}

@@ -1,4 +1,5 @@
 """Offline-only BAWK inscription server, Python 3.9+."""
+import chewmod
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit
@@ -10,7 +11,7 @@ types=json.loads((base/'content-types.json').read_bytes())
 routes=json.loads((base/'routes.json').read_bytes())
 parser=argparse.ArgumentParser()
 parser.add_argument('--open',action='store_true')
-parser.add_argument('--port',type=int,default=4380)
+parser.add_argument('--port',type=int,default=4386)
 args=parser.parse_args()
 home='http://127.0.0.1:'+str(args.port)+'/'
 class Local(BaseHTTPRequestHandler):
@@ -30,15 +31,19 @@ class Local(BaseHTTPRequestHandler):
  def do_GET(self):
   if self.headers.get('Host') not in ['127.0.0.1:'+str(args.port),'localhost:'+str(args.port)]:return self.send_error(403)
   key=urlsplit(self.path).path
-  if key=='/__status':return self.send(json.dumps({'project':'BAWK','entry':routes['entry'],'content':len(types)}).encode(),'application/json')
+  if key=='/__status':return self.send(json.dumps({'project':'ChewMod','entry':routes['entry'],'content':len(types)}).encode(),'application/json')
   if key=='/favicon.ico':
    self.send_response(204);self.end_headers();return
+  if key.startswith('/chewmod/') and key[9:] in chewmod.PUBLIC:
+   return self.send((chewmod.WEB/key[9:]).read_bytes(),chewmod.PUBLIC[key[9:]])
   if key in ('/','/index.html','/directory.html'):
-   return self.send((site/('directory.html' if key=='/directory.html' else 'index.html')).read_bytes(),'text/html; charset=utf-8')
+   return self.send((chewmod.directory() if key=='/directory.html' else chewmod.source(chewmod.ENTRY)).encode(),'text/html; charset=utf-8')
   if key=='/archive' or key=='/flock':
    self.send_response(302);self.send_header('Location','/content/'+routes[key[1:]]);self.end_headers();return
   match=re.fullmatch('/(content|r/undelegated-content)/([0-9a-f]{64}i[0-9]+)',key)
   if match and match[2] in types:
+   if match[1]=='content' and (match[2] in chewmod.OVERRIDES or types[match[2]].startswith('text/html')):
+    return self.send(chewmod.source(match[2]).encode(),types[match[2]])
    path=site/match[1]/match[2]
    if path.is_file():return self.send(path.read_bytes(),types[match[2]] if match[1]=='content' else 'application/octet-stream',True)
   self.send_error(404)
@@ -47,10 +52,10 @@ class Server(ThreadingHTTPServer):
 try:server=Server(('127.0.0.1',args.port),Local)
 except OSError:
  with urlopen(home+'__status',timeout=3) as res:
-  if json.load(res).get('entry')!=routes['entry']:raise
+  if json.load(res).get('project')!='ChewMod':raise
  if args.open:webbrowser.open(home)
  sys.exit(0)
-print('BAWK | '+home+' | Ctrl+C to stop',flush=True)
+print('ChewMod | '+home+' | Ctrl+C to stop',flush=True)
 if args.open:webbrowser.open(home)
 try:server.serve_forever()
 except KeyboardInterrupt:pass
