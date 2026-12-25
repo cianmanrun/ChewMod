@@ -969,7 +969,7 @@ var Bawk = (() => {
       O,
       R = parseInt(f0[t[0]].slice(1), 16),
       r = (255 << 24) | ((R & 255) << 16) | (R & 65280) | (R >>> 16);
-    function P(c, U = -0.255, g = 0, M = 0.058, L = 0, f = 0, peek = false) {
+    function P(c, U = -0.255, g = 0, M = 0.058, L = 0, f = 0, peek = false, gaze = null) {
       let F = g * c,
         Y = s(0.6, c / 620);
       S?.length !== c * c &&
@@ -989,6 +989,9 @@ var Bawk = (() => {
         Q = o(M),
         J = ([W, _, G]) =>
           0.27 * (V * W + X * G) + 0.55 * _ + 0.795 * (V * G - X * W);
+      // Rigid head pitch, fading along the neck so its base stays anchored.
+      const pitch = gaze ? .215 * gaze.headY : 0;
+      const cp = i(pitch), sp = o(pitch);
       for (let W of d) {
         let [_, G, n] = W.p,
           a =
@@ -997,6 +1000,21 @@ var Bawk = (() => {
               : G -
                 f *
                   (W.part === "jaw" ? 0.066 : W.part === "wattle" ? 0.108 : 0);
+        if (peek && gaze) {
+          if (W.glint) {
+            // The highlight travels along the slanted face of the eye.
+            const farEye = W.glint < 0 && U < -.48;
+            const drift = (gaze.eyeX < 0 ? .048 : .093)*gaze.eyeX
+              + (farEye ? p(.073,(-U-.48)*.37) : 0);
+            _ += drift;
+            n -= W.glint * .49 * drift;
+            a -= .025*gaze.eyeY*(1-.91*L);
+          }
+          const weight = W.neck ? s(0,p(1,1+G*.8)) : 1;
+          const before = a;
+          a += weight*((cp-1)*(before+.18)-sp*n);
+          n += weight*(sp*(before+.18)+(cp-1)*n);
+        }
         (W.x = c * (0.5 + 0.305 * (Z * (V * _ + X * n) - Q * a))),
           (W.y =
             c * (0.503 - 0.018 * f - 0.305 * (Q * (V * _ + X * n) + Z * a))),

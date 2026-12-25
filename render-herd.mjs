@@ -31,6 +31,16 @@ for (const [idx,traits] of items.entries()) {
   const turn=draw(40,Math.PI*.55);
   assert.equal(turn.length,6400);
 }
+// Exercise the interactive pose without modifying the gallery projection.
+const cover = renderer.bird(items[0],true);
+const paint = (peek,x,y,tx=0,ty=0) => Buffer.from(cover(256,-.42,0,.115,0,0,peek,
+  {eyeX:x,eyeY:y,headX:tx,headY:ty}));
+const still = paint(true,0,0);
+assert.notDeepEqual(paint(true,1,0),still);
+assert.notDeepEqual(paint(true,0,1),still);
+assert.notDeepEqual(paint(true,0,0,0,.8),still);
+assert.deepEqual(paint(true,0,0),still);
+assert.deepEqual(paint(false,1,1,.5,1),paint(false,0,0));
 assert.equal(codes.size,1000);
 assert.equal(portraits.size,1000);
 console.log('Distinct trait sets:', codes.size, 'Unique rendered portraits:', portraits.size);

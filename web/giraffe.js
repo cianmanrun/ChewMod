@@ -91,7 +91,9 @@ function sculptGiraffe(traits, {form, add, face, coat, ink, vertices}) {
     form(ink,12,[[.253,.155,.042,x,.724],[.275,.219,.065,x,.727],
       [.393,.22,.062,x,.728],[.422,.16,.035,x,.719]],.84,'eye');
     if(!glasses||[2,5,8,10].includes(glasses)){
+      const lightStart=vertices.length;
       form(cream,8,[[.301,.063,.019,x-.026,.81+.012*side],[.382,.067,.019,x-.026,.81+.012*side]],.7,'eye');
+      for(let j=lightStart;j<vertices.length;j++) vertices[j].glint=side;
     }
   }
   // A wide upper muzzle, separate chewing jaw and a stem anchored in the mouth.

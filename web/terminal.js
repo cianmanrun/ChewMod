@@ -201,7 +201,7 @@ main .herd-logo.wordmark:after{content:"_"}
       } catch {}
     }
   });
-  window.TerminalModel = {...Brains.genesis};
+  window.TerminalModel = {...Brains.advanced};
   window.TerminalArchive = Array.from(document.querySelectorAll("#reader article, #reader section"), node => {
     const chapter = node.closest("article");
     return {
@@ -371,11 +371,62 @@ main .herd-logo.wordmark:after{content:"_"}
       a = n.getContext("2d"),
       { sin: o, cos: s, max: i, min: l, PI: c } = Math;
     let h = Bawk.bird(Re, !0);
-    function q(r, S, v, H, k) {
+    const onCover = () => e.matches('#terminal:not([hidden]):not(.stage) #intro:not(.compact) #bird');
+    const gaze = {headX:0,headY:0,eyeX:0,eyeY:0};
+    let pointer=null, frame=0;
+    function scheduleGaze(){
+      if (!frame) frame=requestAnimationFrame(()=>{ frame=0; f(); });
+    }
+    function releaseGaze(){
+      if (!pointer) return;
+      pointer=null;
+      scheduleGaze();
+    }
+    window.addEventListener('pointermove',event=>{
+      if (event.pointerType==='touch' || L.matches || !onCover() || document.querySelector('dialog[open]')) {
+        releaseGaze();
+        return;
+      }
+      pointer={x:event.clientX,y:event.clientY};
+      scheduleGaze();
+    },{passive:true});
+    document.documentElement.addEventListener('pointerleave',releaseGaze);
+    window.addEventListener('blur',releaseGaze);
+    document.addEventListener('pointercancel',releaseGaze);
+    document.addEventListener('visibilitychange',releaseGaze);
+    document.addEventListener('click',releaseGaze);
+    function follow(peek,elapsed){
+      if (!peek || L.matches) {
+        pointer=null;
+        for (const key in gaze) gaze[key]=0;
+        return false;
+      }
+      let horizontal=0,vertical=0,lookX=0;
+      if (pointer) {
+        const rect=e.getBoundingClientRect();
+        horizontal=Math.tanh(((pointer.x-rect.left)/rect.width-.38)*2.6);
+        vertical=Math.tanh(((pointer.y-rect.top)/rect.height-.415)*2.65);
+        lookX=.19+.455*horizontal;
+      }
+      let moving=false;
+      function approach(key,goal,lag){
+        const gap=goal-gaze[key];
+        if(Math.abs(gap)<.0015) gaze[key]=goal;
+        else {
+          gaze[key]+=gap*(1-Math.exp(-elapsed/lag));
+          moving=true;
+        }
+      }
+      approach('eyeX',horizontal,58);
+      approach('eyeY',vertical,58);
+      approach('headX',lookX,145);
+      approach('headY',vertical,145);
+      return moving;
+    }
+    function q(r, S, v, H, k, peek) {
       const b = n.width;
-      const peek = e.matches('#terminal:not(.stage) #intro:not(.compact) #bird');
-      const angle = peek ? -.42 + .105*Math.sin(r+.29) : r;
-      a.putImageData(new ImageData(h(b, angle, peek ? 0 : k, S, v, H, peek), b, b), 0, 0);
+      const angle = peek ? -.42 + gaze.headX + .105*Math.sin(r+.29) : r;
+      a.putImageData(new ImageData(h(b, angle, peek ? 0 : k, S, v, H, peek, peek ? gaze : null), b, b), 0, 0);
     }
     const L = matchMedia("(prefers-reduced-motion: reduce)"),
       O = document.getElementById("status");
@@ -396,6 +447,8 @@ main .herd-logo.wordmark:after{content:"_"}
         b = l(820, Math.ceil(e.offsetWidth * 2.4));
       n.width !== b && (n.width = n.height = b);
       const W = l(80, r - F);
+      const peek = onCover();
+      const tracking = follow(peek, W);
       (F = r),
         (B = L.matches ? 0 : v ? l(1, B + W / 1350) : i(0, B - W / 620)),
         (T = L.matches
@@ -411,8 +464,9 @@ main .herd-logo.wordmark:after{content:"_"}
           !L.matches && j && j.t <= x
             ? j.a * o(c * Math.sqrt((x - j.t) / j.len))
             : 0;
-      q(I + T + H * H * (w - I), 0.115 + o(H * c) * 0.105 + Z * 0.04, k, Z, B),
-        L.matches ||
+      q(I + T + H * H * (w - I), 0.115 + o(H * c) * 0.105 + Z * 0.04, k, Z, B, peek);
+      if (tracking) scheduleGaze();
+      else L.matches ||
           (g = setTimeout(
             f,
             G.length
