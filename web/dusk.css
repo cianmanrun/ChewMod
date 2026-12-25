@@ -277,3 +277,119 @@ body>header:has(#controls[hidden]) .socialX{margin-left:auto}
  #intro .typeWord.typingOnce,#intro .tagline.typingOnce,#intro .typeWord.typed,#intro .tagline.typed{animation:none}
 }
 @keyframes revealFallback{from{visibility:hidden}to{visibility:visible}}
+
+/* Terminal scene — the transcript and character view share the live canvas. */
+body:has(#terminal:not([hidden]):is(.stage,:has(.compact))){background-size:cover;background-position:center}
+#terminal #companion{overflow:clip;container-type:size;position:relative;pointer-events:none}
+#terminal #companion #bird{display:block;position:absolute;width:min(110cqw,123cqh);height:auto;aspect-ratio:1;right:0;top:50%;margin:0;transform:translate(8%,-50%);pointer-events:auto}
+#terminal #companion #bird canvas{display:block;position:static;animation:none;width:100%;height:auto}
+#terminal #companion #bird:focus-visible{outline:2px dashed var(--mint);outline-offset:-12px;border-radius:50%}
+#terminal:not(.stage):has(.compact){
+  --pad:clamp(20px,2vw,38px);
+  margin-right:43vw;max-width:1040px
+}
+#terminal:not(.stage) #companion{position:fixed;inset:12% 0 8% auto;width:43vw}
+#terminal:not(.stage) #sessionBar{gap:14px}
+#terminal:not(.stage) #fresh,#terminal.stage #fresh{background:#e6e8eb;color:var(--ink);border-radius:9px;padding:7px 12px}
+#terminal #fresh:enabled:hover{background:var(--mint)}
+#terminal:not(.stage) #intro.compact .poster{justify-content:space-between}
+#terminal:not(.stage) #intro.compact .stats{margin:0;width:clamp(147px,15vw,216px)}
+#terminal:not(.stage) #intro.compact h1{width:auto}
+#terminal:not(.stage) #intro.compact .identity{gap:clamp(10px,1.6vw,26px)}
+#terminal:not(.stage) #intro.compact .spec{margin:0}
+#terminal:not(.stage) #intro.compact .brainSelector{margin:0;gap:4px}
+#terminal:not(.stage) #log .turn{grid-template-columns:74px minmax(0,1fr);padding-block:20px;border-bottom:1px solid #e0e1e3}
+#terminal:not(.stage) #log .turn p{line-height:1.65}
+#terminal:not(.stage) #log .turn b{font-weight:600}
+#terminal:not(.stage) #log .tools button{font-size:12px;min-height:28px}
+#terminal:not(.stage):has(.compact) .composer{padding-top:10px}
+#terminal.stage{--pad:0px;margin:14px 0 16px;background:transparent;border-radius:0}
+#terminal.stage #banner .poster{margin:0;overflow:visible;padding-inline:calc(var(--edge) + 22px);isolation:isolate}
+#terminal.stage #banner .poster::before{content:"";position:absolute;inset:0 var(--edge);grid-area:1/1/3/-1;margin-inline:calc(-1 * var(--edge) - 22px);background:var(--paper);border-radius:18px;z-index:-1}
+#terminal.stage #banner .poster::after{display:none}
+#terminal.stage #companion{grid-area:3/1/4/-1;align-self:stretch;margin-inline:calc(-1 * var(--edge) - 22px)}
+#terminal.stage #companion #bird{width:min(89cqw,136cqh);top:52%}
+#terminal.stage .boot,#terminal.stage .composer,#terminal.stage #log{width:var(--dock);margin-inline:auto;background:var(--paper);padding:16px 22px 0;border-radius:20px;flex-shrink:0}
+#terminal.stage .boot{padding-bottom:14px;border:0;gap:22px}
+#terminal.stage .composer{margin-bottom:0;padding-top:14px;margin-top:10px;padding-bottom:3px}
+#terminal.stage #log{padding:0;margin-block:0;height:auto;max-height:24dvh;font:500 clamp(17px,1.65vw,23px)/1.4 var(--mono);text-align:left;letter-spacing:-.025em}
+#terminal.stage #log .turn{padding:20px 24px}
+#terminal.stage #stageVoices button{border-radius:8px}
+#terminal.stage #stageVoices button[aria-pressed=true]:not(#stageMute){text-decoration:none;background:var(--mint)}
+#terminal.stage #session{margin-top:6px;white-space:nowrap}
+#terminal.stage #banner .identity h1{width:max-content}
+@media(min-width:851px) and (max-width:1110px){
+ #terminal:not(.stage) #intro.compact .identity{flex-direction:column;align-items:flex-start;gap:4px}
+ #terminal:not(.stage) #intro.compact #brainHint{display:none}
+}
+@media(max-width:850px){
+ #terminal:not(.stage):has(.compact){--pad:16px;--peek:clamp(104px,21dvh,190px);margin-right:var(--edge);margin-top:var(--peek)}
+ #terminal:not(.stage) #companion{inset:auto 0 auto auto;top:82px;width:100%;height:var(--peek)}
+ #terminal:not(.stage) #companion #bird{width:min(78vw,129cqh);top:52%}
+ #terminal:not(.stage) #intro.compact .identity{gap:4px}
+ #terminal:not(.stage) #intro.compact .stats{width:clamp(106px,30vw,160px)}
+ #terminal:not(.stage) #log .turn{padding-block:12px}
+ #terminal.stage .boot{gap:10px}
+}
+@media(max-width:760px){
+ #terminal:not(.stage) #companion{top:67px}
+}
+@media(max-width:1050px){
+ #terminal.stage .boot{flex-wrap:wrap;row-gap:6px}
+}
+@media(max-width:670px){
+ #terminal.stage #banner .poster{padding-inline:calc(var(--edge) + 14px)}
+ #terminal.stage #banner .poster::before,#terminal.stage #companion{margin-inline:calc(-1 * var(--edge) - 14px)}
+ #terminal.stage #session{margin-top:0}
+ #terminal.stage .boot,#terminal.stage .composer,#terminal.stage #log .turn{padding:12px 14px}
+ #terminal.stage .composer{padding-bottom:3px}
+ #terminal.stage #log{font-size:16px;max-height:21dvh}
+ #terminal.stage #companion #bird{width:min(108cqw,132cqh)}
+ #terminal:not(.stage) #intro.compact .poster{height:88px}
+ #terminal #fresh{min-height:34px;height:34px}
+}
+@media(max-width:383px){
+ #terminal:not(.stage) #intro.compact .brainSelector{flex-direction:row}
+ #terminal:not(.stage) #intro.compact .brainSelector button{padding:7px 5px;font-size:10px}
+ #terminal:not(.stage):has(.compact){--pad:12px}
+ #terminal.stage #fresh{padding-inline:6px}
+ #terminal.stage #banner .poster{column-gap:4px}
+ #terminal.stage #stageVoices button{padding-inline:3px}
+ #terminal.stage #session{margin-left:70px}
+}
+@media(max-height:600px){
+ #terminal:not(.stage):has(.compact){--peek:clamp(62px,15dvh,86px)}
+ #terminal.stage #scroll{overflow-y:auto;min-height:0}
+ #terminal.stage #banner .poster{min-height:104px}
+ #terminal.stage #log .turn{padding-block:9px}
+ #terminal.stage .composer{padding-block:6px;margin-top:6px}
+ #terminal.stage{margin-block:6px}
+
+ #terminal:not(.stage):has(.compact) .composer{padding-top:1px}
+ #terminal:not(.stage) #log .turn{padding-block:8px}
+ #terminal.stage #log{max-height:20dvh}
+ #terminal.stage .boot{padding-block:6px}
+ #terminal:not(.stage) #intro.compact .poster{height:68px}
+ #terminal:not(.stage) #intro.compact #brainHint{display:none}
+}
+@media(max-height:540px) and (min-width:690px){
+ #terminal:not(.stage):has(.compact){margin:6px 34vw 6px var(--edge);--pad:14px}
+ #terminal:not(.stage) #companion{inset:18% 0 0 auto;height:auto;width:34vw}
+ #terminal:not(.stage) #intro.compact .identity{flex-direction:column;align-items:flex-start;gap:3px}
+ #terminal:not(.stage) #intro.compact .poster{height:74px}
+ #terminal.stage{margin-right:33vw;--dock:calc(100% - 2 * var(--edge))}
+ #terminal.stage #banner .poster{grid-template-columns:auto 1fr auto auto auto;column-gap:5px;grid-template-rows:34px 34px minmax(0,1fr);padding-inline:calc(var(--edge) + 12px);min-height:70px;container-type:normal}
+ #terminal.stage #banner .poster::before{margin-inline:calc(-1 * var(--edge) - 12px)}
+ #terminal.stage #companion{position:fixed;inset:18% 0 0 auto;width:33vw;margin:0;grid-area:auto}
+ #terminal.stage #companion #bird,#terminal:not(.stage) #companion #bird{width:min(110cqw,116cqh)}
+ #terminal.stage #stageVoices button{padding-inline:3px}
+ #terminal.stage #fresh{padding-inline:6px}
+ #terminal.stage .poster .stats{min-width:0;font-size:9px;max-width:138px}
+ #terminal.stage #log{max-height:29dvh}
+ #terminal.stage .keys{display:flex;min-height:24px}
+ #terminal.stage .keys button{min-height:24px}
+ #terminal.stage .boot{padding:8px 12px;gap:4px 12px;flex-wrap:wrap}
+ #terminal.stage .boot #checks{min-width:146px}
+ #terminal.stage .boot #load{height:36px;width:190px;font-size:12px;gap:5px}
+ #terminal.stage .boot #gemmaTerms{line-height:1.4}
+}

@@ -371,7 +371,7 @@ main .herd-logo.wordmark:after{content:"_"}
       a = n.getContext("2d"),
       { sin: o, cos: s, max: i, min: l, PI: c } = Math;
     let h = Bawk.bird(Re, !0);
-    const onCover = () => e.matches('#terminal:not([hidden]):not(.stage) #intro:not(.compact) #bird');
+    const inTerminal = () => e.matches('#terminal:not([hidden]) #bird');
     const gaze = {headX:0,headY:0,eyeX:0,eyeY:0};
     let pointer=null, frame=0;
     function scheduleGaze(){
@@ -383,7 +383,7 @@ main .herd-logo.wordmark:after{content:"_"}
       scheduleGaze();
     }
     window.addEventListener('pointermove',event=>{
-      if (event.pointerType==='touch' || L.matches || !onCover() || document.querySelector('dialog[open]')) {
+      if (event.pointerType==='touch' || L.matches || !inTerminal() || document.querySelector('dialog[open]')) {
         releaseGaze();
         return;
       }
@@ -447,7 +447,7 @@ main .herd-logo.wordmark:after{content:"_"}
         b = l(820, Math.ceil(e.offsetWidth * 2.4));
       n.width !== b && (n.width = n.height = b);
       const W = l(80, r - F);
-      const peek = onCover();
+      const peek = inTerminal();
       const tracking = follow(peek, W);
       (F = r),
         (B = L.matches ? 0 : v ? l(1, B + W / 1350) : i(0, B - W / 620)),
@@ -1001,6 +1001,25 @@ main .herd-logo.wordmark:after{content:"_"}
   t("close").onclick = () => t("info").close();
   const an = document.querySelector(".stats");
   t("bird").before(an.cloneNode(!0));
+  // Keep one live renderer and its pointer, voice and keyboard bindings across views.
+  const poster = t("bird").parentNode;
+  const companion = document.createElement("div");
+  companion.id = "companion";
+  function placeCompanion() {
+    const bird = t("bird");
+    const stage = t("terminal").classList.contains("stage");
+    const chat = t("intro").classList.contains("compact");
+    const focused = document.activeElement === bird;
+    if (stage || chat) {
+      const parent = stage ? poster : t("terminal");
+      if (companion.parentNode !== parent) parent.prepend(companion);
+      if (bird.parentNode !== companion) companion.append(bird);
+    } else if (bird.parentNode !== poster) {
+      t("stageVoices").before(bird);
+      companion.remove();
+    }
+    if (focused && document.activeElement !== bird) bird.focus({ preventScroll: true });
+  }
   const A = t("log");
   function Tt() {
     u === A &&
@@ -1020,9 +1039,10 @@ main .herd-logo.wordmark:after{content:"_"}
           ? null
           : u.scrollTop),
       e
-        ? t("bird").parentNode.append(t("sessionBar"))
+        ? poster.append(t("sessionBar"))
         : t("terminal").prepend(t("sessionBar")),
       t("terminal").classList.toggle("stage", e),
+      placeCompanion(),
       t("bird").setAttribute("aria-pressed", e),
       (t("bird").title = e ? "Back to chat" : "Open character view"),
       (u = e ? A : t("scroll")),
@@ -1050,6 +1070,7 @@ main .herd-logo.wordmark:after{content:"_"}
       A.replaceChildren(),
       (t("session").textContent = "Session " + String(Qe).padStart(2, "0")),
       t("intro").classList.remove("compact"),
+      placeCompanion(),
       _e(),
       R || Vt(),
       (t("save").disabled = !0),
@@ -1085,6 +1106,7 @@ main .herd-logo.wordmark:after{content:"_"}
       oe(""),
       _e(),
       t("intro").classList.add("compact"),
+      placeCompanion(),
       u === A && (Ee = null);
     const a = { role: "user", content: e };
     if (n) {
