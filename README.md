@@ -6,7 +6,7 @@
 
 ChewMod runs two different language models in the browser. **Genesis Brain** is a tiny story-completion network. Its full quantized weights, vocabulary, 1,000 portraits and offline rendering code can be recovered from the 512 KB CW3 archive. **Advanced Brain** runs Google's Gemma 3 270M IT using a separate 184.5 MB [Unsloth GGUF](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF). Only its SHA-256 fingerprint is in the first record. Review the [Gemma terms](https://ai.google.dev/gemma/terms) and [use policy](https://ai.google.dev/gemma/prohibited_use_policy) before loading it. Prompts stay in the tab. The hosting and download providers can see ordinary file requests.
 
-[Look up a giraffe’s Zcash transaction](https://cianmanrun.github.io/ChewMod/#archive-zcash) or [download all confirmed transaction IDs](https://cianmanrun.github.io/ChewMod/chewmod/txids.txt). The [format, independent recovery and proof tests](ZCASH.md) describe the 1,000 zero-value Sapling records and their public archive viewing key. Never send funds to archive receivers. Using either model does not require a wallet or an API key.
+**All 1,000 Genesis records are confirmed on Zcash mainnet.** We recovered the complete 512,000-byte archive from 32 transactions and matched its SHA-256 to the website copy. [Look up a giraffe’s Zcash transaction](https://cianmanrun.github.io/ChewMod/#archive-zcash) or [download all confirmed transaction IDs](https://cianmanrun.github.io/ChewMod/chewmod/txids.txt). The [format, independent recovery and proof tests](ZCASH.md) describe the 1,000 zero-value Sapling records and their public archive viewing key. Never send funds to archive receivers. Using either model does not require a wallet or an API key.
 
 ![ChewMod terminal](preview.png)
 

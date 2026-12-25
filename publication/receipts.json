@@ -262,5 +262,93 @@
     "feeZat": 33000,
     "batchSha256": "cbb36846b04448398f4e193d1ff0afd7b54275baa744de2bc044e82e4394a7dd",
     "rawSha256": "1204777cf63cebd0d8af09f9bd32badba3bb1ec4937b9e4e3db314951005a6d9"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "fd0ca8c7f6afed614fa3e4b286b3d3bee7cbb5479d11caa2203c6e470a1a76cd",
+    "height": 3712907,
+    "block": "0000000000107a09b20e8e8efe3d61a44dcc48fc6e21d9660275f21b4e5df964",
+    "first": 769,
+    "last": 800,
+    "feeZat": 33000,
+    "batchSha256": "61cf7b3a97b1deeb01ff62b51c832b2bae9bb22e018fe0ca3c7e0b5da2808465",
+    "rawSha256": "5c831583d28f0b9d7b97ca7f360f54294f4fdda8b75ac63923d4281f3c6e0bee"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "41bdfc5b30171973396ba815416cb91e19f90e525d9abcd4de20cbe2c29165a3",
+    "height": 3712910,
+    "block": "0000000000d380c71fd979356398e839a40e00939a14d5840e86fb73a5b20e33",
+    "first": 801,
+    "last": 832,
+    "feeZat": 33000,
+    "batchSha256": "4e18c3a3c8f1fc608ff9dcae1edbcd8d466cb8797aef6da3f281185ae1897911",
+    "rawSha256": "ef28afeadfe36820ca9479b6ef8c28c6d996e3acce69c58e68fa344c9ac7c693"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "fb47978c1ed7fc0765bdc82e31f8253e323d202de7f6276260334832f22e75a5",
+    "height": 3712911,
+    "block": "000000000004fb24f145fc0c687d707d99f75e28e0ec8877c916f09d8abd51e3",
+    "first": 833,
+    "last": 864,
+    "feeZat": 33000,
+    "batchSha256": "86cd2efb9ee3808df7a4452bdad2ca6536c13a338291df72325c6d242e01d66d",
+    "rawSha256": "6fd89fc6bb60642b7c2f7c7b9eb66aedb23d492776f81374af32ed637dfcb2c7"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "ea00675b65cbf3792a25bca53de67cdc3f5119e1a20d1a01f48d33b37a50ff10",
+    "height": 3712916,
+    "block": "0000000000ddd267977bc1d12c47d931ec138ae9f680075fa062e64e807e76ae",
+    "first": 865,
+    "last": 896,
+    "feeZat": 33000,
+    "batchSha256": "3126bd79aba9dd52c7eae14813a9ac33035118997c9474bc948fa812878d7357",
+    "rawSha256": "94d7fa225341e2cf4ce6a3f4d62c3c1fbb94731e07ad26c156e4574ca070c1ce"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "ef254ee11a48feb9fba1abf232c0ce0dee97d8998ad044e4f0ad026f1bb71d13",
+    "height": 3712918,
+    "block": "00000000004ccdf82099db004ea28a64ed1e7897f9a30a0aca1313e55a3001cf",
+    "first": 897,
+    "last": 928,
+    "feeZat": 33000,
+    "batchSha256": "b25f306b851ed4c9f737c3e0e01923b89ee7d24d6d6e52cf2442c88773bc7a3b",
+    "rawSha256": "aa2d4f31856e4587af6639da16dea2b3f65283223692b40ad6c805a9b3ac8266"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "39b070fda720377dd9fab89d86211fb4b4a800283fc215e389d38cf0d1ef7d0c",
+    "height": 3712920,
+    "block": "00000000007610bef1976c573e09d6463b8b4c02c80abc5edf8c6b500dbcca94",
+    "first": 929,
+    "last": 960,
+    "feeZat": 33000,
+    "batchSha256": "0e7ab5ca84ba3b23a5155eccf298039f58e6f3d935a71c415fea6cc9bf89a811",
+    "rawSha256": "03a685421916f6f2e75d523fd6ed6ecf67243d07aff3eecd6ac5629e537e5c77"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "4071f1c10675aefdcfcfe39adaa127e3384cb71d83db39f48630235b5e2a364b",
+    "height": 3712923,
+    "block": "000000000048ec8b8deabe52ded8d16eb796a2f0c46cf919cf3e8fbe6b6421bd",
+    "first": 961,
+    "last": 992,
+    "feeZat": 33000,
+    "batchSha256": "2aaec27f06a47de4165fc2d2d0e63523f12434e7cac13b8b84d07fe69e75d2d1",
+    "rawSha256": "50dda57bf2f5829bb8736283c0d7e7647bb678209e3bf972720a0f22e011e37c"
+  },
+  {
+    "network": "Zcash mainnet",
+    "txid": "5fa4be6660e31e26fe128e277b70c3453da4b0b6d6e7996b0fce8e5a633f555e",
+    "height": 3712924,
+    "block": "0000000000130f0f4fda85131594208c9ac978fc10e5767cc2344ba36cae9f6b",
+    "first": 993,
+    "last": 1000,
+    "feeZat": 9000,
+    "batchSha256": "3aed6c0ee6e82498fa32a1056cceb5501e5a961f94741d0c113afaa499d8e1f6",
+    "rawSha256": "ac242d4b612e4b60c80e66b443e4767f1b6ccdab3713dfc9662c5a6a29155f49"
   }
 ]
