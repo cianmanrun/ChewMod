@@ -98,3 +98,18 @@ class PublicSiteTests(unittest.TestCase):
                     self.assertIsNone(archive.testzip())
                     self.assertFalse(any(p.endswith(('.dpapi','.seed','.wallet','.env','.signed')) for p in archive.namelist()))
         self.assertIn('ChewMod', FILES['notices.txt'].decode().splitlines()[0])
+
+
+    def test_brain_order_and_receipt_navigation(self):
+        markup = chewmod.source(chewmod.ENTRY)
+        self.assertLess(markup.index('data-brain="advanced"'), markup.index('data-brain="genesis"'))
+        self.assertIn('data-brain="genesis" aria-pressed="true"', markup)
+        self.assertIn('id="findReceipt"', markup)
+        rows = json.loads(FILES['receipts.json'])
+        txids = FILES['txids.txt'].decode().splitlines()
+        self.assertEqual(txids, [r['txid'] for r in rows])
+        self.assertEqual(len(set(txids)), len(rows))
+        self.assertIn(f"{rows[-1]['last']:,} of 1,000 records on Zcash", markup)
+        for row in rows:
+            self.assertIn(f'data-start="{row["first"]}" data-end="{row["last"]}"', markup)
+        self.assertNotRegex(markup, r'\{\{[A-Z]+\}\}')

@@ -34,3 +34,17 @@ Build with `cargo build --locked --release --manifest-path publication/Cargo.tom
 * Before signing, independently check the funding output, confirmations, unspent status, current consensus upgrade and fees against a synced mainnet node. Batch 0 requires one confirmed P2PKH output. Each subsequent batch spends only the preceding transaction’s confirmed change at output zero. Persist the submitted txid and confirm it before advancing. If a submission times out, check the txid and input before any retry. Never silently replace a pending transaction. The helper has no broadcast function.
 * There are 31 batches of 32 records and a last batch of 8. Under [ZIP 317 revision 2](https://zips.z.cash/zip-0317) at 1,000 zatoshis per action and one transparent input and change, planned fees are 31 × 33,000 + 9,000 = 1,032,000 zatoshis. Minimum final change is 10,000 zatoshis. Node relay and inclusion must still be checked. Do a single pilot batch before committing to the remainder.
 * After publication, independently obtain the 32 confirmed txids, one per line. Run `python publication/restore.py txids.txt output` with the reader and a local Zcash CLI on PATH. A trusted synced node with historical transaction and block header access is required. This read-only path checks mainnet, confirmations (default 10), block references, raw transaction IDs, memo counts, zero values, serials and both file hashes, then saves a receipt list. Use an independently operated node for trust-minimized inclusion checks. The complete restore command requires all 32 batches. For a partial release use the published-record checker above.
+
+
+## Read from a public lightwalletd service
+
+This optional read-only route uses the [Zcash lightwallet protocol](https://github.com/zcash/lightwallet-protocol/tree/main/walletrpc). It needs the reader built above, a recent Python installation and the two pinned Python packages. It does not open a wallet, query any personal addresses, or use the web copy of genesis.bin.
+
+1. From the repository root, build the Rust reader as described above. Put the release binary on PATH or pass its location with --reader.
+2. Install the optional dependencies in a virtual environment. Run `python -m pip install -r publication/requirements-light.txt`.
+3. Run `python publication/restore_light.py --endpoint zec.rocks:443 --check-only` to fetch and verify the published batches without writing files.
+4. Once all 32 transactions have the required depth, run `python publication/restore_light.py --endpoint zec.rocks:443 recovered-from-chain`. Choose a fresh output directory. The directory will contain genesis.bin, the recovered receipts and an artifacts folder containing the GGUF and offline gallery.
+
+The default is ten confirmations. Set `--confirmations 1` to check a newly mined receipt, then verify again after more blocks. Replace the example endpoint with a trusted TLS lightwalletd service that indexes historical transactions. Some services rate-limit requests or omit transaction data. The provider sees public transaction queries and your IP address.
+
+The reader checks mainnet, block heights, transaction membership in compact blocks, the recorded block and transaction fingerprints, the raw transaction IDs, and the zero-value Sapling memos. A full recovery also verifies serials, the aggregate archive hash and the rebuilt GGUF. The service is trusted for canonical chain membership and depth. The compact block is not an independent consensus proof. For independent chain validation use the full-node route above.
