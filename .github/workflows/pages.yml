@@ -25,6 +25,8 @@ jobs:
           persist-credentials: false
       - name: Verify all original files and model digests
         run: python3 -B verify.py
+      - name: Check offline Zcash payloads and corruption handling
+        run: python3 -B -m unittest test_zec_pack
       - name: Check the 1,000 distinct 3D portraits
         run: node render-herd.mjs --test
       - name: Build the static project site

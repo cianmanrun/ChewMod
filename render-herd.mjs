@@ -8,6 +8,7 @@ const renderer = new Function(load('giraffe.js')+'\n'+load('renderer.js')+'\nret
 const {items, counts} = renderer.collection();
 const manifest=JSON.parse(readFileSync(new URL('site/content/'+JSON.parse(readFileSync(new URL('routes.json',import.meta.url))).manifest,import.meta.url)));
 assert.equal(items.length,1000);
+assert.deepEqual(items.map(t=>renderer.encode(t)), JSON.parse(load('trait-codes.json')), 'stale ChewMod trait registry');
 assert.equal(new Set(manifest.ids).size,items.length);
 assert.equal(counts.length,8);
 const size=88, columns=40, width=columns*size, height=25*size;

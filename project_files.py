@@ -5,6 +5,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import hashlib
 import json
 import re
+import zec_pack
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT/'web'
@@ -43,7 +44,11 @@ add('chewmod-herd.zip', 'Offline Herd',
     'Unzip the folder and open index.html. Look up any of the 1,000 giraffes, rotate the portrait and save a PNG without a network connection. The renderer source is included.',
     pack({'index.html':'web/studio.html','giraffe.js':'web/giraffe.js','renderer.js':'web/renderer.js','NOTICES.txt':'NOTICES.txt'}))
 sources = ['web/'+n for n in ('index.html','terminal.js','archive.html','archive.js','studio.html','brand.css','giraffe.js','renderer.js','herd.js','viewer.js','herd.webp','logo.png')]
-sources += ['README.md','NOTICES.txt','render-herd.mjs','chewmod.py','project_files.py','verify.py','server.py','build_pages.py','routes.json','content-types.json']
+registry = zec_pack.registry()
+add('chewmod-zec.zip', 'Zcash preparation kit',
+    'Inspect the offline registry, reproduce the 512-byte memo layout and verify recovered fragments. The kit includes a Python codec and the data format. It contains no transactions or wallet keys.',
+    pack({'zec_pack.py':'zec_pack.py','FORMAT.md':'ZCASH.md','registry.json':'web/registry.json'}))
+sources += ['web/trait-codes.json','web/registry.json','zec_pack.py','ZCASH.md','test_zec_pack.py','README.md','NOTICES.txt','render-herd.mjs','chewmod.py','project_files.py','verify.py','server.py','build_pages.py','routes.json','content-types.json']
 add('chewmod-source.zip', 'ChewMod source snapshot',
     'Read the terminal, portrait generator, local server and build scripts from this release. This compact source package excludes the model, runtime binaries and other large dependencies. Clone the full repository to run the terminal.',
     pack({n:n for n in sources}))
@@ -53,6 +58,7 @@ def articles():
     nav = ''.join(f'<li><a href="#archive-{slug}"><svg aria-hidden="true"><use href="#page"/></svg>{title}</a></li>'
                   for slug,title in re.findall(r'<article id="archive-(\w+)" hidden data-title="([^"]+)">', body))
     sections = []
+    body=body.replace('{{ROOT}}',registry['rootPayloadHex'])
     for name, data in FILES.items():
         title, desc = LABELS[name]
         digest = hashlib.sha256(data).hexdigest()
