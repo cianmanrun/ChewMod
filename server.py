@@ -1,4 +1,4 @@
-"""Offline-only BAWK inscription server, Python 3.9+."""
+"""ChewMod local terminal, Python 3.10+."""
 import chewmod
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -31,11 +31,11 @@ class Local(BaseHTTPRequestHandler):
  def do_GET(self):
   if self.headers.get('Host') not in ['127.0.0.1:'+str(args.port),'localhost:'+str(args.port)]:return self.send_error(403)
   key=urlsplit(self.path).path
-  if key=='/__status':return self.send(json.dumps({'project':'ChewMod','entry':routes['entry'],'content':len(types)}).encode(),'application/json')
+  if key=='/__status':return self.send(json.dumps({'project':'ChewMod','entry':routes['entry'],'content':len(chewmod.ACTIVE)}).encode(),'application/json')
   if key=='/favicon.ico':
    self.send_response(204);self.end_headers();return
   if key.startswith('/chewmod/') and key[9:] in chewmod.FILES:
-   return self.send(chewmod.FILES[key[9:]],'application/json' if key.endswith('.json') else 'application/zip')
+   return self.send(chewmod.FILES[key[9:]],'application/json' if key.endswith('.json') else 'text/plain; charset=utf-8' if key.endswith('.txt') else 'application/zip')
   if key=='/archive':
    self.send_response(302);self.send_header('Location','/#archive-index');self.end_headers();return
   if key.startswith('/chewmod/') and key[9:] in chewmod.PUBLIC:
@@ -45,7 +45,7 @@ class Local(BaseHTTPRequestHandler):
   if key=='/flock':
    self.send_response(302);self.send_header('Location','/content/'+routes[key[1:]]);self.end_headers();return
   match=re.fullmatch('/(content|r/undelegated-content)/([0-9a-f]{64}i[0-9]+)',key)
-  if match and match[2] in types:
+  if match and match[1]=='content' and match[2] in chewmod.ACTIVE:
    if match[1]=='content' and (match[2] in chewmod.OVERRIDES or types[match[2]].startswith('text/html')):
     return self.send(chewmod.source(match[2]).encode(),types[match[2]])
    path=site/match[1]/match[2]

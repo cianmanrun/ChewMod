@@ -23,14 +23,11 @@ var Bawk = (() => {
     attributes: () => ut,
     bird: () => o0,
     capture: () => M0,
-    check: () => y0,
     collection: () => mt,
     decode: () => q0,
     encode: () => B0,
     endpoint: () => w0,
     feathers: () => C0,
-    getBytes: () => h0,
-    getJSON: () => wt,
     labels: () => E0,
     lengthOf: () => c0,
     metadata: () => ht,
@@ -39,12 +36,9 @@ var Bawk = (() => {
     names: () => p0,
     palette: () => f0,
     rarity: () => bt,
-    readGroup: () => xt,
-    readSlot: () => V0,
     serial: () => n0,
     size: () => vt,
     title: () => F0,
-    unpack: () => j0,
     viewer: () => Z0,
     width: () => r0,
   });
@@ -244,128 +238,9 @@ var Bawk = (() => {
     r0 = 512,
     c0 = (t) => Math.min(r0, $0 - t * r0),
     w0 = (t, e = !1) => {
-      if (!O0.test(t)) throw Error("Invalid inscription ID.");
+      if (!O0.test(t)) throw Error("Invalid local resource ID.");
       return (e ? "/r/undelegated-content/" : "/content/") + t;
     };
-  async function h0(t, e = 397e3, o) {
-    let i = await fetch(t, {
-      headers: o,
-      credentials: "omit",
-      redirect: "error",
-      signal: AbortSignal.timeout(25e3),
-    });
-    if (!i.ok || (o && i.status !== 206))
-      throw Error("Unavailable fragment (" + i.status + ").");
-    return K0(i.body, e);
-  }
-  async function K0(t, e) {
-    let o = [],
-      i = 0,
-      s = t.getReader();
-    try {
-      for (;;) {
-        let { done: d, value: m } = await s.read();
-        if (d) break;
-        if ((i += m.length) > e)
-          throw (
-            (await s.cancel().catch(() => {}),
-            Error("Unexpected fragment length."))
-          );
-        o.push(m);
-      }
-    } finally {
-      s.releaseLock();
-    }
-    if (!i) throw Error("Empty fragment.");
-    let p = new Uint8Array(i),
-      b = 0;
-    for (let d of o) p.set(d, b), (b += d.length);
-    return p;
-  }
-  async function y0(t, e, o) {
-    if (t.length !== o || (await I0(t)) !== e)
-      throw Error("Fragment integrity check failed.");
-    return t;
-  }
-  async function j0(t, e, o, i = !1) {
-    let s = new DataView(t.buffer, t.byteOffset, t.length).getUint32(36),
-      p = (i ? e.repair : e.pieces)[s];
-    if (
-      !p ||
-      (o !== void 0 && o !== s) ||
-      e.model !== P0 ||
-      String.fromCharCode(...t.subarray(0, 4)) !== (i ? "PAR1" : "HAT2") ||
-      x0(t.slice(4, 36)) !== P0 ||
-      x0(t.slice(40, 72)) !== p ||
-      (!i && e.sizes[s] !== t.length)
-    )
-      throw Error("Unexpected model or fragment.");
-    let b = i
-      ? t.subarray(72)
-      : await K0(
-          new Blob([t.subarray(72)])
-            .stream()
-            .pipeThrough(new DecompressionStream("deflate")),
-          c0(s),
-        );
-    return (
-      await y0(b, p, i ? r0 : c0(s)),
-      { i: s, raw: b, hash: p, packed: t.length }
-    );
-  }
-  async function V0(t, e, o) {
-    if (!Number.isInteger(t) || t < 0 || t >= 1e3) throw Error("Unknown giraffe.");
-    if (o) return j0(await h0(w0(o[t], !0)), e, t);
-    let i = t * r0,
-      s = c0(t),
-      p = document.documentElement.dataset.weights;
-    if (!p) throw Error("Missing fragment manifest.");
-    let b = await h0(p, s, { Range: "bytes=" + i + "-" + (i + s - 1) });
-    return {
-      i: t,
-      raw: await y0(b, e.pieces[t], s),
-      hash: e.pieces[t],
-      packed: e.sizes[t],
-    };
-  }
-  async function xt(t, e, o, i) {
-    if (!Number.isInteger(t) || t < 0 || t >= 32)
-      throw Error("Unknown recovery group.");
-    let s = t * 32,
-      p = Math.min(32, 1e3 - s),
-      b = [],
-      d = [];
-    for (let m = 0; m < p; m += 4)
-      (
-        await Promise.allSettled(
-          Array.from({ length: Math.min(4, p - m) }, (w, u) =>
-            V0(s + m + u, e, o),
-          ),
-        )
-      ).forEach((w, u) => {
-        w.status === "fulfilled" ? (b[m + u] = w.value.raw) : d.push(m + u);
-      });
-    if (d.length > 1)
-      throw Error(
-        "Cannot repair group " +
-          (t + 1) +
-          ". Missing giraffes " +
-          d.map((m) => "#" + n0(s + m + 1)).join(", ") +
-          ".",
-      );
-    if (d.length) {
-      let A = (await j0(await h0(w0(i[t])), e, t, !0)).raw,
-        w = s + d[0];
-      for (let u of b) if (u) for (let C = 0; C < u.length; C++) A[C] ^= u[C];
-      b[d[0]] = await y0(A.slice(0, c0(w)), e.pieces[w], c0(w));
-    }
-    return { chunks: b, repaired: d.map((m) => s + m) };
-  }
-  async function wt(t, e) {
-    let o = await h0(w0(t));
-    if ((await I0(o)) !== e) throw Error("Wrong manifest.");
-    return JSON.parse(new TextDecoder().decode(o));
-  }
   function X0(
     [t, e, o, i, , s],
     { form: p, add: b, face: d, unit: m, diff: A },

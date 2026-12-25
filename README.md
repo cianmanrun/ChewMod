@@ -14,7 +14,7 @@ ChewMod runs two different language models in the browser. **Genesis Brain** is 
 
 Select Genesis, start a story and press Enter. For questions, switch to Advanced. Changing models clears the current conversation. The browser checks the archive SHA-256, reconstitutes the quantized model and checks the GGUF before starting inference. The same check anchors the external Gemma file. Select a giraffe in Herd to filter by eight traits, inspect its 512 bytes, export PNG or take the character into chat.
 
-Run `python -B -m unittest test_zec_pack` to check shuffled recovery, corrupt and missing data, every portrait and rejection of inconsistent receipts. The publisher uses a separate pinned Rust dependency graph. The web application reads no owner material. Keep operator files outside the source tree.
+Run `python -B -m unittest test_zec_pack test_public_site` to check shuffled recovery, corrupt and missing data, every portrait and rejection of inconsistent receipts, public links, download hashes and stale content. The publisher uses a separate pinned Rust dependency graph. The web application reads no owner material. Keep operator files outside the source tree.
 
 ## Run locally
 

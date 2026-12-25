@@ -350,8 +350,6 @@
       decode: Me,
       rarity: ee,
       viewer: Ae,
-      readSlot: Re,
-      getJSON: ue,
       endpoint: he,
       modelHash: me,
     } = window.Bawk,
@@ -374,8 +372,6 @@
     ),
   );
   var ge = n("portrait"),
-    D,
-    P,
     m = 0,
     k = T,
     L = "",
@@ -595,12 +591,12 @@
       f(
         "p",
         "",
-        "Each of the 1,000 giraffes represents one verified fragment of the Genesis archive. Its number, coat, accessories and model bytes stay together. Chat assembles all 1,000 fragments in your browser.",
+        "Each of the 1,000 giraffes represents one verified fragment of the Genesis archive. Its number, coat, accessories and model bytes stay together. Genesis uses all 1,000 records. Gemma loads separately.",
       ),
       f(
         "p",
         "",
-        "Drag a giraffe to turn it or tap to spin. Open the three dots to inspect its bytes or save a PNG. Choose Hide background for a transparent export. Select any trait to find matching giraffes. Click ChewMod to see all 1,000.",
+        "Drag a giraffe to turn it or tap to spin. Open the three dots to inspect its bytes or save a PNG. Choose Hide background for a transparent export. Select any trait to find matching giraffes. Use Home to return to Terminal.",
       ),
       f("b", "", "512,000 bytes \xB7 Genesis Q8 \xB7 SHA-256"),
       f("code", "dim", me),

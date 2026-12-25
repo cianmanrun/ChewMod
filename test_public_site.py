@@ -1,0 +1,87 @@
+"""Regression checks for content, local links and all served Genesis records."""
+from html.parser import HTMLParser
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+import hashlib
+import json
+import unittest
+import zipfile
+from io import BytesIO
+
+import build_pages
+import chewmod
+from project_files import FILES, LABELS, MODEL
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.assets = []
+        self.ids = []
+        self.text = []
+        self.skip = False
+
+    def handle_starttag(self, tag, attrs):
+        self.skip = tag in ('script', 'style')
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.append(attrs['id'])
+        for field in ('href', 'src'):
+            if attrs.get(field):
+                self.assets.append(attrs[field])
+
+    def handle_endtag(self, tag):
+        self.skip = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.text.append(data)
+
+
+class PublicSiteTests(unittest.TestCase):
+    def test_site(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            base = root/'ChewMod'
+            build_pages.build('/ChewMod', base)
+            manifest = json.loads((base/'chewmod/chewmod-model.json').read_bytes())
+            raw = (base/'chewmod/genesis.bin').read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), manifest['sha256'])
+            self.assertNotIn(chewmod.ROUTES['manifest'], chewmod.ACTIVE)
+            self.assertFalse(set(MODEL['repairs']).intersection(chewmod.ACTIVE))
+            self.assertFalse((base/'r').exists())
+            self.assertEqual(len(list(base.rglob('*.html'))), 1005)
+            for page in base.rglob('*.html'):
+                doc = Links()
+                doc.feed(page.read_text(encoding='utf8'))
+                self.assertEqual(len(doc.ids),len(set(doc.ids)),page)
+                if page == base/'directory.html':
+                    self.assertEqual(len([url for url in doc.assets if '/content/' in url and '#' not in url]),1000)
+                for url in doc.assets:
+                    target = urlsplit(url)
+                    if target.scheme:
+                        self.assertIn(target.scheme, ('https','data'))
+                        continue
+                    if target.path:
+                        self.assertTrue(target.path.startswith('/ChewMod/'), url)
+                        dest = root/target.path.lstrip('/')
+                        self.assertTrue(dest.is_file() or (dest/'index.html').is_file(),url)
+                    if target.fragment and not target.path:
+                        self.assertIn(target.fragment,doc.ids,url)
+                self.assertNotRegex(' '.join(doc.text),r'(?i)\b(bawk|litecoin|qwen3?|v0\.1\.0)\b|\{\{[A-Z]+\}\}')
+            for i,item in enumerate(manifest['fragments']):
+                self.assertEqual(i+1,item['serial'])
+                self.assertEqual(hashlib.sha256(raw[i*512:i*512+512]).hexdigest(),item['sha256'])
+                self.assertTrue((base/'content'/(item['id']+'.html')).is_file())
+
+    def test_downloads(self):
+        html = chewmod.source(chewmod.ENTRY)
+        self.assertEqual(len(LABELS), 4)
+        for name in LABELS:
+            self.assertIn('data-sha="'+hashlib.sha256(FILES[name]).hexdigest()+'"',html)
+            if name.endswith('.zip'):
+                with zipfile.ZipFile(BytesIO(FILES[name])) as archive:
+                    self.assertIsNone(archive.testzip())
+                    self.assertFalse(any(p.endswith(('.dpapi','.seed','.wallet','.env','.signed')) for p in archive.namelist()))
+        self.assertIn('ChewMod', FILES['notices.txt'].decode().splitlines()[0])

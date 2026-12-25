@@ -57,7 +57,7 @@
   const runtime = [{"filename":"wllama.mjs","parts":["b6f34a4dcefb9f007451faf1cd803db8076f9bb1331e4f927fb784e46ec0dff3i0"],"zip":true,"size":119435,"sha256":"ccfebd604d9c618523c96491b6e2732488ef43a72be814f1f8bc7d1d79aa9643"},{"filename":"llama.wasm","parts":["002461e691e34b131a6e63ae2d7e66bd5e881b0005d0860fff8afc253de2b27ei0","514e55a1aec281a36c897df1cd1c8350ab3833f846538799546659d64379256di0","e4699e231448fb7d60052736790762287160d96edd81aab77f4109ba1576f566i0","39724d81b8e79a6cd1964c62e83100e52e576b70eebeb90e01633bdf60a0b413i0","70bd05a28ce7d8c18abb4eac7919c298d98b6bda15505bf82c11003658776199i0","c1d1a96dd78759986c8a93e6f480679bdab61a5486718ee53e615e66a8170e7fi0","97b3a3d58869a4d55a8ad3b884c5aafa2e5a20c832e9dc29eaf23f8890d388f5i0","be5af603651ba7da48beaa245b2d564ba8afe7daace3f5c05132d2f7bfd88dc6i0"],"zip":true,"size":10838652,"sha256":"b012436a101ede8c877f2d26644c3181429d4fb8da4fd90c356110d86bfd74a6"},{"filename":"llama-compat.wasm","parts":["c294ef4ab67db1c25e6339ca25556850b49681839bc605fd51a7a98060634736i0","e2cab6db175cb01bfb2e3e4454e374d4336f116ca262161107013e0c052ce43bi0","6dcbd15d02b6614ba1394f4f0e5cd293dce638608c1583bbaef5b6389bb71851i0","92ab79e395602064ea27c8dd218688b89927bf5ddc08b49ccb709f2f5d44c197i0","de13d592634ea3b0dd7e82d8c1093b0c3ecbfb77967addbfccc776dcbf5f0f82i0","5dac50cb64301261b9112ea8e49cb8f042d53b5b532a3959a43c66f8208be083i0","4128c0410083bf007f4c791a5e9665a419262e9cee14c5bd4c6c1a11535854a9i0","2ca025b38a1902e0bf47bbf5958c15d47f9458258527a32477c9863597166991i0","0b08d40903a9c03ab2646d352da1cbcaa3305a96eb0c0e6053a6bc193986b737i0","fc0cfe14bada3b2d258ad56be95495062990070f3d63c267656b612db5645115i0","de42950e145fd14da8a6afaeb3cfa9349e7019e55f3ee48a39c24a942ac208c6i0","4b65112d276dc00b6491c51aeef5588354f01ea163cc0a2dec648f1eae44b623i0","044f0c479f8d6f06034283d9a9386c4dd5b4977a3eb6f8d676e1991b110bf499i0"],"zip":true,"size":17641894,"sha256":"6c5445f579a152c19ccad65aacebb57084d1db2f1b87ad473fa3acc0051ac72f"}];
   const jt = "565540ab03121f831848633ba5ee49603bf5e0625c6feec0b9f65d2e8157c4ebi0",
     Dt = `<!doctype html>
-<html data-embedded="yes" data-parent="565540ab03121f831848633ba5ee49603bf5e0625c6feec0b9f65d2e8157c4ebi0" data-map="0339fac890b3390156039a5c24b619f52c2b7945b1b150658b62bfc905c7186ei0" data-digest="74f35d249fd5881f8dafb0e6c87dd0d13a2ea3133552347b9a3d1bd72709a0d4" lang="en" data-type="software">
+<html data-embedded="yes" data-parent="565540ab03121f831848633ba5ee49603bf5e0625c6feec0b9f65d2e8157c4ebi0" lang="en" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -160,7 +160,7 @@
     ue.showModal(), le.srcdoc || (le.srcdoc = Dt);
   };
   addEventListener("message", (e) => {
-    if (!ue.open || e.source !== le.contentWindow) return;
+    if (!ue.open || e.source !== le.contentWindow || e.origin!==location.origin) return;
     if (e.data?.bawk === "parent") {
       (le.src = Bawk.endpoint(jt) + "?picker"), le.removeAttribute("srcdoc");
       return;
@@ -656,9 +656,9 @@
     Ee = 0;
   const p = window.TerminalModel,
     Pe = location.protocol === "file:",
-    Qt = "ChewMod runs locally. The model is distributed as verified web files. There is no ChewMod inscription on Zcash or another blockchain.",
-    ft = "ChewMod runs in this browser tab on your CPU. Prompts and replies stay in the tab. Reloading clears the chat.",
-    $t = () => p.name+" runs "+p.model+" locally. Each giraffe carries one of 1,000 Genesis records. Open /archive model for details.";
+    Qt = "Genesis is available as 1,000 verified web records. Zcash publication is pending. Gemma is downloaded separately or opened from your device.",
+    ft = "Replies are generated on your CPU. Your prompts stay in this tab. Download providers can see file requests. Reloading clears the chat.",
+    $t = () => p.name+" uses "+p.model+" on your device. "+(p.advanced?"Gemma loads separately. Its fingerprint is in record #0001.":"Each giraffe carries one of 1,000 Genesis records. Start a story and I’ll continue it.")+" Open /archive model for details.";
   function Gt(e) {
     if (
       /^(?:what am i wearing|what are you wearing|which (?:giraffe|character) are you|which fragment are you)[?!.]*$/i.test(
@@ -679,6 +679,7 @@
       .replace(/^chewmod[, ]+/, "")
       .replace(/\s+/g, " ")
       .trim();
+    if (/^(what is (zec|zcash)|why (use )?zcash)$/.test(n)) return "Zcash is a cryptocurrency with shielded transactions. ChewMod plans to use their 512-byte memo fields to store the Genesis model. The archive will be publicly readable. Your chat stays on this device.";
     if (/^(is my (chat|conversation) private|who can read my (messages|chat)|do you upload my prompts)$/.test(n)) return ft;
     if (/^(is (the |this )?model on zcash|is chewmod on zcash|where are (the |your )?weights( stored)?|what is the zcash inscription id)$/.test(n)) return Qt;
     if (
@@ -688,10 +689,10 @@
     )
       return ft;
     if (
-      /^(?:are you|is (?:chewmod|this model)|have you been|has chewmod been) (?:already )?(?:inscribed|stored|hosted|running|live)? ?(?:(?:on|in|onto)[ -](?:the )?(?:zcash|zec|litecoin|ltc|chain|blockchain|litecoin blockchain))?(?: yet)?$/.test(
+      /^(?:are you|is (?:chewmod|this model)|have you been|has chewmod been) (?:already )?(?:inscribed|stored|hosted|running|live)? ?(?:(?:on|in|onto)[ -](?:the )?(?:zcash|zec|chain|blockchain|litecoin blockchain))?(?: yet)?$/.test(
         n,
       ) &&
-      /inscribed|zcash|zec|litecoin|ltc|chain/.test(n)
+      /inscribed|zcash|zec|chain/.test(n)
     )
       return /running/.test(n) ? ft : Qt;
     if (
@@ -740,8 +741,10 @@
     }
   }
   async function tn(e, n) {
+    verifiedFile="";
     Je(0);
     const file=await Brains.load(p,e,x=>Je(x));
+    verifiedFile=p.sha256;
     Je(32);
     return file;
   }
@@ -765,11 +768,12 @@
           .catch(n);
       }));
   }
+  let verifiedFile="";
   function he(e) {
     (t("release").hidden = !R),
       (t("verification").textContent = R
         ? p.name+" verified"
-        : e),
+        : e==="Standby" ? (verifiedFile===p.sha256?"File verified · SHA-256":"Not checked") : e),
       (t("status").textContent = e),
       (t("terminal").dataset.phase = e),
       t("status").classList.toggle("live", R);
@@ -867,7 +871,7 @@
   t("release").onclick = nt;
   t("load").onclick = () => (R ? nt() : St());
   t("hash").onclick = () => $e(t("hash"), p.sha256);
-  t("verification").textContent = "Standby";
+  t("verification").textContent = "Not checked";
   function renderBrain(){
     for(const el of document.querySelectorAll("[data-brain]"))el.setAttribute("aria-pressed",String(el.dataset.brain===(p.advanced?"advanced":"genesis")));
     t("filename").textContent=p.file;
@@ -884,9 +888,9 @@
     t("gemmaTerms").hidden=!p.advanced;
     t("gemmaLink").href=Brains.url;
     t("limit").max=p.advanced?512:128;
-    t("limit").dispatchEvent(new Event("input"));
+    t("limit").dispatchEvent(new Event("input",{bubbles:true}));
     for(const el of document.querySelectorAll(".capacity"))el.textContent=p.context.toLocaleString("en-US");
-    const suggestions=p.advanced?["What is Zcash?","Is my chat private?","Write a haiku about a giraffe."]:["Once upon a time","Lily and her dog","One day, a little giraffe"];
+    const suggestions=p.advanced?["Explain gravity in one sentence.","Suggest three names for a giraffe.","Write a haiku about rain."]:["Once upon a time","Lily and her dog","One day, a little giraffe"];
     Array.from(t("starters").children).forEach((el,i)=>el.textContent=suggestions[i]);
     E.placeholder=p.advanced?"Ask Gemma…":"Start a story…";
     Vt();
@@ -895,6 +899,7 @@
     if(K||Brains[el.dataset.brain].advanced===p.advanced)return;
     if(D.length && !confirm("Switching brains clears this conversation. Continue?"))return;
     if(R)await nt();else at();
+    verifiedFile="";
     Object.assign(p,Brains[el.dataset.brain]);
     renderBrain(); V(""); he("Standby");
   };
@@ -1315,7 +1320,7 @@
     t("starters").hidden=true;
     t("checked").textContent=failed?"Verification failed":e===32?"Verified · SHA-256":p.advanced?"Downloading Gemma":"Reading 1,000 records";
     t("last").textContent=failed?"Check the file and retry.":e===32?p.sha256.slice(0,20)+"…":p.model;
-    t("amount").textContent=e===32?"":Math.floor(e/32*100)+"%";
+    t("amount").textContent=failed||e===32?"":Math.floor(e/32*100)+"%";
     Rt.forEach((el,j)=>el.className=j<e?"pass":j===e?(failed?"failed":"current"):"");
     t("load").style.setProperty("--pct",e/32*100+"%");
   }
@@ -1323,6 +1328,7 @@
     (t("receiptLine").hidden = !0), (t("starters").hidden = !1);
   }
   function Vt() {
+    t("last").textContent="";
     (t("checked").textContent = p.advanced?"Gemma / SHA-256":"1,000 records / SHA-256"),
       (t("amount").textContent = "");
     for (const e of Rt) e.className = "";

@@ -21,6 +21,7 @@ ID = r"[0-9a-f]{64}i[0-9]+"
 ASSET = re.compile("/content/(" + ID + ")")
 
 def adapt(source, prefix):
+    source = source.replace('href="/directory.html"', 'href="'+prefix+'/directory.html"')
     source = source.replace("/chewmod/", prefix+"/chewmod/")
     source = ASSET.sub(lambda m: prefix + m[0] + "." + SUFFIX[m[1]], source)
     source = source.replace('return (e ? "/r/undelegated-content/" : "/content/") + t;', 'return __bawkFile(t,e);')
@@ -68,10 +69,11 @@ def build(prefix, out):
         (out/'chewmod'/name).write_bytes(data)
     for name in chewmod.PUBLIC:
         shutil.copyfile(chewmod.WEB/name, out/'chewmod'/name)
-    for key, ext in SUFFIX.items():
+    for key in sorted(chewmod.ACTIVE):
+        ext = SUFFIX[key]
         src=SITE/'content'/key
         dst=out/'content'/(key+'.'+ext)
-        if ext in ('html','css','js'):
+        if key in chewmod.OVERRIDES or ext in ('html','css','js'):
             dst.write_text(adapt(chewmod.source(key), prefix),encoding='utf8',newline='\n')
         else:
             shutil.copyfile(src,dst)
@@ -80,7 +82,7 @@ def build(prefix, out):
     directory=adapt(chewmod.directory(),prefix)
     (out/'directory.html').write_text(directory.replace('href="/"','href="'+prefix+'/"'),encoding='utf8')
     (out/'.nojekyll').touch()
-    print('Published',len(SUFFIX),'resources and',1000,'model pieces to',out)
+    print('Published',len(chewmod.ACTIVE),'resources and',1000,'model pieces to',out)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

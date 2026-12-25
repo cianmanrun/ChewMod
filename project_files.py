@@ -12,7 +12,6 @@ WEB = ROOT/'web'
 ROUTES = json.loads((ROOT/'routes.json').read_bytes())
 CONTENT = ROOT/'site'/'content'
 MODEL = json.loads((CONTENT/ROUTES['manifest']).read_bytes())
-PINS = json.loads((CONTENT/MODEL['pin']).read_bytes())
 FILES = {}
 LABELS = {}
 
@@ -46,12 +45,14 @@ add('chewmod-herd.zip', 'Offline Herd',
     pack({'index.html':'web/studio.html','giraffe.js':'web/giraffe.js','renderer.js':'web/renderer.js','NOTICES.txt':'NOTICES.txt'}))
 sources = ['web/'+n for n in ('index.html','terminal.js','archive.html','archive.js','studio.html','brand.css','giraffe.js','renderer.js','herd.js','viewer.js','herd.webp','logo.png')]
 add('chewmod-zec.zip', 'Genesis recovery kit',
-    'Rebuild the full TinyStories model and all portraits offline. Includes the actual 1,000 records, a standalone Python decoder and a public Sapling archive reader.',
+    'Rebuild the full TinyStories model and all portraits offline. Includes the actual 1,000 records, a standalone Python decoder and the public Sapling viewing key.',
     pack({'genesis.bin':'web/genesis.bin','recover_genesis.py':'recover_genesis.py','FORMAT.md':'ZCASH.md','reader.ivk':'publication/reader.ivk'}))
-sources += ['web/trait-codes.json','web/brains.js','web/fragment.js','recover_genesis.py','publication/restore.py','publication/check_chain.py','publication/src/main.rs','publication/src/batch.rs','publication/Cargo.lock','publication/Cargo.toml','publication/reader.ivk','ZCASH.md','test_zec_pack.py','README.md','NOTICES.txt','render-herd.mjs','chewmod.py','project_files.py','verify.py','server.py','build_pages.py','routes.json','content-types.json']
+sources += ['web/trait-codes.json','web/brains.js','web/fragment.js','recover_genesis.py','publication/restore.py','publication/check_chain.py','publication/src/main.rs','publication/src/batch.rs','publication/Cargo.lock','publication/Cargo.toml','publication/reader.ivk','ZCASH.md','test_zec_pack.py','test_public_site.py','README.md','NOTICES.txt','render-herd.mjs','chewmod.py','project_files.py','verify.py','server.py','build_pages.py','routes.json','content-types.json']
 add('chewmod-source.zip', 'ChewMod source snapshot',
     'Read the terminal, portrait generator, local server and build scripts from this release. This compact source package excludes the model, runtime binaries and other large dependencies. Clone the full repository to run the terminal.',
     pack({n:n for n in sources}))
+
+FILES['notices.txt'] = (ROOT/'NOTICES.txt').read_bytes()
 
 def articles():
     body = (WEB/'archive.html').read_text(encoding='utf8')
@@ -59,7 +60,8 @@ def articles():
                   for slug,title in re.findall(r'<article id="archive-(\w+)" hidden data-title="([^"]+)">', body))
     sections = []
     body=body.replace('{{ROOT}}',index['sha256'])
-    for name, data in FILES.items():
+    for name in ('chewmod-zec.zip','chewmod-model.json','chewmod-herd.zip','chewmod-source.zip'):
+        data=FILES[name]
         title, desc = LABELS[name]
         digest = hashlib.sha256(data).hexdigest()
         sections.append(f'''<section data-search="download {name}">
