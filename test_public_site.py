@@ -75,6 +75,19 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(raw[i*512:i*512+512]).hexdigest(),item['sha256'])
                 self.assertTrue((base/'content'/(item['id']+'.html')).is_file())
 
+    def test_receipt_coverage(self):
+        manifest = json.loads(FILES['chewmod-model.json'])
+        receipts = json.loads(FILES['receipts.json'])
+        self.assertEqual(receipts, manifest['receipts'])
+        self.assertEqual(len([row for row in manifest['fragments'] if row['txid']]), manifest['publishedRecords'])
+        self.assertEqual(manifest['publishedRecords'], receipts[-1]['last'])
+        for r in receipts:
+            self.assertIn(r['txid'], chewmod.source(chewmod.ENTRY))
+            self.assertIn(r['batchSha256'], chewmod.source(chewmod.ENTRY))
+            self.assertTrue(all(row['txid']==r['txid'] for row in manifest['fragments'][r['first']-1:r['last']]))
+        self.assertTrue(all(row['txid'] is None for row in manifest['fragments'][manifest['publishedRecords']:]))
+        self.assertNotIn('publication is pending', chewmod.source(chewmod.ENTRY).lower())
+
     def test_downloads(self):
         html = chewmod.source(chewmod.ENTRY)
         self.assertEqual(len(LABELS), 4)

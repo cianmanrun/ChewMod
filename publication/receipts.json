@@ -1,0 +1,13 @@
+[
+  {
+    "network": "Zcash mainnet",
+    "txid": "8ed2ae83044a90a9addf346daf5cf263a5e74f184a33992c7c66be52acea77a6",
+    "height": 3712802,
+    "block": "0000000000bb836db5024cd1a887a03473d04e0b4e7b0a0ecbddd47733ef29c5",
+    "first": 1,
+    "last": 32,
+    "feeZat": 33000,
+    "batchSha256": "f1cc9dbef4c384074fe7e36ec8dde5cfd05255ff3c06cb42a04caa16d8166dd4",
+    "rawSha256": "3299612bcfe2483ac5b6270e71960c9fac73906070de74dc872b1c75cff2d7e9"
+  }
+]

@@ -7,7 +7,7 @@
 <a href="#terminal">Open Terminal</a></section>
 <section data-search="fragment giraffe inspect bytes"><h2>Why a thousand giraffes?</h2>
 <p>Genesis is split into 1,000 records, each small enough for one Zcash memo. Each record carries a piece of the network and the eight traits of its giraffe. Pick a giraffe, rotate it and choose <b>View data</b>. You can see the actual bytes behind that portrait and check their fingerprint.</p>
-<p>A single giraffe cannot run Genesis by itself. All 1,000 records are needed. Selecting a different face leaves the model unchanged.</p><a href="#archive-herd">Meet the Herd</a></section>
+<p>A single giraffe cannot run Genesis by itself. All 1,000 records are needed. Selecting a different face leaves the model unchanged.</p><a href="#archive-herd">Meet the Herd</a> · <a href="#archive-zcash">32 of 1,000 on Zcash</a></section>
 <section data-search="commands shortcuts help"><h2>Inside the terminal</h2><dl>
 <dt>/model</dt><dd>Check the filename and SHA-256 of the selected brain.</dd>
 <dt>/whoami</dt><dd>Inspect the current model, prompt format and session.</dd>
@@ -39,7 +39,7 @@
 <p>The number under a portrait is your place in the model. Pick a number to inspect its eight traits here, then open its fragment in the viewer.</p>
 <section data-search="lookup portrait accessories coat traits serial"><h2>Look up a giraffe</h2>
 <form id="findGiraffe"><label for="herdNumber">Serial</label><input type="number" id="herdNumber" min="1" max="1000" value="8" required><button type="submit">Inspect</button></form>
-<div class="lookup"><canvas width="360" height="360" id="archivePortrait" aria-label="Giraffe portrait"></canvas><div><b id="herdSerial"></b><p id="herdTraits" aria-live="polite"></p><a id="openFragment" target="_blank" rel="noopener">View fragment</a></div></div></section>
+<div class="lookup"><canvas width="360" height="360" id="archivePortrait" aria-label="Giraffe portrait"></canvas><div><b id="herdSerial"></b><p id="herdTraits" aria-live="polite"></p><p id="recordStatus"></p><a id="openFragment" target="_blank" rel="noopener">View fragment</a></div></div></section>
 <section data-search="rarity filter earrings pattern headwear mouth eyes backdrop neck"><h2>Read the percentages</h2>
 <p>The Herd counts how many of the 1,000 portraits share a trait. For example, a trait held by 122 giraffes appears on 12.2% of the collection. Select a trait in the viewer to find everyone with that feature.</p>
 <p>Each portrait combines a backdrop, coat, headwear, eyes, pattern, neckwear, mouth accessory and earrings. These frequencies describe appearances only. They do not measure intelligence or ownership.</p></section>
@@ -51,7 +51,7 @@
 <small>CHEWMOD / 04</small><h1>What leaves your device?</h1>
 <p>ChewMod separates the public files you fetch from the conversation you have with them. The browser downloads the selected model or opens a local Gemma file. Generation happens on your CPU.</p>
 <section data-search="zcash zec shielded privacy blockchain wallet inscription"><h2>Why Zcash?</h2><p>Zcash inspired a question for ChewMod. If anyone can check the model, why should they also see what you ask it?</p>
-<p>ChewMod keeps inference in your tab. The current release delivers files over the web. It has no verified Zcash inscription, needs no wallet and writes no chats to a blockchain.</p></section>
+<p>ChewMod keeps inference in your tab. The current release delivers files over the web. Only the published Genesis records are on Zcash. You need no wallet, and no chat is written to the chain.</p></section>
 <section data-search="host server ip network public"><h2>What the host can see</h2>
 <p>Opening the site requests code, fonts and images. Loading the model or viewing a fragment requests more files. The host can observe ordinary request details such as your IP address and the files you request. A shared link may reveal your selected serial. Downloading Advanced also contacts Hugging Face and its file delivery service. You can open a local GGUF instead.</p></section>
 <section data-search="messages private local export delete reset"><h2>What stays with you</h2>
@@ -59,7 +59,7 @@
 <section data-search="check devtools offline test"><h2>Check it yourself</h2>
 <p>Load the model, open the Network panel in your browser developer tools, then switch the browser to offline mode. Ask another question in the same tab. The model can answer without a network request. Reconnecting is necessary to fetch any files you have not loaded.</p></section>
 <section data-search="zec registry verification payload commitment"><h2>What can I verify today?</h2>
-<p>Genesis is prepared for Zcash. The records are served by this site while publication is pending. No mainnet transaction IDs have been issued. The archive uses a separate public Sapling incoming viewing key to make the zero-value notes readable by anyone. Never send funds to those addresses.</p>
+<p>The first 32 Genesis records are confirmed on Zcash. See <a href="#archive-zcash">Zcash receipts</a> for the block and transaction ID. This site serves all 1,000 records. The archive uses a separate public Sapling incoming viewing key to make the zero-value notes readable by anyone. Never send funds to those addresses.</p>
 <small>GENESIS ARCHIVE · SHA-256</small><code class="digest">{{ROOT}}</code>
 <p>The plan is to publish 31 batches of 32 records and one batch of 8. Together they contain the full quantized Genesis weights and only a fingerprint of Gemma. Neither model receives your wallet address or publishes your prompts.</p>
 <a href="#archive-files">Get the Genesis kit</a></section>
@@ -79,8 +79,17 @@ python -m http.server 8080 --bind 127.0.0.1 --directory public</pre>
 <section data-search="troubleshooting error download memory failed"><h2>If the load stops</h2>
 <p>Check free memory and disk space. Close other model tabs, retry the download and run <b>Verify files</b> in Terminal. For Advanced, check that your GGUF is the exact pinned version. For Genesis, run <code>python -m unittest test_zec_pack</code> in a checkout to verify the model and recovery process. Keep integrity checks enabled.</p></section>
 </article>
+<article id="archive-zcash" hidden data-title="Zcash receipts">
+<small>CHEWMOD / 06</small><h1>32 of 1,000 records on Zcash</h1>
+<p>The first 32 giraffes carry 16,384 bytes of Genesis. We read the transaction back from two mainnet endpoints and verified every memo against the archive. The other 968 records are available from the website only.</p>
+<p>Record #0001 also carries the fingerprint of Gemma. Its weights are downloaded separately. Rebuilding Genesis from Zcash alone requires all 1,000 records.</p>
+{{RECEIPTS}}
+<section data-search="verify node mainnet python"><h2>How to check the receipt</h2>
+<p>The button checks this site’s bytes against the batch digest. For an independent check, use a synced Zcash node with transaction history and the open-source reader. The reader verifies the transaction ID, decrypts the zero-value memos with the public archive key and compares them to the corresponding records.</p>
+<pre>python publication/verify_published.py</pre>
+<a href="https://github.com/cianmanrun/ChewMod/blob/main/ZCASH.md" target="_blank" rel="noopener">Build the reader</a> · <a href="#archive-files">Download the full archive</a></section></article>
 <article id="archive-files" hidden data-title="Project files">
-<small>CHEWMOD / 06</small><h1>ChewMod project files</h1>
+<small>CHEWMOD / 07</small><h1>ChewMod project files</h1>
 <p>Start with the Genesis recovery kit to reconstruct the model and gallery offline. Use the manifest to check a single record. Each download is checked against its SHA-256 before saving.</p>
 {{DOWNLOADS}}
 <section data-search="python recovery offline hash sha256"><h2>Rebuild Genesis offline</h2>

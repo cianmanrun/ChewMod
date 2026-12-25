@@ -30,6 +30,21 @@
       } finally { button.disabled = false; }
     };
   }
+  for (const button of document.querySelectorAll('[data-batch]')) {
+    button.onclick=async()=>{
+      const out=button.nextElementSibling;
+      button.disabled=true;
+      out.textContent='Reading Genesis…';
+      try {
+        const {bytes}=await Brains.read();
+        const data=bytes.slice((Number(button.dataset.first)-1)*512, Number(button.dataset.last)*512);
+        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
+        if(hash!==button.dataset.batch)throw Error('Local batch digest mismatch.');
+        out.textContent='Matched '+data.length.toLocaleString('en-US')+' local bytes. No node was queried.';
+      } catch (error) { out.textContent=error.message; }
+      finally { button.disabled=false; }
+    };
+  }
   const items = Bawk.collection().items;
   let current=0, manifest;
   async function portrait() {
@@ -42,12 +57,14 @@
     $('herdSerial').textContent=Bawk.title(n);
     $('herdTraits').textContent=Object.values(Bawk.attributes(traits)).join(' · ');
     const open=$('openFragment');
+    $('recordStatus').textContent='';
     open.removeAttribute('href');
     open.textContent='Finding fragment…';
     try {
       manifest ??= fetch('/chewmod/chewmod-model.json').then(r => r.json());
       const item=(await manifest).fragments[n-1];
       if(current!==n)return;
+      $('recordStatus').textContent=item.txid?'Zcash mainnet · Confirmed':'Web archive only';
       open.href=Bawk.endpoint(item.id);
       open.textContent='View fragment';
     } catch {

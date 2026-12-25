@@ -656,7 +656,7 @@
     Ee = 0;
   const p = window.TerminalModel,
     Pe = location.protocol === "file:",
-    Qt = "Genesis is available as 1,000 verified web records. Zcash publication is pending. Gemma is downloaded separately or opened from your device.",
+    Qt = "32 of 1,000 Genesis records are on Zcash. Block 3,712,802 · 8ed2ae83044a90a9addf346daf5cf263a5e74f184a33992c7c66be52acea77a6. Use /archive zcash for the receipt. All 1,000 records are served over the web. Gemma is a separate download.",
     ft = "Replies are generated on your CPU. Your prompts stay in this tab. Download providers can see file requests. Reloading clears the chat.",
     $t = () => p.name+" uses "+p.model+" on your device. "+(p.advanced?"Gemma loads separately. Its fingerprint is in record #0001.":"Each giraffe carries one of 1,000 Genesis records. Start a story and I’ll continue it.")+" Open /archive model for details.";
   function Gt(e) {
@@ -679,7 +679,7 @@
       .replace(/^chewmod[, ]+/, "")
       .replace(/\s+/g, " ")
       .trim();
-    if (/^(what is (zec|zcash)|why (use )?zcash)$/.test(n)) return "Zcash is a cryptocurrency with shielded transactions. ChewMod plans to use their 512-byte memo fields to store the Genesis model. The archive will be publicly readable. Your chat stays on this device.";
+    if (/^(what is (zec|zcash)|why (use )?zcash)$/.test(n)) return "Zcash is a cryptocurrency with shielded transactions. ChewMod has published the first 32 Genesis records in 512-byte memos. The public archive reader can recover them. Your chat stays on this device.";
     if (/^(is my (chat|conversation) private|who can read my (messages|chat)|do you upload my prompts)$/.test(n)) return ft;
     if (/^(is (the |this )?model on zcash|is chewmod on zcash|where are (the |your )?weights( stored)?|what is the zcash inscription id)$/.test(n)) return Qt;
     if (
@@ -1182,6 +1182,7 @@
   }
   function Wt(e) {
     if (!e) return ke(Ye);
+    if (/^(zcash|receipt|receipts|zec)$/i.test(e.trim()))return ke("#archive-zcash");
     const n = e.toLowerCase().split(/\s+/),
       a = window.TerminalArchive.find((o) =>
         n.every((s) =>
@@ -1200,7 +1201,7 @@
   t("controls").onclick = () => xe(!0);
   t("archiveTab").onclick = () => Wt();
   t("author").onclick = () => ke("#archive-index");
-  t("trialLink").onclick = () => t("info").close();
+  t("chainLink").onclick = t("trialLink").onclick = () => t("info").close();
   t("chatTab").onclick = () => {
     !t("terminal").hidden && u === A && ze(!1), ke("#terminal");
   };
