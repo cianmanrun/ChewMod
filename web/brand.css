@@ -87,7 +87,7 @@
  #library #reader article[data-title]{padding-top:22px}
  #contents #fullArchive{display:none}
 }
-#library #reader #findGiraffe{display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:12px;margin:18px 0}#library #reader #findGiraffe label{margin:0;width:auto}#library #reader #findGiraffe input{margin:0;width:100px}#library #reader #findGiraffe button{margin:0}
+#library #reader :is(#findGiraffe,#findReceipt){display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:12px;margin:18px 0}#library #reader :is(#findGiraffe,#findReceipt) label{margin:0;width:auto}#library #reader :is(#findGiraffe,#findReceipt) input{margin:0;width:100px}#library #reader :is(#findGiraffe,#findReceipt) button{margin:0}
 
 #banner .brainSelector{flex-basis:100%;display:flex;gap:4px;margin:2px 0 7px}
 #banner .brainSelector button{font:600 clamp(11px,1.1cqw,14px)/1.2 Inter,Arial,sans-serif;letter-spacing:-.025em;border-radius:6px;padding:8px 12px;border:1px solid #ccc;white-space:nowrap}
@@ -96,3 +96,19 @@
 #gemmaTerms{font:12px/1.6 Inter,Arial,sans-serif;text-align:center;margin:9px 0}
 #gemmaTerms a,#gemmaTerms button{text-decoration:underline;font:inherit;color:inherit}
 #gemmaTerms[hidden]{display:none}
+
+#reader #findReceipt{scroll-margin-top:16px}
+#reader #receiptResult{font:13px/1.5 'Geist Mono',monospace}
+#reader .receipt{border-top:1px solid #d7d7d7;margin:0}
+#reader .receipt:last-child{border-bottom:1px solid #d7d7d7}
+#library #reader .receipt summary{padding:14px 4px;font:500 14px/1.6 'Geist Mono',monospace}
+#library #reader .receipt summary small{float:right;margin:0;line-height:22px}
+#reader .receipt[open] summary{background:#fff5da}
+#reader .receiptBody{padding:0 4px 18px}
+#reader .receipt summary:hover{color:#795000}
+@media(max-width:480px){
+ #library #reader .receipt summary{font-size:12px}
+ #library #reader .receipt summary small{font-size:11px;line-height:19px}
+ #library #reader #findReceipt{gap:8px}
+ #library #reader #findReceipt input{width:80px}
+}

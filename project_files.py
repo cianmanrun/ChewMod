@@ -34,14 +34,34 @@ records = [data[i:i+512] for i in range(0,len(data),512)]
 receipts = json.loads((ROOT/'publication/receipts.json').read_bytes())
 confirmed = 0
 by_serial = {}
+seen_ids = set()
 for receipt in receipts:
     first,last = receipt['first'],receipt['last']
-    if (first != confirmed+1 or last != min(first+31,1000) or last < first
+    if (receipt['txid'] in seen_ids
+            or not all(re.fullmatch('[0-9a-f]{64}', receipt[name]) for name in ('block', 'rawSha256'))
+            or receipt['height'] < 1 or receipt['feeZat'] != (last-first+2)*1000
+            or first != confirmed+1 or last != min(first+31,1000) or last < first
             or receipt['network'] != 'Zcash mainnet' or not re.fullmatch('[0-9a-f]{64}',receipt['txid'])
             or hashlib.sha256(data[(first-1)*512:last*512]).hexdigest() != receipt['batchSha256']):
         raise ValueError('Unexpected publication receipt')
+    seen_ids.add(receipt['txid'])
     confirmed = last
     by_serial.update(dict.fromkeys(range(first,last+1),receipt['txid']))
+def render_status(text):
+    values = {
+        'PUBLISHED': f'{confirmed:,}',
+        'COUNT': str(len(receipts)),
+        'BYTES': f'{confirmed * 512:,}',
+        'FEES': f"{sum(r['feeZat'] for r in receipts) / 100000000:.5f}",
+        'RESTORE': ('All 1,000 records can be recovered from Zcash.' if confirmed == 1000
+                    else 'Full on-chain recovery requires all 1,000 records. The website has the complete archive.'),
+    }
+    for name, value in values.items():
+        text = text.replace('{{' + name + '}}', value)
+    return text
+
+
+FILES['txids.txt'] = ''.join(r['txid'] + '\n' for r in receipts).encode()
 FILES['receipts.json'] = (ROOT/'publication/receipts.json').read_bytes()
 index = dict(project='ChewMod', model='TinyStories 260K', format='CW3', network='Zcash', status='partial' if confirmed<1000 else 'complete', publishedRecords=confirmed, receipts=receipts,
              sha256=hashlib.sha256(data).hexdigest(), size=len(data), file='genesis.bin',
@@ -74,16 +94,16 @@ def articles():
     body=body.replace('{{ROOT}}',index['sha256'])
     rows=[]
     for r in receipts:
-        rows.append(f"""<section data-search="transaction receipt Zcash mainnet">
-<small>ZCASH MAINNET · BLOCK {r['height']:,}</small>
-<h2>Records #{r['first']:04d}–#{r['last']:04d}</h2>
+        rows.append(f"""<details class="receipt" data-start="{r['first']}" data-end="{r['last']}"{' open' if r['first']==1 else ''}>
+<summary>#{r['first']:04d}–#{r['last']:04d} <small>Block {r['height']:,}</small></summary>
+<div class="receiptBody">
 <p>{r['last']-r['first']+1} Sapling memos · {r['feeZat']/100000000:.5f} ZEC network fee</p>
 <small>TRANSACTION ID</small><code class="digest">{r['txid']}</code>
 <p><a href="https://blockchair.com/zcash/transaction/{r['txid']}" target="_blank" rel="noreferrer">View transaction</a> · <a href="/chewmod/receipts.json" target="_blank" rel="noopener">Receipt JSON</a></p>
 <small>BATCH SHA-256</small><code class="digest">{r['batchSha256']}</code>
 <button type="button" data-batch="{r['batchSha256']}" data-first="{r['first']}" data-last="{r['last']}">Check local record bytes</button>
-<div class="fileStatus" role="status"></div></section>""")
-    body=body.replace('{{RECEIPTS}}',''.join(rows))
+<div class="fileStatus" role="status"></div></div></details>""")
+    body=render_status(body.replace('{{RECEIPTS}}',''.join(rows)))
     for name in ('chewmod-zec.zip','chewmod-model.json','chewmod-herd.zip','chewmod-source.zip'):
         data=FILES[name]
         title, desc = LABELS[name]

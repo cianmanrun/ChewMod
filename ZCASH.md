@@ -1,6 +1,6 @@
 # ChewMod CW3 · Zcash publication and recovery
 
-**Partial publication.** Records #0001–#0032 were confirmed at Zcash mainnet height 3,712,802 in [transaction 8ed2ae83044a90a9addf346daf5cf263a5e74f184a33992c7c66be52acea77a6](https://blockchair.com/zcash/transaction/8ed2ae83044a90a9addf346daf5cf263a5e74f184a33992c7c66be52acea77a6). All 32 decrypted memos matched the first 16,384 archive bytes. The remaining 968 records have no mainnet receipt. With the reader and a synced node configured as below, run `python publication/verify_published.py` from the repository to verify published batches. See [receipts](publication/receipts.json). The site distributes a copy of the archive over HTTPS. It runs locally in the browser. There is no dependency on a second blockchain.
+**Zcash mainnet receipts.** Records #0001–#0032 were confirmed at Zcash mainnet height 3,712,802 in [transaction 8ed2ae83044a90a9addf346daf5cf263a5e74f184a33992c7c66be52acea77a6](https://blockchair.com/zcash/transaction/8ed2ae83044a90a9addf346daf5cf263a5e74f184a33992c7c66be52acea77a6). All 32 decrypted memos matched the first 16,384 archive bytes. The [index](publication/receipts.json) lists each verified batch in record order. With the reader and a synced node configured as below, run `python publication/verify_published.py` from the repository to verify published batches. See [receipts](publication/receipts.json). The site distributes a copy of the archive over HTTPS. It runs locally in the browser. There is no dependency on a second blockchain.
 
 ## Payload
 

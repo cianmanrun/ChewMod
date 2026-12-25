@@ -45,6 +45,25 @@
       finally { button.disabled=false; }
     };
   }
+  const batches = Array.from(document.querySelectorAll('#receiptList details'));
+  function revealRecord(serial) {
+    const match = batches.find(el => serial >= +el.dataset.start && serial <= +el.dataset.end);
+    const label = '#' + String(serial).padStart(4, '0');
+    $('receiptSerial').value = serial;
+    $('receiptResult').textContent = match
+      ? label + ' · ' + match.querySelector('small').textContent
+      : label + ' has no published receipt in this release.';
+    for (const row of batches) row.open = row === match;
+    if (match) match.querySelector('summary').focus({preventScroll:true});
+    requestAnimationFrame(() => $('findReceipt').scrollIntoView({block:'start'}));
+  }
+  $('findReceipt').onsubmit = event => {
+    event.preventDefault();
+    const serial = $('receiptSerial').valueAsNumber;
+    const hash = '#archive-zcash-' + serial;
+    if (location.hash === hash) revealRecord(serial);
+    else location.hash = hash;
+  };
   const items = Bawk.collection().items;
   let current=0, manifest;
   async function portrait() {
@@ -65,6 +84,12 @@
       const item=(await manifest).fragments[n-1];
       if(current!==n)return;
       $('recordStatus').textContent=item.txid?'Zcash mainnet · Confirmed':'Web archive only';
+      if (item.txid) {
+        const receipt = document.createElement('a');
+        receipt.href = '#archive-zcash-' + n;
+        receipt.textContent = 'View receipt';
+        $('recordStatus').append(' · ',receipt);
+      }
       open.href=Bawk.endpoint(item.id);
       open.textContent='View fragment';
     } catch {
@@ -74,6 +99,8 @@
   }
   $('findGiraffe').onsubmit=e=>{e.preventDefault();portrait()};
   function sync() {
+    const serial = /^#archive-zcash-([1-9][0-9]{0,2}|1000)$/.exec(location.hash);
+    if (serial) revealRecord(Number(serial[1]));
     if(!$('archive-herd').hidden && !current) portrait();
   }
   window.addEventListener('hashchange',sync);

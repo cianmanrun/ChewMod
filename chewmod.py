@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import re
-from project_files import ROUTES, FILES, MODEL, articles
+from project_files import ROUTES, FILES, MODEL, articles, render_status, confirmed
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT/'web'
@@ -19,7 +19,7 @@ names = {
 OVERRIDES = {}
 for prefix, files in names.items():
     key, = [k for k in TYPES if k.startswith(prefix)]
-    OVERRIDES[key] = '\n'.join((WEB/f).read_text(encoding='utf8') for f in files)
+    OVERRIDES[key] = render_status('\n'.join((WEB/f).read_text(encoding='utf8') for f in files))
 
 nav, docs = articles()
 OVERRIDES[ENTRY] = OVERRIDES[ENTRY].replace('{{CHAPTERS}}', nav).replace('{{ARCHIVE}}', docs)
@@ -51,9 +51,9 @@ def source(key):
 
 def directory():
     text = (ROOT/'site/directory.html').read_text(encoding='utf8').replace('BAWK','ChewMod')
-    top = text[:text.index('<p>')].replace('v0.1.0','v0.2.2').replace('Offline directory','Genesis directory')
+    top = text[:text.index('<p>')].replace('v0.1.0','v0.3.0').replace('Offline directory','Genesis directory')
     top = top.replace('color:#c62614','color:#80560a').replace('</style>', '.birds a:hover{background:#ffcd59;color:#111} .birds a:focus-visible{outline:2px solid #111} a{display:inline-block}</style><link rel="icon" href="/chewmod/logo.png">')
     links = ' · '.join(f'<a href="/content/{ENTRY}#archive-{k}">{label}</a>' for k,label in [
         ('index','Overview'),('model','Model'),('zcash','Zcash receipts'),('herd','Herd guide'),('privacy','Privacy'),
         ('setup','Local setup'),('files','Project files')])
-    return top+'<p><a href="/">Terminal</a> · '+links+'</p><h2>1,000 Genesis records</h2><p>Each giraffe represents one 512-byte record. Open a portrait and choose View data to inspect its bytes. Records #0001–#0032 are confirmed on Zcash. All 1,000 are available from this site.</p>'+text[text.index('</h2>',text.index('<h2>1,000 model fragments'))+5:]
+    return top+'<p><a href="/">Terminal</a> · '+links+'</p><h2>1,000 Genesis records</h2><p>Each giraffe represents one 512-byte record. Open a portrait and choose View data to inspect its bytes. Zcash mainnet receipts cover '+format(confirmed,',')+' of 1,000 records. All 1,000 are available from this site.</p>'+text[text.index('</h2>',text.index('<h2>1,000 model fragments'))+5:]
