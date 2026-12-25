@@ -1,15 +1,15 @@
 <article id="archive-index" hidden data-title="Overview">
 <small>CHEWMOD / 01</small><h1>Two public brains. A private conversation.</h1>
-<p>Pick a giraffe and give it the first line of a story. Genesis continues it on your device. Switch to Advanced for a conversation with Gemma. Neither model sends your words to an AI service.</p>
+<p>Pick a giraffe and give it the first line of a story. TinyStories continues it on your device. Switch to Gemma 3 for a conversation. Neither model sends your words to an AI service.</p>
 <section data-search="start chat prompt load download"><h2>Your first conversation</h2>
-<p>Start with <b>Genesis Brain</b>. Load the model, type “Once upon a time” and let the small network write the next lines. Genesis predicts a story one token at a time. It is too small for reliable answers to questions.</p>
-<p>For a conversation, switch to <b>Advanced Brain</b>. Review the Gemma terms and load the separate 184.5 MB file, or choose a local copy. Switching brains clears the current conversation. Both use the same local CPU runtime.</p>
+<p>Start with <b>TinyStories</b>. Load the model, type “Once upon a time” and let the small network write the next lines. TinyStories predicts a story one token at a time. It is too small for reliable answers to questions.</p>
+<p>For a conversation, switch to <b>Gemma 3</b>. Review the Gemma terms and load the separate 184.5 MB file, or choose a local copy. Switching models clears the current conversation. Both use the same local CPU runtime.</p>
 <a href="#terminal">Open Terminal</a></section>
 <section data-search="fragment giraffe inspect bytes"><h2>Why a thousand giraffes?</h2>
-<p>Genesis is split into 1,000 records, each small enough for one Zcash memo. Each record carries a piece of the network and the eight traits of its giraffe. Pick a giraffe, rotate it and choose <b>View data</b>. You can see the actual bytes behind that portrait and check their fingerprint.</p>
-<p>A single giraffe cannot run Genesis by itself. All 1,000 records are needed. Selecting a different face leaves the model unchanged.</p><a href="#archive-herd">Meet the Herd</a> · <a href="#archive-zcash">{{PUBLISHED}} of 1,000 on Zcash</a></section>
+<p>The Genesis archive stores TinyStories in 1,000 records, each small enough for one Zcash memo. Each record carries a piece of the network and the eight traits of its giraffe. Pick a giraffe, rotate it and choose <b>View data</b>. You can see the actual bytes behind that portrait and check their fingerprint.</p>
+<p>A single giraffe cannot run TinyStories by itself. All 1,000 records are needed. Selecting a different face leaves the model unchanged.</p><a href="#archive-herd">Meet the Herd</a> · <a href="#archive-zcash">{{PUBLISHED}} of 1,000 on Zcash</a></section>
 <section data-search="commands shortcuts help"><h2>Inside the terminal</h2><dl>
-<dt>/model</dt><dd>Check the filename and SHA-256 of the selected brain.</dd>
+<dt>/model</dt><dd>Check the filename and SHA-256 of the selected model.</dd>
 <dt>/whoami</dt><dd>Inspect the current model, prompt format and session.</dd>
 <dt>/settings</dt><dd>Adjust sampling, seed, reply length and voice.</dd>
 <dt>/again</dt><dd>Generate another answer to your last prompt.</dd>
@@ -20,19 +20,19 @@
 </article>
 <article id="archive-model" hidden data-title="Model">
 <small>CHEWMOD / 02</small><h1>Two brains, one terminal</h1>
-<p>Genesis is small enough to rebuild from the Herd. Advanced is an optional instruction model with a fingerprint inside the very first giraffe.</p>
-<section data-search="genesis checkpoint network gguf quantization cpu wasm tiny stories"><h2>Genesis Brain</h2>
+<p>TinyStories is small enough to rebuild from the Herd. Gemma 3 is an optional instruction model with a fingerprint inside the very first giraffe.</p>
+<section data-search="genesis checkpoint network gguf quantization cpu wasm tiny stories"><h2>TinyStories</h2>
 <dl><dt>Checkpoint</dt><dd><a href="https://github.com/karpathy/llama2.c" target="_blank" rel="noopener">Karpathy · TinyStories 260K</a></dd><dt>Archive</dt><dd>1,000 × 512 bytes</dd><dt>Weights</dt><dd>292,800 signed bytes · 9,150 scales</dd><dt>Context</dt><dd>256 tokens · single prefix</dd></dl>
 <p>Each record holds real quantized weights, eight traits and a slice of the recovery data. Combining all 1,000 records restores the model header, tokenizer, scales, gallery and rendering code. The browser expands the weights to a 1,185,376-byte GGUF before inference. Quantization changes the original floating-point weights.</p>
 <small>RECOVERED GGUF · SHA-256</small><code class="digest">{{DIGEST}}</code>
 <a href="#archive-files">Download the recovery kit</a></section>
-<section data-search="advanced gemma google unsloth gguf download license"><h2>Advanced Brain</h2>
+<section data-search="advanced gemma google unsloth gguf download license"><h2>Gemma 3</h2>
 <p>Google Gemma 3 270M IT uses a 1,024-token context here. The third-party Unsloth UD-IQ3_XXS file comes directly from Hugging Face or your own disk. The browser checks the file against the SHA-256 stored in the last 32 bytes of record #0001. That digest alone cannot recreate Gemma.</p>
 <code class="digest">a406b0dbc761a841c522146168b4bd0589bcb739c444f45356105715d438d126</code>
 <p><a href="https://huggingface.co/unsloth/gemma-3-270m-it-GGUF" target="_blank" rel="noopener">Checkpoint</a> · <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma terms</a> · <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Use policy</a></p></section>
 <section data-search="speed context answer replies settings temperature seed"><h2>What changes a reply?</h2>
 <p>Higher temperature allows more variety. Top p limits the pool of likely next tokens. A fixed seed helps you compare settings with the same input. Start a fresh chat between trials so earlier words do not change the comparison.</p>
-<p>Genesis uses only your latest line. Advanced can use up to three previous exchanges. The prompt and generated text must fit in the same context window. The model can make mistakes. Check important claims against original sources.</p></section>
+<p>TinyStories uses only your latest line. Gemma 3 can use up to three previous exchanges. The prompt and generated text must fit in the same context window. The model can make mistakes. Check important claims against original sources.</p></section>
 </article>
 <article id="archive-herd" hidden data-title="Herd guide">
 <small>CHEWMOD / 03</small><h1>One face per fragment</h1>
@@ -53,7 +53,7 @@
 <section data-search="zcash zec shielded privacy blockchain wallet inscription"><h2>Why Zcash?</h2><p>Zcash inspired a question for ChewMod. If anyone can check the model, why should they also see what you ask it?</p>
 <p>ChewMod keeps inference in your tab. The current release delivers files over the web. {{RESTORE}} You need no wallet, and no chat is written to the chain.</p></section>
 <section data-search="host server ip network public"><h2>What the host can see</h2>
-<p>Opening the site requests code, fonts and images. Loading the model or viewing a fragment requests more files. The host can observe ordinary request details such as your IP address and the files you request. A shared link may reveal your selected serial. Downloading Advanced also contacts Hugging Face and its file delivery service. You can open a local GGUF instead.</p></section>
+<p>Opening the site requests code, fonts and images. Loading the model or viewing a fragment requests more files. The host can observe ordinary request details such as your IP address and the files you request. A shared link may reveal your selected serial. Downloading Gemma 3 also contacts Hugging Face and its file delivery service. You can open a local GGUF instead.</p></section>
 <section data-search="messages private local export delete reset"><h2>What stays with you</h2>
 <p>Prompts and generated replies stay in the current tab. A refresh clears the conversation. Use <code>/save</code> first if you want a copy. The downloaded text remains on your device until you remove it. Extensions and other software with access to the page may still see what you type.</p></section>
 <section data-search="check devtools offline test"><h2>Check it yourself</h2>
@@ -61,7 +61,7 @@
 <section data-search="zec registry verification payload commitment"><h2>What can I verify today?</h2>
 <p>There are {{COUNT}} confirmed Zcash transactions covering {{PUBLISHED}} records. See <a href="#archive-zcash">Zcash receipts</a> for block heights and transaction IDs. This site serves all 1,000 records. The archive uses a separate public Sapling incoming viewing key to make the zero-value notes readable by anyone. Never send funds to those addresses.</p>
 <small>GENESIS ARCHIVE · SHA-256</small><code class="digest">{{ROOT}}</code>
-<p>The archive splits into 31 batches of 32 records and one batch of 8. Together they contain the full quantized Genesis weights and only a fingerprint of Gemma. Neither model receives your wallet address or publishes your prompts.</p>
+<p>The archive splits into 31 batches of 32 records and one batch of 8. Together they contain the full quantized TinyStories weights and only a fingerprint of Gemma. Neither model receives your wallet address or publishes your prompts.</p>
 <a href="#archive-files">Get the Genesis kit</a></section>
 </article>
 <article id="archive-setup" hidden data-title="Local setup">
@@ -77,7 +77,7 @@ python server.py</pre>
 python -m http.server 8080 --bind 127.0.0.1 --directory public</pre>
 <p>Visit <code>http://127.0.0.1:8080/ChewMod/</code>. Use an empty output directory on each build. The base path must match the URL where the files are served.</p></section>
 <section data-search="troubleshooting error download memory failed"><h2>If the load stops</h2>
-<p>Check free memory and disk space. Close other model tabs, retry the download and run <b>Verify files</b> in Terminal. For Advanced, check that your GGUF is the exact pinned version. For Genesis, run <code>python -m unittest test_zec_pack</code> in a checkout to verify the model and recovery process. Keep integrity checks enabled.</p></section>
+<p>Check free memory and disk space. Close other model tabs, retry the download and run <b>Verify files</b> in Terminal. For Gemma 3, check that your GGUF is the exact pinned version. For TinyStories, run <code>python -m unittest test_zec_pack</code> in a checkout to verify the model and recovery process. Keep integrity checks enabled.</p></section>
 </article>
 <article id="archive-zcash" hidden data-title="Zcash receipts">
 <small>CHEWMOD / 06</small><h1>{{PUBLISHED}} of 1,000 records on Zcash</h1>

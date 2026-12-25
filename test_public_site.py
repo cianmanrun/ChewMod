@@ -103,7 +103,9 @@ class PublicSiteTests(unittest.TestCase):
     def test_brain_order_and_receipt_navigation(self):
         markup = chewmod.source(chewmod.ENTRY)
         self.assertLess(markup.index('data-brain="advanced"'), markup.index('data-brain="genesis"'))
-        self.assertIn('data-brain="genesis" aria-pressed="true"', markup)
+        self.assertIn('data-brain="advanced" aria-pressed="false">Gemma 3</button>', markup)
+        self.assertIn('data-brain="genesis" aria-pressed="true">TinyStories</button>', markup)
+        self.assertIn('260K · Continue a story', markup)
         self.assertIn('id="findReceipt"', markup)
         rows = json.loads(FILES['receipts.json'])
         txids = FILES['txids.txt'].decode().splitlines()

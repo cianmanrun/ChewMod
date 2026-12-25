@@ -1,10 +1,10 @@
 // CW3. The browser and independent Python recovery must agree byte-for-byte.
 var Brains = (() => {
   const root = 'cb1dbc586fb4c1b67057f872dfe1b00dd6d792382c35a1c04132acf14df0c4f5';
-  const genesis = {name:'Genesis Brain', model:'TinyStories 260K', file:'ChewMod-stories260K-q8-expanded.gguf',
+  const genesis = {name:'TinyStories', model:'TinyStories 260K', file:'ChewMod-stories260K-q8-expanded.gguf',
     size:1185376, sha256:'1cbdaf9a728c25a4226bf2861b8978ee9c5b780dace781921791f1155a19e9c4',
     repo:'karpathy/llama2.c', revision:'stories260K / CW3', label:'Q8 → F32', context:256, advanced:false};
-  const advanced = {name:'Advanced Brain',model:'Gemma 3 270M IT',file:'gemma-3-270m-it-UD-IQ3_XXS.gguf',
+  const advanced = {name:'Gemma 3',model:'Gemma 3 270M IT',file:'gemma-3-270m-it-UD-IQ3_XXS.gguf',
     size:184517664, sha256:'a406b0dbc761a841c522146168b4bd0589bcb739c444f45356105715d438d126',
     repo:'unsloth/gemma-3-270m-it-GGUF', revision:'c90975dbd40c0c7b275fefaae758c3415c906238',label:'UD-IQ3_XXS',context:1024,advanced:true};
   const url = 'https://huggingface.co/'+advanced.repo+'/resolve/'+advanced.revision+'/'+advanced.file;

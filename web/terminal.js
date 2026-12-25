@@ -879,11 +879,11 @@
     t("hash").firstChild.data=p.sha256.slice(0,6)+"…"+p.sha256.slice(-4)+" ";
     t("revision").textContent=p.repo+" @ "+p.revision;
     t("instructions").textContent=p.advanced?"Gemma instruction format, up to three recent turns. No system prompt.":"Raw story prefix. Every generation starts from your latest line.";
-    t("brainTitle").textContent=p.name+" · "+p.model;
+    t("brainTitle").textContent=p.model;
     t("brainText").textContent=p.advanced?"Google’s instruction model in an Unsloth GGUF. Only its SHA-256 fingerprint is embedded in Genesis. Load the weights separately from Hugging Face or your own file.":"A small story-completion model trained by Andrej Karpathy. All the quantized weights can be rebuilt from the 1,000 giraffe records. Try starting a story rather than asking a question.";
     t("brainModel").textContent=p.model;
     t("brainFormat").textContent="GGUF · "+p.label;
-    t("brainHint").textContent=p.model+(p.advanced?" · Chat":" · Continue a story");
+    t("brainHint").textContent=p.advanced?"270M IT · Chat":"260K · Continue a story";
     t("brainSize").textContent=p.advanced?"184.5 MB":"512 KB";
     t("gemmaTerms").hidden=!p.advanced;
     t("gemmaLink").href=Brains.url;
@@ -897,7 +897,7 @@
   }
   for(const el of document.querySelectorAll("[data-brain]"))el.onclick=async()=>{
     if(K||Brains[el.dataset.brain].advanced===p.advanced)return;
-    if(D.length && !confirm("Switching brains clears this conversation. Continue?"))return;
+    if(D.length && !confirm("Switching models clears this conversation. Continue?"))return;
     if(R)await nt();else at();
     verifiedFile="";
     Object.assign(p,Brains[el.dataset.brain]);

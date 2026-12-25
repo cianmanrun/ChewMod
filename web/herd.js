@@ -591,14 +591,14 @@
       f(
         "p",
         "",
-        "Each of the 1,000 giraffes represents one verified fragment of the Genesis archive. Its number, coat, accessories and model bytes stay together. Genesis uses all 1,000 records. Gemma loads separately.",
+        "Each of the 1,000 giraffes represents one verified fragment of the Genesis archive. Its number, coat, accessories and model bytes stay together. TinyStories uses all 1,000 records. Gemma 3 loads separately.",
       ),
       f(
         "p",
         "",
         "Drag a giraffe to turn it or tap to spin. Open the three dots to inspect its bytes or save a PNG. Choose Hide background for a transparent export. Select any trait to find matching giraffes. Use Home to return to Terminal.",
       ),
-      f("b", "", "512,000 bytes \xB7 Genesis Q8 \xB7 SHA-256"),
+      f("b", "", "512,000 bytes \xB7 TinyStories Q8 \xB7 SHA-256"),
       f("code", "dim", me),
       f(
         "p",
