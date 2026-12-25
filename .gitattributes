@@ -1,0 +1,7 @@
+# Preserve the exact bytes covered by SHA256SUMS.txt.
+* -text
+*.py diff=python
+*.md diff
+*.txt diff
+*.yml diff
+*.json diff

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en" data-pins="f32b7d256abe00a28c9e5e8e792faaac04616d36f91d3106b969d171f58ba528i0" data-hash="93beb4df8365154b86269f576ce972d43e79ab70437524765f751822b552b6b1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAWK</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{display:grid;place-items:center;height:100dvh;background:white;color:#111;font:14px monospace}
+main{width:min(100vw,100dvh);aspect-ratio:1;position:relative;display:grid;place-items:center}
+canvas{display:block;width:100%}
+#bird{cursor:grab;touch-action:pan-y}
+@media(hover:hover){main:not(:hover):not(:focus-within) #more{opacity:0}}
+@media(max-width:170px){main:not(:hover):not(:focus-within) #more{opacity:0}}
+#info{position:absolute;inset:0;overflow:hidden}
+[hidden]{display:none}
+p{text-align:center;padding:1em}
+</style>
+<main><p id="status">Reading fragment…</p><canvas id="bird" tabindex="0" hidden></canvas>
+<div id="info" class="matrix" hidden></div></main>
+<script src="/content/d0fd2953e8d15176d31cc7d756d06be8fc14f8b42925801efabc6ee17abb1851i0"></script><script src="/content/b9a4a0b93ecd4f3aa0b6648f2c7f5f7d7fb1119ed47de08e1762aee6c4a4bdeei0"></script></html>
