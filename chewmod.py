@@ -1,6 +1,7 @@
 """Map the original inscription dependencies to the ChewMod presentation."""
 from pathlib import Path
 import json
+from project_files import ROUTES, FILES, articles
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT/'web'
@@ -8,7 +9,7 @@ TYPES = json.loads((ROOT/'content-types.json').read_bytes())
 ENTRY = json.loads((ROOT/'routes.json').read_bytes())['entry']
 names = {
     ENTRY: ('index.html',),
-    'c2a85d': ('terminal.js',),
+    'c2a85d': ('terminal.js','archive.js'),
     'd0fd29': ('giraffe.js','renderer.js'),
     'ddef40': ('herd.js',),
     '9f4e5d': ('viewer.js',),
@@ -18,6 +19,11 @@ for prefix, files in names.items():
     key, = [k for k in TYPES if k.startswith(prefix)]
     OVERRIDES[key] = '\n'.join((WEB/f).read_text(encoding='utf8') for f in files)
 
+nav, docs = articles()
+OVERRIDES[ENTRY] = OVERRIDES[ENTRY].replace('{{CHAPTERS}}', nav).replace('{{ARCHIVE}}', docs)
+OVERRIDES[ROUTES['archive']] = '''<!doctype html><html lang="en"><meta charset="utf-8">
+<title>ChewMod archive</title><meta http-equiv="refresh" content="0; url=/content/'''+ENTRY+'''#archive-index">
+<a href="/content/'''+ENTRY+'''#archive-index">ChewMod archive</a></html>'''
 PUBLIC = {'herd.webp':'image/webp', 'logo.png':'image/png', 'brand.css':'text/css; charset=utf-8'}
 def source(key):
     if key in OVERRIDES:
@@ -31,5 +37,9 @@ def source(key):
     return text
 
 def directory():
-    return (ROOT/'site/directory.html').read_text(encoding='utf8').replace('BAWK','ChewMod').replace('Noshi · Litecoin edition / local contents','Zcash edition / contents').replace('>Flock<','>Herd<')
-
+    text = (ROOT/'site/directory.html').read_text(encoding='utf8').replace('BAWK','ChewMod')
+    top = text[:text.index('<p>')]
+    links = ' · '.join(f'<a href="/content/{ENTRY}#archive-{k}">{label}</a>' for k,label in [
+        ('index','Overview'),('model','Model'),('herd','Herd guide'),('privacy','Privacy'),
+        ('setup','Local setup'),('files','Project files')])
+    return top+'<p><a href="/">Terminal</a> · '+links+'</p>'+text[text.index('<h2>1,000 model fragments'):]

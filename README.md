@@ -1,6 +1,6 @@
 # ChewMod
 
-[Open the terminal](https://cianmanrun.github.io/ChewMod/) · [Full directory](https://cianmanrun.github.io/ChewMod/directory.html) · [Original Noshi inscription](https://index.noshi.cc/content/ae759cf5cabf3471423ee00a518c826db536c80d568f8cb430b0f98ca2ecc9b2i0)
+[Open the terminal](https://cianmanrun.github.io/ChewMod/) · [Full directory](https://cianmanrun.github.io/ChewMod/directory.html) · [Project files](https://cianmanrun.github.io/ChewMod/#archive-files)
 
 **A public brain. A private conversation.**
 
@@ -10,9 +10,11 @@ The preserved source is the BAWK v0.1.0 Litecoin edition from Noshi. This releas
 
 ![ChewMod terminal](preview.png)
 
-## Model and archive The terminal runs Qwen3 0.6B Heretic in the browser using WebAssembly. Select **Load model** to download the model fragments. Allow about 400 MB of network traffic for a cold start. Conversations stay in the browser session.
+## Model and archive
 
-The archive contains the 35 Heretic archive pages, the Herd viewer, 1,000 individual fragment viewers, 32 recovery groups, the model runtime, and the original download attachments. See [NOTICES.txt](NOTICES.txt) and the original license and source links for attribution.
+The terminal runs Qwen3 0.6B Heretic in the browser using WebAssembly. Select **Load model** to download the model fragments. Allow about 400 MB of network traffic for a cold start. Conversations stay in the browser session.
+
+The [ChewMod archive](https://cianmanrun.github.io/ChewMod/#archive-index) documents the terminal, model, Herd, privacy boundaries, local setup and downloads. The downloads are generated from the checkout by project_files.py. Their digests are embedded with the page. Browser verification catches corrupt downloads but cannot authenticate the host. The upstream archive is preserved as source material in site/ for provenance. See [NOTICES.txt](NOTICES.txt) and the original license and source links for attribution.
 
 ## Run locally
 

@@ -49,3 +49,42 @@
   #banner .spec #author {margin:0}
 }
 @media (max-height:700px) and (max-width:640px) {#banner .spec{text-align:left}}
+
+#reader small{font:12px/1.5 'Geist Mono',monospace;color:#686868}
+#reader section{padding:24px 0 21px;margin:0;border-bottom:0}
+#reader section:last-child{border-bottom:0}
+#reader article>small{display:block;margin-bottom:14px;letter-spacing:.06em}
+#reader h1{margin-top:0}
+#reader dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;margin:16px 0}
+#reader dt,#reader pre,#reader code{font:13px/1.65 'Geist Mono',monospace}
+#reader dd{margin:0}
+#reader pre,#reader .digest{display:block;padding:12px 14px;background:#f6f6f6;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}
+#reader button{background:#111;color:#fff;font:500 13px/1.3 Inter,sans-serif;padding:11px 16px;border:0;border-radius:6px;cursor:pointer}
+#reader button:hover{background:#343434}
+#reader button:disabled{opacity:.6}
+#reader .fileActions,#reader form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#reader .fileActions details{margin:0;padding:0;border:0;font-size:13px}
+#reader .fileActions details[open]{flex-basis:100%}
+#reader summary{cursor:pointer}
+#reader .fileStatus:not(:empty){margin-top:10px;font-size:13px}
+#reader .lookup{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:20px;margin-top:20px}
+#reader canvas{display:block;width:100%;height:auto}
+#reader input{font:14px monospace;padding:9px;width:92px;background:#fff;border:1px solid #aaa;border-radius:5px;color:#111}
+#reader .lookup p{font-size:13px;margin:4px 0}
+#reader a{color:#191919;text-underline-offset:3px}
+#reader a:hover{color:#83530a}
+@media(max-width:520px){#reader .lookup{grid-template-columns:1fr;gap:12px}#reader dl{gap:6px 12px}#reader small{font-size:11px}}
+
+#library #reader article[data-title]{margin:0 0 60px;padding-top:var(--top)}
+#library #reader article>small{display:block;margin:0 0 12px;color:#765008}
+#library #reader article h1{margin-top:0}
+#library #reader article section{border-top:1px solid #ddd;border-bottom:0;padding:24px 0;margin:0}
+#library #reader article button{background:#151515;color:#fff;border:1px solid #151515;border-radius:6px;padding:10px 15px}
+#library #reader article button:hover{background:#393939}
+#library #reader article section small{font-size:12px;color:#626262}
+#library #reader article details[open] code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:760px){
+ #library #reader article[data-title]{padding-top:22px}
+ #contents #fullArchive{display:none}
+}
+#library #reader #findGiraffe{display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:12px;margin:18px 0}#library #reader #findGiraffe label{margin:0;width:auto}#library #reader #findGiraffe input{margin:0;width:100px}#library #reader #findGiraffe button{margin:0}

@@ -1,0 +1,81 @@
+<article id="archive-index" hidden data-title="Overview">
+<small>CHEWMOD / 01</small><h1>A public brain. A private conversation.</h1>
+<p>ChewMod lets you run a small language model in a browser. You can inspect the pieces that make up its brain, then ask a question without sending the conversation to an AI service.</p>
+<section data-search="start chat prompt load download"><h2>Your first conversation</h2>
+<p>Open Terminal and select <b>Load model</b>. Allow about 397 MB for the download and extra memory for inference. When the model is ready, try asking it to describe a giraffe without using the word “neck”. Watch the speed and context counters in Settings.</p>
+<a href="#terminal">Open Terminal</a></section>
+<section data-search="fragment giraffe inspect bytes"><h2>Why a thousand giraffes?</h2>
+<p>The model has 1,000 numbered fragments. We gave each one a face. Pick a giraffe, rotate it and choose <b>View data</b>. You can see the actual bytes behind that portrait and check their fingerprint.</p>
+<p>Each giraffe points to part of the same model. Switching from #0001 to #1000 changes the character you see, while every reply still uses the complete set of weights.</p><a href="#archive-herd">Meet the Herd</a></section>
+<section data-search="commands shortcuts help"><h2>Inside the terminal</h2><dl>
+<dt>/whoami</dt><dd>Inspect the current model, system prompt and session.</dd>
+<dt>/settings</dt><dd>Adjust sampling, seed, reply length and voice.</dd>
+<dt>/again</dt><dd>Generate another answer to your last prompt.</dd>
+<dt>/save</dt><dd>Download the current conversation as text.</dd>
+<dt>/new</dt><dd>Clear the conversation and keep the model ready.</dd>
+<dt>/unload</dt><dd>Clear the conversation and release the model.</dd>
+<dt>/archive</dt><dd>Search these notes. Try <code>/archive privacy</code>.</dd></dl></section>
+</article>
+<article id="archive-model" hidden data-title="Model">
+<small>CHEWMOD / 02</small><h1>Inside the model</h1>
+<p>ChewMod runs a quantized Qwen3 0.6B model. The weights are the numbers the network uses to predict the next token. Quantization reduces their size so a browser can run the model on a CPU.</p>
+<section data-search="qwen checkpoint network gguf quantization cpu wasm"><h2>Model specification</h2>
+<dl><dt>Checkpoint</dt><dd>p-e-w/Qwen3-0.6B-heretic</dd><dt>Format</dt><dd>GGUF · Q4_K_M</dd><dt>Model size</dt><dd>396,704,640 bytes</dd><dt>Runtime</dt><dd>WebAssembly · one CPU thread</dd><dt>Context</dt><dd>1,024 tokens</dd></dl>
+<p>Qwen3 is the base model. The checkpoint is a third-party modification by Philipp Emanuel Weidmann. ChewMod supplies the interactive terminal, the Herd and the tools for examining the weights.</p>
+<a href="/content/a65e0dd344312892a9ec21d3c024b0dab0e40b6ec8ae960d044faa4a8fc8c8d8i0" target="_blank" rel="noopener">Dependency licenses</a></section>
+<section data-search="integrity repair recovery checksum sha256"><h2>From fragments to a working model</h2>
+<p>The loader reads an ordered index, unpacks the fragments and checks their fingerprints. Each of the 32 recovery groups has a repair piece. If a single fragment is missing in a group, the other pieces and repair data can reconstruct it. Multiple missing pieces in the same group can stop the load.</p>
+<p>The final file must match this SHA-256 digest.</p><code class="digest">{{DIGEST}}</code>
+<a href="#archive-files">Get the verification files</a></section>
+<section data-search="speed context answer replies settings temperature seed"><h2>What changes a reply?</h2>
+<p>Higher temperature allows more variety. Top p limits the pool of likely next tokens. A fixed seed helps you compare settings with the same input. Start a fresh chat between trials so earlier words do not change the comparison.</p>
+<p>The context window includes instructions and recent turns. Long inputs leave less room for the answer. The model can make mistakes. Check important claims against original sources.</p></section>
+</article>
+<article id="archive-herd" hidden data-title="Herd guide">
+<small>CHEWMOD / 03</small><h1>One face per fragment</h1>
+<p>The number under a portrait is your place in the model. Pick a number to inspect its eight traits here, then open its fragment in the viewer.</p>
+<section data-search="lookup portrait accessories coat traits serial"><h2>Look up a giraffe</h2>
+<form id="findGiraffe"><label for="herdNumber">Serial</label><input type="number" id="herdNumber" min="1" max="1000" value="8" required><button type="submit">Inspect</button></form>
+<div class="lookup"><canvas width="360" height="360" id="archivePortrait" aria-label="Giraffe portrait"></canvas><div><b id="herdSerial"></b><p id="herdTraits" aria-live="polite"></p><a id="openFragment" target="_blank" rel="noopener">View fragment</a></div></div></section>
+<section data-search="rarity filter earrings pattern headwear mouth eyes backdrop neck"><h2>Read the percentages</h2>
+<p>The Herd counts how many of the 1,000 portraits share a trait. For example, a trait held by 122 giraffes appears on 12.2% of the collection. Select a trait in the viewer to find everyone with that feature.</p>
+<p>Each portrait combines a backdrop, coat, headwear, eyes, pattern, neckwear, mouth accessory and earrings. These frequencies describe appearances only. They do not measure intelligence or ownership.</p></section>
+<section data-search="export png image chat rotate"><h2>Keep a portrait</h2>
+<p>Open Herd, select a portrait and drag to rotate it. Use the menu on the portrait to save a PNG. Choose <b>Chat with ChewMod</b> to take that face into the terminal.</p>
+<button data-open-herd>Browse all 1,000</button></section>
+</article>
+<article id="archive-privacy" hidden data-title="Privacy">
+<small>CHEWMOD / 04</small><h1>What leaves your device?</h1>
+<p>ChewMod separates the public files you fetch from the conversation you have with them. The browser downloads the model and computes the answer locally.</p>
+<section data-search="zcash zec shielded privacy blockchain wallet inscription"><h2>Why Zcash?</h2><p>Zcash inspired a question for ChewMod. If anyone can check the model, why should they also see what you ask it?</p>
+<p>ChewMod keeps inference in your tab. The current release delivers files over the web. It has no verified Zcash inscription, needs no wallet and writes no chats to a blockchain.</p></section>
+<section data-search="host server ip network public"><h2>What the host can see</h2>
+<p>Opening the site requests code, fonts and images. Loading the model or viewing a fragment requests more files. The host can observe ordinary request details such as your IP address and the files you request. A shared link may reveal your selected serial.</p></section>
+<section data-search="messages private local export delete reset"><h2>What stays with you</h2>
+<p>Prompts and generated replies stay in the current tab. A refresh clears the conversation. Use <code>/save</code> first if you want a copy. The downloaded text remains on your device until you remove it. Extensions and other software with access to the page may still see what you type.</p></section>
+<section data-search="check devtools offline test"><h2>Check it yourself</h2>
+<p>Load the model, open the Network panel in your browser developer tools, then switch the browser to offline mode. Ask another question in the same tab. The model can answer without a network request. Reconnecting is necessary to fetch any files you have not loaded.</p></section>
+</article>
+<article id="archive-setup" hidden data-title="Local setup">
+<small>CHEWMOD / 05</small><h1>Run your own copy</h1>
+<p>Use a local checkout if you want to inspect the code, serve the terminal on your own computer or keep the model available without the public site.</p>
+<section data-search="install clone python server localhost download code"><h2>Start from the repository</h2><p>Install Git and Python 3.10 or newer. Leave room for the model, the Git checkout and your browser’s working memory. Run these commands in a terminal.</p>
+<pre>git clone https://github.com/cianmanrun/ChewMod.git
+cd ChewMod
+python verify.py
+python server.py</pre>
+<p>Use the localhost URL printed by the server. Keep that terminal open while using the site. Opening the HTML file directly bypasses the server that resolves model requests.</p></section>
+<section data-search="build pages static deployment base path"><h2>Build a static copy</h2><pre>python build_pages.py --base /ChewMod --out public/ChewMod
+python -m http.server 8080 --bind 127.0.0.1 --directory public</pre>
+<p>Visit <code>http://127.0.0.1:8080/ChewMod/</code>. Use an empty output directory on each build. The base path must match the URL where the files are served.</p></section>
+<section data-search="troubleshooting error download memory failed"><h2>If the load stops</h2>
+<p>Check free memory and disk space. Close other model tabs, retry the download and run <b>Verify files</b> in Terminal. If the same piece fails repeatedly on a local copy, run <code>python verify.py</code> and check the reported file against a clean checkout. Keep integrity checks enabled.</p></section>
+</article>
+<article id="archive-files" hidden data-title="Project files">
+<small>CHEWMOD / 06</small><h1>ChewMod project files</h1>
+<p>Inspect the model, explore the Herd offline or check a local copy. Your browser verifies each download against its SHA-256 fingerprint before saving it.</p>
+{{DOWNLOADS}}
+<section data-search="repository github source code full download"><h2>Full source code</h2>
+<p>The repository includes the terminal, 3D renderer, model fragments, local server and build tools. To run the complete project, start with the setup guide.</p>
+<a href="https://github.com/cianmanrun/ChewMod" target="_blank" rel="noopener">GitHub repository</a> · <a href="#archive-setup">Local setup</a></section>
+</article>

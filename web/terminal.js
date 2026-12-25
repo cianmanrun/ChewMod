@@ -1,11 +1,4 @@
 (() => {
-  const zt = {
-    parts: [
-      "2ea130a666156e3c289d5f770e4d16cb9cd5f842e9e4325a78dfd8d25d4b8b45i0",
-    ],
-    size: 1871,
-    sha256: "bbf45b3511d568b38d4b8e68cb93a5395a3b55a8debe0e4d4d84a7a463032e36",
-  };
   async function Ut(e) {
     if (!/^[a-f0-9]{64}i(0|[1-9]\d*)$/.test(e))
       throw Error("Invalid inscription ID.");
@@ -63,32 +56,6 @@
   }
   async function Ne(e) {
     return JSON.parse(await (await Ie(e)).text());
-  }
-  function _t() {
-    for (const e of document.querySelectorAll("button[data-key]"))
-      (e.hidden = !1),
-        (e.onclick = async () => {
-          const n = e.closest("section").querySelector(".status");
-          (e.disabled = !0), (n.textContent = "Verifying\u2026");
-          try {
-            const a = (await Ne(zt)).files[e.dataset.key],
-              o = await Ie(a),
-              s = document.createElement("a");
-            (s.href = URL.createObjectURL(o)),
-              (s.download = a.filename),
-              (s.textContent = "Save " + a.filename),
-              (n.textContent = "SHA-256 verified. "),
-              n.append(s),
-              s.click(),
-              setTimeout(() => {
-                URL.revokeObjectURL(s.href), s.remove();
-              }, 18e4);
-          } catch (a) {
-            n.textContent = a.message;
-          } finally {
-            e.disabled = !1;
-          }
-        });
   }
   const bt = {
       parts: [
@@ -281,93 +248,16 @@
       "26cb4514417f974bbd86278af544c2a789d9c35cbe98016ad624867c8ade65c9",
       "ee55c14e0322e6841fc16e4cd8296669a582db462bf56f48b2bda636a3042a9a",
     ],
-    litecoin: {
-      root: "0339fac890b3390156039a5c24b619f52c2b7945b1b150658b62bfc905c7186ei0",
-      sha256:
-        "d0fa030c5a40e70304429e14e5bf8f7a5980f26663afd87bae451fa5afa0a5c4",
-    },
   };
-  window.TerminalArchive = [
-    {
-      title: "Who was p-e-w?",
-      keywords:
-        "pew p-e-w philipp emanuel weidmann developer author biography mathematics engineer",
-      text: "Philipp Emanuel Weidmann was a software engineer with a degree in mathematics. He published Heretic under the name p-e-w. His interests included metaphysics, aesthetics and poetry.",
-      path: "history.html",
-      source: "The Heretic Archive \xB7 Biography",
-    },
-    {
-      title: "What is Heretic?",
-      keywords:
-        "heretic software tool project creator purpose refusal suppression retraining",
-      text: "Weidmann built Heretic to change how a language model responds without retraining it. The first release tested ways to reduce refusals while measuring how much other answers changed.",
-      path: "history.html#heretic",
-      source: "History \xB7 November 2025",
-    },
-    {
-      title: "How was this model made?",
-      keywords:
-        "trial 81 qwen qwen3 qwen3-0.6b 0.6b heretic 1.4.0 model origin modified release",
-      text: "Weidmann modified Qwen3-0.6B with Heretic 1.4.0. He published the complete model and a separate file containing just the changes. Both releases trace back to trial 81.",
-      path: "history.html#trial",
-      source: "Trial 81 \xB7 14 June 2026",
-    },
-    {
-      title: "What is abliteration?",
-      keywords:
-        "abliteration abliterated ablation directional decensored uncensored refusals",
-      text: "Abliteration is a nickname for directional ablation. In Heretic, it means reducing the influence of a pattern associated with refusals in a model\u2019s responses.",
-      path: "files.html#source",
-      source: "Heretic source \xB7 README",
-    },
-    {
-      title: "What did Weidmann write about AI?",
-      keywords:
-        "farewell quote quotes quotation letter freedom thought lens ai words 601",
-      text: "\u201CAI will be the lens through which you see the world, not just a tool for getting things done.\u201D \u2014 Philipp Emanuel Weidmann",
-      path: "farewell.html",
-      source: "Farewell \xB7 28 November 2026",
-    },
-    {
-      title: "What was Final Term?",
-      keywords:
-        "final term terminal emulator command shell history 2013 menus completion",
-      text: "Weidmann\u2019s terminal emulator recognized filenames and process IDs in command output. You could open a menu of actions for each item, collapse output or recall a command as you typed.",
-      path: "blog/final-term-a-modern-terminal-emulator.html",
-      source: "Final Term \xB7 16 April 2013",
-    },
-    {
-      title: "What is in the trial 81 download?",
-      keywords:
-        "lora adapter download trial 81 zip reproduce reproduction weights changes size journal",
-      text: "The ZIP includes Weidmann\u2019s LoRA adapter, its configuration, his study journal and reproduction records. The adapter contains changes to the model. It needs the original Qwen3-0.6B weights to work.",
-      path: "files.html#trial",
-      source: "Preserved files \xB7 Trial 81",
-    },
-    {
-      title: "How can I verify the archive?",
-      keywords:
-        "checksum checksums sha256 sha-256 hash hashes verify integrity download source files recovery",
-      text: "Open Preserved files and choose Verify and download. The browser checks the file against its recorded SHA-256 hash before saving. The page also includes instructions for offline recovery.",
-      path: "files.html",
-      source: "Preserved files \xB7 Verification",
-    },
-    {
-      title: "What changed in Heretic 2.0?",
-      keywords: "heretic 2.0 plugins update sycophancy agreement version",
-      text: "Heretic 2.0 added a plugin system. The project expanded to address other habits in model responses, including excessive agreement with the user.",
-      path: "history.html#two",
-      source: "Heretic 2.0 \xB7 1 November 2026",
-    },
-    {
-      title: "Where can I read his blog?",
-      keywords:
-        "blog site website essays writing world wide mann worldwidemann krill sequencer calendar",
-      text: "Weidmann called his blog World Wide Mann. The archive preserves fourteen posts from 2012 to 2015, including his designs for a calendar, a number sequence solver and a terminal news reader.",
-      path: "writing.html",
-      source: "World Wide Mann \xB7 Writing index",
-    },
-  ];
+  window.TerminalArchive = Array.from(document.querySelectorAll("#reader article, #reader section"), node => {
+    const chapter = node.closest("article");
+    return {
+      path: "#" + chapter.id,
+      source: chapter.dataset.title,
+      title: node.querySelector("h1,h2")?.textContent || "",
+      keywords: node.dataset.search || "",
+    };
+  });
   (() => {
     "use strict";
     let n, a, o, s;
@@ -857,61 +747,6 @@
       (L.onchange = f),
       f();
   })();
-  const Ft = {
-    parts: [
-      "b613965cb0df5ff3a4f43328f90e60db74678d6a050fd35e70d3e58202c88231i0",
-    ],
-    size: 272293,
-    sha256: "f2494185ec67847ae0fc24f80f10327107f76e0dc228e2bcc995a3dc70370ace",
-    zip: !0,
-  };
-  let Oe;
-  function kt() {
-    if (Oe) return;
-    const e = document.getElementById("reader"),
-      n = e.querySelector("[role=status]");
-    Oe = Ne(Ft)
-      .then((a) => {
-        for (const o of e.querySelectorAll("article")) {
-          const s = o.id.slice(8) + ".html",
-            i = new DOMParser()
-              .parseFromString(a[s], "text/html")
-              .querySelector("main");
-          if (!i) throw Error("Missing " + s);
-          i.querySelector(".directory")?.remove();
-          for (const l of i.querySelectorAll("[id]")) l.id = o.id + "-" + l.id;
-          for (const l of i.querySelectorAll("a[href]")) {
-            const c = l.getAttribute("href");
-            if (c.startsWith("#") && !c.startsWith("#blog/")) {
-              const [, h, q] = c.split("#");
-              l.href = "#archive-" + h.slice(0, -5) + (q ? "-" + q : "");
-              continue;
-            }
-            c.startsWith("#blog/") &&
-              (l.href = document.getElementById("fullArchive").pathname + c),
-              (l.target = "_blank"),
-              (l.rel = "noopener");
-          }
-          o.replaceChildren(...i.childNodes);
-        }
-        _t(),
-          (n.hidden = !0),
-          location.hash.startsWith("#archive-") &&
-            document
-              .getElementById(location.hash.slice(1))
-              ?.closest("section[id]")
-              ?.scrollIntoView({ block: "start" });
-      })
-      .catch(() => {
-        (Oe = null), (n.textContent = "Archive unavailable. ");
-        const a = document.createElement("button");
-        (a.textContent = "Retry"),
-          (a.onclick = () => {
-            (n.textContent = "Reading archive\u2026"), kt();
-          }),
-          n.append(a);
-      });
-  }
   addEventListener(
     "keydown",
     (e) => {
@@ -931,14 +766,9 @@
     Ee = 0;
   const p = window.TerminalModel,
     Pe = location.protocol === "file:",
-    Be = p.litecoin,
-    ye =
-      Be && Be.sha256 === p.sha256 && /^[0-9a-f]{64}i\d+$/.test(Be.root)
-        ? Be.root
-        : "",
-    Qt = "ChewMod is a Zcash-inspired browser terminal for Qwen3 0.6B Heretic. This build loads a verified copy of the original Litecoin model. No ChewMod weights have been inscribed on Zcash.",
+    Qt = "ChewMod runs locally. The model is distributed as verified web files. There is no ChewMod inscription on Zcash or another blockchain.",
     ft = "ChewMod runs in this browser tab on your CPU. Prompts and replies stay in the tab. Reloading clears the chat.",
-    $t = "ChewMod runs Qwen3 0.6B Heretic in your browser. Alibaba trained Qwen3. Philipp Emanuel Weidmann modified the model with Heretic, and Noshi prepared the original browser release.";
+    $t = "ChewMod is an independent browser terminal running a third-party Qwen3 0.6B model. All 1,000 giraffes share the same weights. Open /archive model to inspect the checkpoint.";
   function Gt(e) {
     if (
       /^(?:what am i wearing|what are you wearing|which (?:giraffe|character) are you|which fragment are you)[?!.]*$/i.test(
@@ -979,9 +809,7 @@
         n,
       )
     )
-      return ye
-        ? "Original Litecoin model root \u2014 " + ye
-        : "This copy has no Litecoin inscription ID.";
+      return Qt;
     if (
       /^(?:(?:who|what) (?:are you|is chewmod)|who (?:made|built|created|trained) (?:you|chewmod)|what model (?:are you|do you use))$/.test(
         n,
@@ -1013,13 +841,7 @@
         "Litecoin Foundation",
         "Charlie Lee launched Litecoin in October 2011. It uses Scrypt proof of work and has a supply cap of 84 million LTC.",
       ],
-      [/\babliteration\b/i, "Heretic archive", window.TerminalArchive[3]?.text],
-      [/\bheretic\b/i, "Heretic archive", window.TerminalArchive[1]?.text],
-      [
-        /\b(p-e-w|weidmann)\b/i,
-        "Heretic archive",
-        window.TerminalArchive[0]?.text,
-      ],
+      [/\b(chewmod|herd|giraffes)\b/i, "ChewMod", "ChewMod pairs 1,000 giraffes with the 1,000 fragments of a single local language model."],
     ];
   function At(e) {
     if (
@@ -1327,10 +1149,6 @@ Passage: ` +
 
 `);
   t("verification").textContent = "Standby";
-  ye &&
-    ((t("chainLabel").textContent = "Zcash edition"),
-    (t("rootId").textContent = ye),
-    (t("receipt").hidden = !1));
   function qe() {
     const e = Math.floor((performance.now() - Lt) / 1e3);
     (t("age").textContent = Math.floor(e / 60) + "m " + (e % 60) + "s"),
@@ -1592,8 +1410,8 @@ Passage: ` +
       !a)
     )
       return;
-    kt(), BawkVoice.stop();
-    const o = t("archive-" + e)?.matches("article") ? e : "index";
+    BawkVoice.stop();
+    const o = t("archive-" + e)?.matches("article") ? e : ({history:"model",writing:"herd",farewell:"privacy"}[e] || "index");
     for (const s of t("reader").querySelectorAll("article"))
       s.hidden = s.id !== "archive-" + o;
     for (const s of X.querySelectorAll("a"))
@@ -1618,12 +1436,8 @@ Passage: ` +
         ),
       );
     if (!a)
-      return V("No match. Try /archive trial 81 or /archive Heretic.", 3500);
-    ke(
-      a.path.startsWith("blog/")
-        ? "#archive-writing"
-        : "#archive-" + a.path.replace(".html", "").replace("#", "-"),
-    );
+      return V("No match. Try /archive herd or /archive privacy.", 3500);
+    ke(a.path);
   }
   t("restart").onclick = () => {
     history.replaceState(null, "", location.href.split("#")[0]),
@@ -1663,7 +1477,7 @@ Passage: ` +
   };
   ot();
   const qt = [
-      ["/archive", "Read the Heretic Archive", Wt],
+      ["/archive", "Search the ChewMod archive", Wt],
       ["/new", "Clear this conversation", at],
       ["/save", "Save this chat as text", Et],
       ["/again", "Retry the last answer", Ht],

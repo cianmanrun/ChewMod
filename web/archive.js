@@ -1,0 +1,65 @@
+(() => {
+  const $ = id => document.getElementById(id);
+  for (const button of document.querySelectorAll('#reader [data-key]')) {
+    const out = button.closest("section").querySelector(".fileStatus");
+    let previous;
+    button.onclick = async () => {
+      button.disabled = true;
+      out.textContent = 'Checking file…';
+      if (previous) URL.revokeObjectURL(previous);
+      try {
+        const {key, sha, size} = button.dataset;
+        const response = await fetch('/chewmod/' + key, {credentials:'omit',redirect:'error',signal:AbortSignal.timeout(45000)});
+        if (!response.ok) throw Error('File unavailable. Please retry.');
+        const data = await response.arrayBuffer();
+        if (data.byteLength !== Number(size)) throw Error('Unexpected file size. Refresh and try again.');
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+        if (Array.from(digest, x => x.toString(16).padStart(2,'0')).join('') !== sha)
+          throw Error('Integrity check failed. No file was saved.');
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(new Blob([data]));
+        previous = link.href = url;
+        link.download = key;
+        link.textContent = 'Save again';
+        out.textContent = 'SHA-256 verified. ';
+        out.append(link);
+        link.click();
+        setTimeout(() => {URL.revokeObjectURL(url); link.remove();}, 180000);
+      } catch (err) {
+        out.textContent = err.name === 'TimeoutError' ? 'Download timed out. Please retry.' : err.message;
+      } finally { button.disabled = false; }
+    };
+  }
+  const items = Bawk.collection().items;
+  let current=0, manifest;
+  async function portrait() {
+    const n = $('herdNumber').valueAsNumber;
+    if (!Number.isInteger(n) || n < 1 || n > 1000) return;
+    current = n;
+    const traits=items[n-1];
+    const pic=Bawk.bird(traits)(360);
+    $('archivePortrait').getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(pic),360,360),0,0);
+    $('herdSerial').textContent=Bawk.title(n);
+    $('herdTraits').textContent=Object.values(Bawk.attributes(traits)).join(' · ');
+    const open=$('openFragment');
+    open.removeAttribute('href');
+    open.textContent='Finding fragment…';
+    try {
+      manifest ??= fetch('/chewmod/chewmod-model.json').then(r => r.json());
+      const item=(await manifest).fragments[n-1];
+      if(current!==n)return;
+      open.href=Bawk.endpoint(item.id);
+      open.textContent='View fragment';
+    } catch {
+      manifest=null;
+      if(current===n)open.textContent='Index unavailable. Press Inspect to retry.';
+    }
+  }
+  $('findGiraffe').onsubmit=e=>{e.preventDefault();portrait()};
+  function sync() {
+    if(!$('archive-herd').hidden && !current) portrait();
+  }
+  window.addEventListener('hashchange',sync);
+  sync();
+  document.querySelector('[data-open-herd]').onclick=()=>$('flockBack').click();
+})();

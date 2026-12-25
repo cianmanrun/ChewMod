@@ -34,11 +34,15 @@ class Local(BaseHTTPRequestHandler):
   if key=='/__status':return self.send(json.dumps({'project':'ChewMod','entry':routes['entry'],'content':len(types)}).encode(),'application/json')
   if key=='/favicon.ico':
    self.send_response(204);self.end_headers();return
+  if key.startswith('/chewmod/') and key[9:] in chewmod.FILES:
+   return self.send(chewmod.FILES[key[9:]],'application/json' if key.endswith('.json') else 'application/zip')
+  if key=='/archive':
+   self.send_response(302);self.send_header('Location','/#archive-index');self.end_headers();return
   if key.startswith('/chewmod/') and key[9:] in chewmod.PUBLIC:
    return self.send((chewmod.WEB/key[9:]).read_bytes(),chewmod.PUBLIC[key[9:]])
   if key in ('/','/index.html','/directory.html'):
    return self.send((chewmod.directory() if key=='/directory.html' else chewmod.source(chewmod.ENTRY)).encode(),'text/html; charset=utf-8')
-  if key=='/archive' or key=='/flock':
+  if key=='/flock':
    self.send_response(302);self.send_header('Location','/content/'+routes[key[1:]]);self.end_headers();return
   match=re.fullmatch('/(content|r/undelegated-content)/([0-9a-f]{64}i[0-9]+)',key)
   if match and match[2] in types:

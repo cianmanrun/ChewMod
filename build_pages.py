@@ -64,6 +64,8 @@ def build(prefix, out):
         raise ValueError("Use a new, empty build directory")
     (out/'content').mkdir()
     (out/'chewmod').mkdir()
+    for name, data in chewmod.FILES.items():
+        (out/'chewmod'/name).write_bytes(data)
     for name in chewmod.PUBLIC:
         shutil.copyfile(chewmod.WEB/name, out/'chewmod'/name)
     for key, ext in SUFFIX.items():

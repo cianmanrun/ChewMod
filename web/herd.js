@@ -604,7 +604,7 @@
       f(
         "p",
         "",
-        "Each of the 1,000 giraffes represents one verified fragment of Qwen3 0.6B Heretic. Its number, coat, accessories and model bytes stay together. Chat assembles all 1,000 fragments in your browser.",
+        "Each of the 1,000 giraffes represents one verified fragment of the ChewMod language model. Its number, coat, accessories and model bytes stay together. Chat assembles all 1,000 fragments in your browser.",
       ),
       f(
         "p",
@@ -616,7 +616,7 @@
       f(
         "p",
         "",
-        "Qwen by Alibaba. Heretic by Philipp Emanuel Weidmann. Built on the original BAWK terminal by Noshi.",
+        "Open Archive in the terminal for the model specification, third-party credits and a downloadable offline edition of the Herd.",
       ),
     ),
       (x.parent || x.preview) &&
