@@ -115,3 +115,14 @@ class PublicSiteTests(unittest.TestCase):
         for row in rows:
             self.assertIn(f'data-start="{row["first"]}" data-end="{row["last"]}"', markup)
         self.assertNotRegex(markup, r'\{\{[A-Z]+\}\}')
+
+
+    def test_terminal_art_and_social_link(self):
+        html = chewmod.source(chewmod.ENTRY)
+        self.assertIn('href="https://x.com/chewmod"',html)
+        self.assertIn('href="/chewmod/dusk.css"',html)
+        self.assertIn('Two public brains. A private conversation.',html)
+        for name in ('savanna.png','plex.ttf','plex-license.txt','dusk.css'):
+            self.assertIn(name,chewmod.PUBLIC)
+            with zipfile.ZipFile(BytesIO(FILES['chewmod-source.zip'])) as source:
+                self.assertEqual(source.read('ChewMod/web/'+name), (chewmod.WEB/name).read_bytes())

@@ -26,7 +26,7 @@ OVERRIDES[ENTRY] = OVERRIDES[ENTRY].replace('{{CHAPTERS}}', nav).replace('{{ARCH
 OVERRIDES[ROUTES['archive']] = '''<!doctype html><html lang="en"><meta charset="utf-8">
 <title>ChewMod archive</title><meta http-equiv="refresh" content="0; url=/content/'''+ENTRY+'''#archive-index">
 <a href="/content/'''+ENTRY+'''#archive-index">ChewMod archive</a></html>'''
-PUBLIC = {'genesis.bin':'application/octet-stream', 'herd.webp':'image/webp', 'logo.png':'image/png', 'brand.css':'text/css; charset=utf-8'}
+PUBLIC = {'plex.ttf':'font/ttf', 'plex-license.txt':'text/plain; charset=utf-8', 'savanna.png':'image/png', 'dusk.css':'text/css; charset=utf-8', 'genesis.bin':'application/octet-stream', 'herd.webp':'image/webp', 'logo.png':'image/png', 'brand.css':'text/css; charset=utf-8'}
 # Publish only the live site, its runtime, portrait routes and credits.
 # Historical data remains in the git tree for provenance and verification.
 license_key, = [k for k in TYPES if k.startswith("a65e0dd")]

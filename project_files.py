@@ -75,7 +75,7 @@ add('chewmod-model.json','Genesis manifest',
 add('chewmod-herd.zip', 'Offline Herd',
     'Unzip the folder and open index.html. Look up any of the 1,000 giraffes, rotate the portrait and save a PNG without a network connection. The renderer source is included.',
     pack({'index.html':'web/studio.html','giraffe.js':'web/giraffe.js','renderer.js':'web/renderer.js','NOTICES.txt':'NOTICES.txt'}))
-sources = ['web/'+n for n in ('index.html','terminal.js','archive.html','archive.js','studio.html','brand.css','giraffe.js','renderer.js','herd.js','viewer.js','herd.webp','logo.png')]
+sources = ['web/'+n for n in ('index.html','terminal.js','archive.html','archive.js','studio.html','brand.css','dusk.css','savanna.png','plex.ttf','plex-license.txt','giraffe.js','renderer.js','herd.js','viewer.js','herd.webp','logo.png')]
 add('chewmod-zec.zip', 'Genesis recovery kit',
     'Rebuild the full TinyStories model and all portraits offline. Includes the actual 1,000 records, a standalone Python decoder and the public Sapling viewing key.',
     pack({'genesis.bin':'web/genesis.bin','recover_genesis.py':'recover_genesis.py','FORMAT.md':'ZCASH.md','receipts.json':'publication/receipts.json','reader.ivk':'publication/reader.ivk'}))

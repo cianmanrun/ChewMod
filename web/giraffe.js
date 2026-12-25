@@ -43,6 +43,7 @@ function sculptGiraffe(traits, {form, add, face, coat, ink, vertices}) {
     }
   }
   
+  const neckStart=vertices.length;
   const neck=Array.from({length:23},(_,i)=>{
     const t=i/22;
     return [-2.04+t*2.01,.53-.135*t,.5-.10*t,.47*(1-t),-.54+.48*t];
@@ -54,6 +55,7 @@ function sculptGiraffe(traits, {form, add, face, coat, ink, vertices}) {
     const t=i/8;
     ball(mane,.48-.5*t,-1.82+t*2.66,-1.03+.52*t,.127,.245,.15,"",6);
   }
+  for(let j=neckStart;j<vertices.length;j++) vertices[j].neck=true;
   skin([[-.55,.16,.18,0,.18],[-.49,.52,.48,0,.15],[-.36,.7,.66,0,.12],
     [-.22,.78,.76,0,.09],[-.08,.84,.804,0,.06],[.05,.865,.835,0,.04],
     [.16,.87,.831,0,.024],[.25,.865,.815,0,.022],[.33,.85,.793,0,.015],

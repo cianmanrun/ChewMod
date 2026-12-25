@@ -70,7 +70,31 @@
 <link rel="icon" href="data:,">
 
 <link rel="stylesheet" href="/content/bba5b7d02e090c06b689d36447ac6c5013d4e17750001ab529b5e90a9cdbbd18i0">
-<style>.herd-logo.wordmark{display:block;width:auto;height:auto;font:800 24px/1 Arial,sans-serif;letter-spacing:-1.5px;color:inherit}.heading .herd-logo.wordmark{font-size:clamp(24px,7cqw,41px)}.trait{min-height:0!important;padding-block:clamp(6px,1.3vh,13px)!important}.trait b{line-height:1.2}.heading h1{flex-wrap:wrap}.trait .swatch{flex-shrink:0} @media(max-width:650px){.herd-logo{font-size:17px}}</style></head>
+<style>.herd-logo.wordmark{display:block;width:auto;height:auto;font:800 24px/1 Arial,sans-serif;letter-spacing:-1.5px;color:inherit}.heading .herd-logo.wordmark{font-size:clamp(24px,7cqw,41px)}.trait{min-height:0!important;padding-block:clamp(6px,1.3vh,13px)!important}.trait b{line-height:1.2}.heading h1{flex-wrap:wrap}.trait .swatch{flex-shrink:0} @media(max-width:650px){.herd-logo{font-size:17px}}</style>
+<style>
+@font-face{font-family:Plex;src:url('/chewmod/plex.ttf');font-weight:700;font-display:swap}
+:root{--paper:#f8f8f6;--ink:#1d2029;--accent:#366345;--active:#d7eadc;--line:#d9dbdf}
+body{background:#0a0f27 url('/chewmod/savanna.png') center/cover fixed}
+main:is(#wall,#detail){padding:12px 16px 16px;gap:12px}
+#detail .feature{margin:12px auto 0;width:min(100%,1450px);padding:clamp(14px,2.5vw,36px);min-height:calc(100dvh - var(--bar) - 40px)}
+#detail .actions button{border-radius:11px}
+#detail #studio{border-radius:13px}
+#detail #traits .trait{border-radius:0}
+@media(max-width:820px){#detail .feature{max-width:580px;min-height:0;margin-top:8px}}
+main>header{background:#f7f7f9;border-radius:18px;padding:0 18px;border:0;box-shadow:0 4px 12px #0001}
+main>header button{border-radius:10px}
+main>header button:hover:enabled{background:#d7eadc;color:#203c2a}
+main .herd-logo.wordmark{font:700 22px/1 Plex,var(--mono);letter-spacing:-.055em;text-transform:uppercase}
+main .herd-logo.wordmark:after{content:"_"}
+#field{background:#10152a;border-radius:16px}
+#detail>section,#detail>div{background:var(--paper);border-radius:18px}
+#detail .trait,dialog,select{border-radius:12px}
+@media(max-width:700px){
+ main:is(#wall,#detail){padding:8px;gap:8px}
+ main>header{padding:0 8px;border-radius:14px}
+ main .herd-logo.wordmark{font-size:16px}
+}
+</style></head>
 <body>
 <main id="wall">
  <header>
@@ -349,7 +373,9 @@
     let h = Bawk.bird(Re, !0);
     function q(r, S, v, H, k) {
       const b = n.width;
-      a.putImageData(new ImageData(h(b, r, k, S, v, H), b, b), 0, 0);
+      const peek = e.matches('#terminal:not(.stage) #intro:not(.compact) #bird');
+      const angle = peek ? -.42 + .105*Math.sin(r+.29) : r;
+      a.putImageData(new ImageData(h(b, angle, peek ? 0 : k, S, v, H, peek), b, b), 0, 0);
     }
     const L = matchMedia("(prefers-reduced-motion: reduce)"),
       O = document.getElementById("status");
@@ -1338,4 +1364,33 @@
   t("back").onclick = _e;
   t("verify").hidden = Pe;
   t("verify").onclick = () => Ge(null, !1, !0);
+})();
+
+
+// Run the two opening lines once per page, without replaying on a tab change.
+(() => {
+  const word = document.querySelector('.typeWord');
+  const line = document.querySelector('#banner .tagline');
+  if (!word || !line || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      location.hash.startsWith('#archive')) return;
+  let delay=100;
+  for (const [node,duration] of [[word,95],[line,32]]) {
+    const text = node.textContent;
+    node.setAttribute('aria-label',text);
+    const chars = document.createDocumentFragment();
+    for(const ch of text) {
+      const letter = document.createElement('span');
+      letter.setAttribute('aria-hidden','true');
+      letter.textContent = ch;
+      letter.style.setProperty('--at',delay+'ms');
+      letter.style.setProperty('--tick',duration+'ms');
+      chars.append(letter);
+      delay+=duration;
+    }
+    node.replaceChildren(chars);
+    node.classList.add('typingOnce');
+    const cleanup=()=>{node.classList.replace('typingOnce','typed');node.textContent=text;};
+    setTimeout(cleanup,delay+80);
+    delay+=70;
+  }
 })();

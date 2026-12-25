@@ -958,6 +958,7 @@ var Bawk = (() => {
     for(const v of d){
       if(v.part==="collarStart") neck=true;
       if(neck){
+        v.neck=true;
         const [x,y,z]=v.p;
         v.p=[.22+.525*x, -.87+.65*y, -.245+.57*z];
       }
@@ -968,7 +969,7 @@ var Bawk = (() => {
       O,
       R = parseInt(f0[t[0]].slice(1), 16),
       r = (255 << 24) | ((R & 255) << 16) | (R & 65280) | (R >>> 16);
-    function P(c, U = -0.255, g = 0, M = 0.058, L = 0, f = 0) {
+    function P(c, U = -0.255, g = 0, M = 0.058, L = 0, f = 0, peek = false) {
       let F = g * c,
         Y = s(0.6, c / 620);
       S?.length !== c * c &&
@@ -1001,6 +1002,18 @@ var Bawk = (() => {
             c * (0.503 - 0.018 * f - 0.305 * (Q * (V * _ + X * n) + Z * a))),
           (W.z = V * n - X * _),
           (W.l = J(W.normal));
+        // Only the landing pose bends. Sweep the neck cross-sections along
+        // a curved centreline, then extend the last section beyond the edge.
+        if (peek) {
+          const dx = W.x/c - .52, dy = W.y/c - .58;
+          const axis = W.neck ? Math.max(0,dy) : 0, arc = Math.min(.38,axis);
+          const yaw = .245 + 2.35*arc, sn = Math.sin(yaw), cs = Math.cos(yaw);
+          const tail = axis - arc;
+          const forward = (Math.cos(.245)-cs)/2.35 + tail*sn;
+          const down = (sn-Math.sin(.245))/2.35 + tail*cs;
+          W.x = c*(.48 + .68*(dx*cs + (dy-axis)*sn + forward*1.33) + .84*tail);
+          W.y = c*(.53 + .68*(-dx*sn + (dy-axis)*cs + down*1.33));
+        }
       }
       for (let { i: W, j: _, k: G, color: n, flat: a, n: k } of m) {
         let l = d[W],

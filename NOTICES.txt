@@ -12,6 +12,8 @@ The optional Gemma GGUF is provided separately by Unsloth through Hugging Face.
 The browser terminal and viewer are adapted from the original work of Noshi Labs.
 The original project and legacy model are preserved in the source repository.
 
+IBM Plex Mono Bold © 2017 IBM Corp. Licensed under the SIL Open Font License 1.1. See web/plex-license.txt.
+
 Runtime and typeface notices follow.
 Includes @wllama/wllama-compat 4.0.0 (MIT). Runtime adapted by Noshi to use verified local WebAssembly only.
 
