@@ -2,19 +2,19 @@
 
 [Open the terminal](https://cianmanrun.github.io/ChewMod/) · [Full directory](https://cianmanrun.github.io/ChewMod/directory.html) · [Project files](https://cianmanrun.github.io/ChewMod/#archive-files)
 
-**A public brain. A private conversation.**
+**Two public brains. A private conversation.**
 
-ChewMod is a Zcash-inspired local AI terminal with a herd of 1,000 interactive 3D giraffes. Each serial maps to one checked model fragment. The gallery offers filters for background, coat, headwear, eyewear, pattern, neckwear, mouth accessories and earrings. Select a portrait to rotate it, check the original bytes, export artwork or take that character into chat.
+ChewMod runs two different language models in the browser. **Genesis Brain** is a tiny story-completion network. Its full quantized weights, vocabulary, 1,000 portraits and offline rendering code can be recovered from the 512 KB CW3 archive. **Advanced Brain** runs Google's Gemma 3 270M IT using a separate 184.5 MB [Unsloth GGUF](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF). Only its SHA-256 fingerprint is in the first record. Review the [Gemma terms](https://ai.google.dev/gemma/terms) and [use policy](https://ai.google.dev/gemma/prohibited_use_policy) before loading it. Prompts stay in the tab. The hosting and download providers can see ordinary file requests.
 
-The preserved source is the BAWK v0.1.0 Litecoin edition from Noshi. This release serves a copy of that data. It has no Zcash inscription or on-chain chat storage. No wallet is required. The inspiration for this edition is selective disclosure: the model is public and inference is local.
+**Zcash publication is pending.** Genesis is recoverable from the website today. No mainnet receipt is claimed. The [format, independent recovery and proof tests](ZCASH.md) describe the 1,000 zero-value Sapling records and their public archive viewing key. Never send funds to archive receivers. Using either model does not require a wallet or an API key.
 
 ![ChewMod terminal](preview.png)
 
 ## Model and archive
 
-The terminal runs Qwen3 0.6B Heretic in the browser using WebAssembly. Select **Load model** to download the model fragments. Allow about 400 MB of network traffic for a cold start. Conversations stay in the browser session.
+Select Genesis, start a story and press Enter. For questions, switch to Advanced. Changing models clears the current conversation. The browser checks the archive SHA-256, reconstitutes the quantized model and checks the GGUF before starting inference. The same check anchors the external Gemma file. Select a giraffe in Herd to filter by eight traits, inspect its 512 bytes, export PNG or take the character into chat.
 
-The [ChewMod archive](https://cianmanrun.github.io/ChewMod/#archive-index) documents the terminal, model, Herd, privacy boundaries, local setup and downloads. The downloads are generated from the checkout by project_files.py. Their digests are embedded with the page. Browser verification catches corrupt downloads but cannot authenticate the host. The upstream archive is preserved as source material in site/ for provenance. See [NOTICES.txt](NOTICES.txt) and the original license and source links for attribution.
+Run `python -B -m unittest test_zec_pack` to check shuffled recovery, corrupt and missing data, every portrait and rejection of inconsistent receipts. The publisher uses a separate pinned Rust dependency graph. The web application reads no owner material. Keep operator files outside the source tree.
 
 ## Run locally
 

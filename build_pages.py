@@ -75,16 +75,12 @@ def build(prefix, out):
             dst.write_text(adapt(chewmod.source(key), prefix),encoding='utf8',newline='\n')
         else:
             shutil.copyfile(src,dst)
-    raw=out/'r'/'undelegated-content'
-    raw.mkdir(parents=True)
-    manifest=json.loads((SITE/'content'/ROUTES['manifest']).read_bytes())
-    for key in manifest['ids']:
-        shutil.copyfile(SITE/'r'/'undelegated-content'/key,raw/(key+'.bin'))
+    # All active records are in /chewmod/genesis.bin. No legacy weight shards.
     shutil.copyfile(out/'content'/(ROUTES['entry']+'.html'),out/'index.html')
     directory=adapt(chewmod.directory(),prefix)
     (out/'directory.html').write_text(directory.replace('href="/"','href="'+prefix+'/"'),encoding='utf8')
     (out/'.nojekyll').touch()
-    print('Published',len(SUFFIX),'resources and',len(manifest['ids']),'model pieces to',out)
+    print('Published',len(SUFFIX),'resources and',1000,'model pieces to',out)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

@@ -239,9 +239,9 @@ var Bawk = (() => {
     for (let o = 0; o < t.length; o++) e = (e >>> 8) ^ N0[(e ^ t[o]) & 255];
     return (e ^ -1) >>> 0;
   }
-  var P0 = "d0fa030c5a40e70304429e14e5bf8f7a5980f26663afd87bae451fa5afa0a5c4",
-    $0 = 396704640,
-    r0 = 396705,
+  var P0 = "cb1dbc586fb4c1b67057f872dfe1b00dd6d792382c35a1c04132acf14df0c4f5",
+    $0 = 512000,
+    r0 = 512,
     c0 = (t) => Math.min(r0, $0 - t * r0),
     w0 = (t, e = !1) => {
       if (!O0.test(t)) throw Error("Invalid inscription ID.");
@@ -1242,7 +1242,7 @@ var Bawk = (() => {
   }
   function J0(t, { i: e, raw: o, hash: i, packed: s }) {
     let p = e * r0,
-      b = 740,
+      b = 32,
       d = Math.ceil(o.length / b),
       m = (y) => y.toLocaleString("en-US");
     t.innerHTML = `<style>

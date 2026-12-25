@@ -1,33 +1,36 @@
-# ChewMod / offline payload format 1
+# ChewMod CW3 · Zcash publication and recovery
 
-This kit contains no signed transactions, seed material, private network credentials or Zcash receipts. It cannot spend or transmit funds. Its root is a release fingerprint, not proof of inclusion or a token ID. Shielded notes are encrypted and their data is not indexed publicly by serial.
+**Release status — prepared, not broadcast.** No transaction ID in this release is a claim of inclusion. The site distributes a copy of the archive over HTTPS. It runs locally in the browser. There is no dependency on a second blockchain.
 
-## Reproduce
+## Payload
 
-Use Python 3.10 or newer. In a full clone, run:
+The SHA-256 of the 512,000-byte file is `cb1dbc586fb4c1b67057f872dfe1b00dd6d792382c35a1c04132acf14df0c4f5`. The Genesis model is a lossy Q8 conversion of [stories260K](https://huggingface.co/ggml-org/models/blob/main/tinyllamas/stories260K.gguf) from Karpathy’s llama2.c project. The original GGUF has SHA-256 `270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d`. Each group of 32 little-endian floats uses the maximum absolute value divided by 127, floored at 1e-15, as its float32 scale. Round each normalized value to the nearest signed byte, ties to even. The committed file can restore the quantized model exactly. It cannot restore the original unquantized floats.
 
-    python zec_pack.py estimate
-    python zec_pack.py pack new-pack
-    python zec_pack.py check new-pack
-    python zec_pack.py restore new-pack --out new-copy
+Each giraffe owns a 512-byte binary record, intended for one zero-value Sapling memo. Integer fields are unsigned big endian unless noted.
 
-The pack and output directories must be new. Allow 1 GB extra disk space. To verify outside the checkout, place registry.json and all 1,001 .memos files in one directory. Run the standalone Python script with a trusted fingerprint obtained independently:
+|Offset|Content|
+|---|---|
+|0|FF 43 57 33|
+|4|Two-byte serial, 1 to 1000|
+|6|Eight trait nibbles, high nibble first|
+|10|Two-byte weight length W|
+|12|Two-byte recovery length A|
+|14|W signed int8 weights, then A recovery bytes, then zero padding|
+|480 in record 1 only|32 bytes of SHA-256 for the external Gemma GGUF|
 
-    python zec_pack.py restore new-pack --root TRUSTED_CMR1_HEX --out new-copy
+Order by serial, reject gaps or repeats and verify the full digest. Join the two streams separately. The recovery stream starts with a 4-byte GGUF header length, 4-byte group count, 32-byte reconstructed model digest, GGUF header including tokenizer, 9,150 little-endian float32 scales and an XZ-compressed UTF-8 JSON bundle of the offline gallery and notices. Expand every weight using its group scale and append little-endian float32 values to the header. Expected GGUF SHA-256 is `1cbdaf9a728c25a4226bf2861b8978ee9c5b780dace781921791f1155a19e9c4`. Gemma weights are **not** in this archive.
 
-The recovery result is the GGUF file and the offline portrait viewer. This pack does not include the chat runtime, full site, or 32 extra repair files. Never open recovered executable material unless you trust its source. A fingerprint provided by the same party as a file is not independent authentication.
+## Recover locally
 
-## Records
+Run `python recover_genesis.py web/genesis.bin recovered` from the repository. In the downloadable kit use `python recover_genesis.py genesis.bin recovered`. Use a new destination. Open recovered/index.html locally or load the recovered GGUF in a compatible llama.cpp runtime. No model server or wallet is needed.
 
-Zero identifies the canonical ASCII JSON bundle of the offline viewer and credits. Records 1–1000 correspond to the numbered giraffes in the same order as the model manifest. Each stores the exact compressed HAT2 file, with its original 72-byte header. Its digest covers the unpacked GGUF fragment. The eight renderer trait numbers occupy successive high and low nibbles, in the same order as the Herd viewer.
+## Publication tools
 
-Each .memos file consists of ordered, fixed 512-byte records. All numbers are unsigned and big-endian. Bytes 0–3 are FF 43 4D 31, bytes 4–5 are the serial, 6–7 are the zero-based part, 8–9 the part count, 10–11 the actual data length, 12–15 the four trait bytes. Bytes 16–511 contain up to 496 data bytes and zero padding. The first byte uses the binary memo convention in [ZIP 302](https://zips.z.cash/zip-0302). There is no native Zcash NFT or inscription standard implied by this layout.
+Build with `cargo build --locked --release --manifest-path publication/Cargo.toml`. The bundled prover includes the Sapling parameters. Put the executable on PATH. The reader.ivk file is an intentionally public incoming viewing key for zero-value records, generated independently from the funding wallet. All records are public. Never use these memo receivers for funds.
 
-CMT1 is the four-byte ASCII prefix of a per-record commitment, followed by the two-byte serial, four trait bytes and 32-byte digest. The overall 36-byte CMR1 payload consists of the ASCII prefix CMR1 and SHA-256 of the concatenation of ChewMod/v1 with a single null terminator, the binary GGUF digest, then the 1,001 binary CMT1 records in order. It binds the content and traits, not a particular compression. Recheck the entire model hash after reconstruction.
-
-## Publication boundaries
-
-The figures printed by estimate assume a single shielded pool with at most as many spends as outputs, a single change output per batch, no additional padding or cross-pool costs and 1,000 zatoshis per logical action under [ZIP 317 revision 2](https://zips.z.cash/zip-0317). The output counts are scenarios, not network or wallet guarantees. In particular, identical recipient handling, wallet output limits, pool support, transaction policy, proofs, ordering, fee selection, recovery and independent reading must be checked before any broadcast.
-
-Public recovery would require a separate publication-only viewing arrangement, finalized transaction locations and a reproducible reader. Never disclose a spending key or a personal wallet's viewing key. Publishing only the 36-byte commitment or individual receipts cannot recover the model. No transaction builder, signer, indexer or network reader is included.
-
+* `chewmod-publish trial 0 web/genesis.bin` builds proofs with a nonexistent input and checks all decoded records and change. Repeat for batch numbers 0 through 31. Trials do not access the network.
+* `python publication/check_chain.py PATH_TO_EXECUTABLE` tests two chained transactions with an ephemeral account, a synthetic funding output, duplicate rejection, txid checking and recovery. It does not broadcast.
+* The offline `prepare` command accepts a zero-based batch number, archive filename, previous raw binary transaction filename, previous txid, output index, target block height and owner address in that order. The signer must supply its 64-byte BIP39 seed via an anonymous stdin pipe on a trusted device. Keep key material out of arguments, logs, shells, websites and repositories. Account zero uses the first external transparent receiver at m/44'/133'/0'/0/0. Signed bytes are sensitive until broadcast.
+* Before signing, independently check the funding output, confirmations, unspent status, current consensus upgrade and fees against a synced mainnet node. Batch 0 requires one confirmed P2PKH output. Each subsequent batch spends only the preceding transaction’s confirmed change at output zero. Persist the submitted txid and confirm it before advancing. If a submission times out, check the txid and input before any retry. Never silently replace a pending transaction. The helper has no broadcast function.
+* There are 31 batches of 32 records and a last batch of 8. Under [ZIP 317 revision 2](https://zips.z.cash/zip-0317) at 1,000 zatoshis per action and one transparent input and change, planned fees are 31 × 33,000 + 9,000 = 1,032,000 zatoshis. Minimum final change is 10,000 zatoshis. Node relay and inclusion must still be checked. Do a single pilot batch before committing to the remainder.
+* After publication, independently obtain the 32 confirmed txids, one per line. Run `python publication/restore.py txids.txt output` with the reader and a local Zcash CLI on PATH. A trusted synced node with historical transaction and block header access is required. This read-only path checks mainnet, confirmations (default 10), block references, raw transaction IDs, memo counts, zero values, serials and both file hashes, then saves a receipt list. Use an independently operated node for trust-minimized inclusion checks. No receipt list is bundled before publication.

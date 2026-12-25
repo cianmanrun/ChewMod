@@ -5,7 +5,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import hashlib
 import json
 import re
-import zec_pack
+
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT/'web'
@@ -30,25 +30,25 @@ def pack(paths):
             z.writestr(info, (ROOT/path).read_bytes())
     return output.getvalue()
 
-index = {k:MODEL[k] for k in ('repo','revision','file','size','sha256','conversion')}
-index['project'] = 'ChewMod'
-index['fragments'] = [dict(serial=i+1, id=ref, sha256=PINS['pieces'][i],
-                            packedBytes=PINS['sizes'][i])
-                      for i,ref in enumerate(MODEL['ids'])]
-index['recovery'] = [dict(group=i+1,id=ref,sha256=PINS['repair'][i])
-                     for i,ref in enumerate(MODEL['repairs'])]
-add('chewmod-model.json', 'Model manifest',
-    'Check the exact checkpoint, the complete model digest and the fingerprints of all 1,000 unpacked fragments and 32 recovery pieces. The weights are downloaded separately in Terminal.',
-    json.dumps(index, indent=2).encode())
+data = (WEB/'genesis.bin').read_bytes()
+records = [data[i:i+512] for i in range(0,len(data),512)]
+index = dict(project='ChewMod', model='TinyStories 260K', format='CW3', network='Zcash', status='prepared',
+             sha256=hashlib.sha256(data).hexdigest(), size=len(data), file='genesis.bin',
+             ggufSha256='1cbdaf9a728c25a4226bf2861b8978ee9c5b780dace781921791f1155a19e9c4',
+             advanced=dict(model='Gemma 3 270M IT', sha256=records[0][-32:].hex(),included=False),
+             batches=32, fragments=[dict(serial=i+1,id=ref,sha256=hashlib.sha256(records[i]).hexdigest(),
+             traits=records[i][6:10].hex(), packedBytes=512) for i,ref in enumerate(MODEL['ids'])])
+add('chewmod-model.json','Genesis manifest',
+    'Check the 1,000 record fingerprints, trait codes, recovered GGUF and independent Gemma digest. IDs are local portrait routes. No transactions have been published.',
+    json.dumps(index,indent=2).encode())
 add('chewmod-herd.zip', 'Offline Herd',
     'Unzip the folder and open index.html. Look up any of the 1,000 giraffes, rotate the portrait and save a PNG without a network connection. The renderer source is included.',
     pack({'index.html':'web/studio.html','giraffe.js':'web/giraffe.js','renderer.js':'web/renderer.js','NOTICES.txt':'NOTICES.txt'}))
 sources = ['web/'+n for n in ('index.html','terminal.js','archive.html','archive.js','studio.html','brand.css','giraffe.js','renderer.js','herd.js','viewer.js','herd.webp','logo.png')]
-registry = zec_pack.registry()
-add('chewmod-zec.zip', 'Zcash preparation kit',
-    'Inspect the offline registry, reproduce the 512-byte memo layout and verify recovered fragments. The kit includes a Python codec and the data format. It contains no transactions or wallet keys.',
-    pack({'zec_pack.py':'zec_pack.py','FORMAT.md':'ZCASH.md','registry.json':'web/registry.json'}))
-sources += ['web/trait-codes.json','web/registry.json','zec_pack.py','ZCASH.md','test_zec_pack.py','README.md','NOTICES.txt','render-herd.mjs','chewmod.py','project_files.py','verify.py','server.py','build_pages.py','routes.json','content-types.json']
+add('chewmod-zec.zip', 'Genesis recovery kit',
+    'Rebuild the full TinyStories model and all portraits offline. Includes the actual 1,000 records, a standalone Python decoder and a public Sapling archive reader.',
+    pack({'genesis.bin':'web/genesis.bin','recover_genesis.py':'recover_genesis.py','FORMAT.md':'ZCASH.md','reader.ivk':'publication/reader.ivk'}))
+sources += ['web/trait-codes.json','web/brains.js','web/fragment.js','recover_genesis.py','publication/restore.py','publication/check_chain.py','publication/src/main.rs','publication/src/batch.rs','publication/Cargo.lock','publication/Cargo.toml','publication/reader.ivk','ZCASH.md','test_zec_pack.py','README.md','NOTICES.txt','render-herd.mjs','chewmod.py','project_files.py','verify.py','server.py','build_pages.py','routes.json','content-types.json']
 add('chewmod-source.zip', 'ChewMod source snapshot',
     'Read the terminal, portrait generator, local server and build scripts from this release. This compact source package excludes the model, runtime binaries and other large dependencies. Clone the full repository to run the terminal.',
     pack({n:n for n in sources}))
@@ -58,7 +58,7 @@ def articles():
     nav = ''.join(f'<li><a href="#archive-{slug}"><svg aria-hidden="true"><use href="#page"/></svg>{title}</a></li>'
                   for slug,title in re.findall(r'<article id="archive-(\w+)" hidden data-title="([^"]+)">', body))
     sections = []
-    body=body.replace('{{ROOT}}',registry['rootPayloadHex'])
+    body=body.replace('{{ROOT}}',index['sha256'])
     for name, data in FILES.items():
         title, desc = LABELS[name]
         digest = hashlib.sha256(data).hexdigest()
@@ -66,5 +66,5 @@ def articles():
 <small>{name} · {len(data):,} bytes</small><h2>{title}</h2><p>{desc}</p>
 <div class="fileActions"><button data-key="{name}" data-sha="{digest}" data-size="{len(data)}">Verify and download</button>
 <details><summary>SHA-256</summary><code class="digest">{digest}</code></details></div><div class="fileStatus" role="status"></div></section>''')
-    return nav,body.replace('{{DIGEST}}', MODEL['sha256']).replace('{{DOWNLOADS}}',''.join(sections))
+    return nav,body.replace('{{DIGEST}}', index['ggufSha256']).replace('{{DOWNLOADS}}',''.join(sections))
 

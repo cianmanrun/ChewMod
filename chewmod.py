@@ -9,9 +9,10 @@ TYPES = json.loads((ROOT/'content-types.json').read_bytes())
 ENTRY = json.loads((ROOT/'routes.json').read_bytes())['entry']
 names = {
     ENTRY: ('index.html',),
-    'c2a85d': ('terminal.js','archive.js'),
+    'c2a85d': ('brains.js','terminal.js','archive.js'),
     'd0fd29': ('giraffe.js','renderer.js'),
-    'ddef40': ('herd.js',),
+    'ddef40': ('brains.js','herd.js'),
+    'b9a4': ('brains.js','fragment.js'),
     '9f4e5d': ('viewer.js',),
 }
 OVERRIDES = {}
@@ -24,7 +25,7 @@ OVERRIDES[ENTRY] = OVERRIDES[ENTRY].replace('{{CHAPTERS}}', nav).replace('{{ARCH
 OVERRIDES[ROUTES['archive']] = '''<!doctype html><html lang="en"><meta charset="utf-8">
 <title>ChewMod archive</title><meta http-equiv="refresh" content="0; url=/content/'''+ENTRY+'''#archive-index">
 <a href="/content/'''+ENTRY+'''#archive-index">ChewMod archive</a></html>'''
-PUBLIC = {'herd.webp':'image/webp', 'logo.png':'image/png', 'brand.css':'text/css; charset=utf-8'}
+PUBLIC = {'genesis.bin':'application/octet-stream', 'herd.webp':'image/webp', 'logo.png':'image/png', 'brand.css':'text/css; charset=utf-8'}
 def source(key):
     if key in OVERRIDES:
         return OVERRIDES[key]

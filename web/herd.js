@@ -411,16 +411,7 @@
       e.replaceWith(o),
       o.append(e);
   }
-  async function Be(e) {
-    if (
-      (x.map
-        ? ((P ??= await ue(x.map, x.digest)), (D ??= await ue(P.pin, P.digest)))
-        : (D ??= await (await fetch(x.pins)).json()),
-      D.model !== me)
-    )
-      throw Error("Wrong model.");
-    return Re(e, D, P?.ids);
-  }
+  async function Be(e) { return Brains.slot(e); }
   function ne(e = "", o = 0) {
     (L = H.has(e) ? e : ""),
       (k = H.get(L) || T),
@@ -604,14 +595,14 @@
       f(
         "p",
         "",
-        "Each of the 1,000 giraffes represents one verified fragment of the ChewMod language model. Its number, coat, accessories and model bytes stay together. Chat assembles all 1,000 fragments in your browser.",
+        "Each of the 1,000 giraffes represents one verified fragment of the Genesis archive. Its number, coat, accessories and model bytes stay together. Chat assembles all 1,000 fragments in your browser.",
       ),
       f(
         "p",
         "",
         "Drag a giraffe to turn it or tap to spin. Open the three dots to inspect its bytes or save a PNG. Choose Hide background for a transparent export. Select any trait to find matching giraffes. Click ChewMod to see all 1,000.",
       ),
-      f("b", "", "396,704,640 bytes \xB7 Q4_K_M \xB7 SHA-256"),
+      f("b", "", "512,000 bytes \xB7 Genesis Q8 \xB7 SHA-256"),
       f("code", "dim", me),
       f(
         "p",

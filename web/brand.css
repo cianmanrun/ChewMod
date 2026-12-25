@@ -88,3 +88,11 @@
  #contents #fullArchive{display:none}
 }
 #library #reader #findGiraffe{display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:12px;margin:18px 0}#library #reader #findGiraffe label{margin:0;width:auto}#library #reader #findGiraffe input{margin:0;width:100px}#library #reader #findGiraffe button{margin:0}
+
+#banner .brainSelector{flex-basis:100%;display:flex;gap:4px;margin:2px 0 7px}
+#banner .brainSelector button{font:600 clamp(11px,1.1cqw,14px)/1.2 Inter,Arial,sans-serif;letter-spacing:-.025em;border-radius:6px;padding:8px 12px;border:1px solid #ccc;white-space:nowrap}
+#banner .brainSelector button[aria-pressed=true]{background:#151515;color:#ffca52;border-color:#151515}
+#banner .brainSelector button:hover:enabled{border-color:#b67c04}
+#gemmaTerms{font:12px/1.6 Inter,Arial,sans-serif;text-align:center;margin:9px 0}
+#gemmaTerms a,#gemmaTerms button{text-decoration:underline;font:inherit;color:inherit}
+#gemmaTerms[hidden]{display:none}

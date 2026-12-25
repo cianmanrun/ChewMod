@@ -1,3 +1,10 @@
+ChewMod Genesis uses a quantized derivative of Karpathy's TinyStories checkpoint.
+Model source https://huggingface.co/ggml-org/models/blob/main/tinyllamas/stories260K.gguf
+Training code and project https://github.com/karpathy/llama2.c
+Advanced downloads a third-party Gemma GGUF separately, subject to the Gemma terms.
+https://ai.google.dev/gemma/terms
+
+Upstream source notices follow.
 Noshi BAWK · Litecoin edition
 Includes @wllama/wllama-compat 4.0.0 (MIT). Runtime adapted by Noshi to use verified local WebAssembly only.
 

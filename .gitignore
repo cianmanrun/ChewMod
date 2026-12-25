@@ -5,3 +5,10 @@ __pycache__/
 .env.*
 .DS_Store
 Thumbs.db
+
+/publication/target/
+/recovered/
+*.dpapi
+*.seed
+*.wallet
+*.signed

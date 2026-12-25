@@ -54,18 +54,8 @@
     }
     return l;
   }
-  async function Ne(e) {
-    return JSON.parse(await (await Ie(e)).text());
-  }
-  const bt = {
-      parts: [
-        "0339fac890b3390156039a5c24b619f52c2b7945b1b150658b62bfc905c7186ei0",
-      ],
-      size: 73667,
-      sha256:
-        "74f35d249fd5881f8dafb0e6c87dd0d13a2ea3133552347b9a3d1bd72709a0d4",
-    },
-    jt = "565540ab03121f831848633ba5ee49603bf5e0625c6feec0b9f65d2e8157c4ebi0",
+  const runtime = [{"filename":"wllama.mjs","parts":["b6f34a4dcefb9f007451faf1cd803db8076f9bb1331e4f927fb784e46ec0dff3i0"],"zip":true,"size":119435,"sha256":"ccfebd604d9c618523c96491b6e2732488ef43a72be814f1f8bc7d1d79aa9643"},{"filename":"llama.wasm","parts":["002461e691e34b131a6e63ae2d7e66bd5e881b0005d0860fff8afc253de2b27ei0","514e55a1aec281a36c897df1cd1c8350ab3833f846538799546659d64379256di0","e4699e231448fb7d60052736790762287160d96edd81aab77f4109ba1576f566i0","39724d81b8e79a6cd1964c62e83100e52e576b70eebeb90e01633bdf60a0b413i0","70bd05a28ce7d8c18abb4eac7919c298d98b6bda15505bf82c11003658776199i0","c1d1a96dd78759986c8a93e6f480679bdab61a5486718ee53e615e66a8170e7fi0","97b3a3d58869a4d55a8ad3b884c5aafa2e5a20c832e9dc29eaf23f8890d388f5i0","be5af603651ba7da48beaa245b2d564ba8afe7daace3f5c05132d2f7bfd88dc6i0"],"zip":true,"size":10838652,"sha256":"b012436a101ede8c877f2d26644c3181429d4fb8da4fd90c356110d86bfd74a6"},{"filename":"llama-compat.wasm","parts":["c294ef4ab67db1c25e6339ca25556850b49681839bc605fd51a7a98060634736i0","e2cab6db175cb01bfb2e3e4454e374d4336f116ca262161107013e0c052ce43bi0","6dcbd15d02b6614ba1394f4f0e5cd293dce638608c1583bbaef5b6389bb71851i0","92ab79e395602064ea27c8dd218688b89927bf5ddc08b49ccb709f2f5d44c197i0","de13d592634ea3b0dd7e82d8c1093b0c3ecbfb77967addbfccc776dcbf5f0f82i0","5dac50cb64301261b9112ea8e49cb8f042d53b5b532a3959a43c66f8208be083i0","4128c0410083bf007f4c791a5e9665a419262e9cee14c5bd4c6c1a11535854a9i0","2ca025b38a1902e0bf47bbf5958c15d47f9458258527a32477c9863597166991i0","0b08d40903a9c03ab2646d352da1cbcaa3305a96eb0c0e6053a6bc193986b737i0","fc0cfe14bada3b2d258ad56be95495062990070f3d63c267656b612db5645115i0","de42950e145fd14da8a6afaeb3cfa9349e7019e55f3ee48a39c24a942ac208c6i0","4b65112d276dc00b6491c51aeef5588354f01ea163cc0a2dec648f1eae44b623i0","044f0c479f8d6f06034283d9a9386c4dd5b4977a3eb6f8d676e1991b110bf499i0"],"zip":true,"size":17641894,"sha256":"6c5445f579a152c19ccad65aacebb57084d1db2f1b87ad473fa3acc0051ac72f"}];
+  const jt = "565540ab03121f831848633ba5ee49603bf5e0625c6feec0b9f65d2e8157c4ebi0",
     Dt = `<!doctype html>
 <html data-embedded="yes" data-parent="565540ab03121f831848633ba5ee49603bf5e0625c6feec0b9f65d2e8157c4ebi0" data-map="0339fac890b3390156039a5c24b619f52c2b7945b1b150658b62bfc905c7186ei0" data-digest="74f35d249fd5881f8dafb0e6c87dd0d13a2ea3133552347b9a3d1bd72709a0d4" lang="en" data-type="software">
 <head>
@@ -131,28 +121,10 @@
 <script defer src="/content/ddef4047179964ec113e99611fdb43d3b0b7525d1f6e6a59cb88ff083bbe1a31i0"><\/script>
 </body></html>
 `;
-  let ce, ht;
-  const Me = new Set();
-  async function Kt(e) {
-    if (!ce) {
-      const a = await Ne(bt);
-      if (
-        a.sha256 !== p.sha256 ||
-        a.ids.length !== 1e3 ||
-        a.repairs.length !== 32 ||
-        new Set([...a.ids, ...a.repairs]).size !== 1032
-      )
-        throw Error("Wrong model index.");
-      (ht = await Bawk.getJSON(a.pin, a.digest)), (ce = a);
-    }
-    const n = await Bawk.readGroup(e, ht, ce.ids, ce.repairs);
-    for (const a of n.repaired) Me.add(a);
-    return new Blob(n.chunks);
-  }
   async function Ot() {
     window.TerminalCore ||
-      ((ce ??= await Ne(bt)),
-      (window.TerminalCore = [await Ie(ce.runtime[0])]));
+      (
+      (window.TerminalCore = [await Ie(runtime[0])]));
   }
   const ge = new URLSearchParams(location.search),
     pt = Bawk.collection().items;
@@ -205,50 +177,7 @@
       } catch {}
     }
   });
-  window.TerminalModel = {
-    repo: "p-e-w/Qwen3-0.6B-heretic",
-    revision: "c3d06ae7c45a3af564174fbde6aa64d039235419",
-    base: "p-e-w/Qwen3-0.6B-heretic",
-    file: "p-e-w-Qwen3-0.6B-heretic.Q4_K_M.gguf",
-    size: 396704640,
-    sha256: "d0fa030c5a40e70304429e14e5bf8f7a5980f26663afd87bae451fa5afa0a5c4",
-    conversion: "local llama.cpp b13171 BF16 -> Q4_K_M",
-    blockSize: 12694560,
-    blocks: [
-      "2826b42ae62d69057e6072becbe8345537ce070479a378518be930160ed9e44c",
-      "e1e38d5b07e4a2b92a8b58373484ae11a33f82b40b68c58d1ae2c3691bae2ecd",
-      "d44329ccfcb237c68be33c1bb9c056accbca6a531db242a7de9566976db77487",
-      "e223b0c4723d1e429ffcdf84035d23379f7429e8d6aecdcc1682e795e9cc214d",
-      "fce7e748d02ccf378575da93923d1261c24252107be3651bea301f11ea260e1a",
-      "6760b70714eb6c5a701da4a79a9a2485fcbe9897453d7400c972d3451732652b",
-      "8c47a4ad30658163744466d9e0c77e144c02184d6eac30c00a6fd8db099bc521",
-      "346f20df3a3400f621a546662c1fb6a552bbbdfe059fa196553dedc4775666ef",
-      "747ee4201eddde2d88f6cbea8dd9401399df5aa9f7e94b56e2ccf73ceff91fe9",
-      "ef30be81a0f866951edb338765a6dafa107930fb2765750a8ee27303ef8823fa",
-      "19e7bb71c36b01e3f38c402f3564d2f88a20148cda33ebce078f023fca821776",
-      "865478a99858816ff78c819ab83a5f1999661ca5475890386d6ed36934a61bb5",
-      "78cd0fcbd48b34965342ebe0ca8da21e8f427005b5892a38b2b985f93706e2b5",
-      "2d56ed0e31e6ac8a05c7ac2de450475d19273230310e4b46d8acfc69ccc2342f",
-      "5bebea0ea6f8b2a5938d2281c90621abb70ee09e9347fad1ace525a6190dae3a",
-      "35064daa171d05aa35406931d60f08fa094a9a6b5fbc38bb70ce4efee62db945",
-      "0d6024fedb92d2215bab29c081b7172d9da4c797c85ff5e9c6472e3ec9798154",
-      "d2f3ef2e39a181e207e59d5fd4348f44e1ba70e918f386dc47ad9ec106ceca06",
-      "cd97f688519eb342b9101ddbbc8f3d8ab78c073f2eb7beebb4fc60d6a12869c9",
-      "e3d87fa8a88a7e2fb7f7362814e019998e3ce988ddaab52fa38b60f198e99f76",
-      "127aeca5355b2781d92d41b67e3c9bb7c854ce95a2693567ebc3fb455a02a84b",
-      "d32f21f5f15c4615eee4a9d29ce576122e3eace87bbd726a12ff05426038473a",
-      "f369d4e5dd91fd5d1fb0ebe9feeeb5b8938fb4cf9de5d1b0a40d93de7915b1aa",
-      "377e39e9f975dd8f069365ac6c1f9edd73c447890c7988301c8ff0b6621e736e",
-      "d79cd984624e9a864b37e3ae67af52202d6d5e241dcdb7f9e16865e2b444990d",
-      "2810e3ce7a9f8af5415755081a26625a9d3b55a91cc773c3ace03c71a1d965a1",
-      "9d2b23f259ce31bda8d77e8ded4fd0ab4f662a0b1434628f0e8bfc3f8c5657fe",
-      "7a9a878b95852bdb6fdd49c94dfebaa132b5c244d67510390646a694303251ed",
-      "5f90b5b23fb12822c969665327bfea524c38f4766dd49de3965b52ec179472a3",
-      "c8e93bae7bcb21a99d55fde65e5ee08b74904dee35c59f435a9aeb29946aebf0",
-      "26cb4514417f974bbd86278af544c2a789d9c35cbe98016ad624867c8ade65c9",
-      "ee55c14e0322e6841fc16e4cd8296669a582db462bf56f48b2bda636a3042a9a",
-    ],
-  };
+  window.TerminalModel = {...Brains.genesis};
   window.TerminalArchive = Array.from(document.querySelectorAll("#reader article, #reader section"), node => {
     const chapter = node.closest("article");
     return {
@@ -283,7 +212,7 @@
         try {
           const { Wllama: F, needsCompat: f } = await import(T),
             U = f(),
-            P = await Ie(ce.runtime[U ? 2 : 1]);
+            P = await Ie(runtime[U ? 2 : 1]);
           (w = await l(P, "application/wasm")),
             (B = new F(
               { default: w },
@@ -298,7 +227,7 @@
             )),
             U && B.setCompat({ wasm: w }),
             await B.loadModel([d], {
-              n_ctx: 1024,
+              n_ctx: window.TerminalModel.context,
               n_threads: 1,
               n_parallel: 1,
               n_gpu_layers: 0,
@@ -312,57 +241,18 @@
         }
       });
     }
-    function h({ role: d, content: g }) {
-      if (!["system", "user", "assistant"].includes(d) || typeof g != "string")
-        throw Error("Invalid message.");
-      const T = g.replace(/<(?=\||\/?think>)/gi, "\uFF1C");
-      return (
-        "<|im_start|>" +
-        d +
-        `
-` +
-        T +
-        `<|im_end|>
-`
-      );
-    }
-    async function q(d, g, T) {
-      if (!Array.isArray(d) || d.at(-1)?.role !== "user")
-        throw Error("A user message is required.");
-      const w = d[0].role === "system" ? 1 : 0,
-        B = w ? h(d[0]) : "";
-      let f =
-          h(d.at(-1)) +
-          `<|im_start|>assistant
-<think>
-
-</think>
-
-`,
-        U = 0;
-      for (
-        let m = d.length - 2;
-        m > w &&
-        U < 8 &&
-        !(d[m].role !== "assistant" || d[m - 1].role !== "user");
-        m -= 2
-      ) {
-        const y = h(d[m - 1]) + h(d[m]);
-        if (y.length + f.length > 16384) break;
-        (f = y + f), U++;
-      }
-      let P = d.length - 1 - 2 * U;
-      for (;;) {
+    async function q(d,g,T) {
+      const model=window.TerminalModel;
+      const messages=d.filter(m=>m.role==='user'||m.role==='assistant');
+      let turns=messages.slice(model.advanced?-7:-1);
+      if(turns[0]?.role==='assistant')turns.shift();
+      for(;;){
         T.throwIfAborted();
-        const m = B + f,
-          y = await n.tokenize(m, { addSpecial: !0, parseSpecial: !0 });
-        if (y.length + g <= 1024)
-          return { prompt: m, promptTokens: y.length, dropped: P - w };
-        if (P === d.length - 1)
-          throw Error(
-            "This prompt exceeds the 1,024-token context. Shorten it or reduce the reply limit.",
-          );
-        (f = f.slice(h(d[P]).length + h(d[P + 1]).length)), (P += 2);
+        const prompt=model.advanced ? turns.map(m=>'<start_of_turn>'+(m.role==='user'?'user':'model')+'\n'+m.content.replaceAll('<','＜')+'<end_of_turn>\n').join('')+'<start_of_turn>model\n' : turns.at(-1).content;
+        const tokens=await n.tokenize(prompt,{addSpecial:true,parseSpecial:true});
+        if(tokens.length+g<=model.context)return {prompt,promptTokens:tokens.length,dropped:model.advanced?messages.length-turns.length:0};
+        if(turns.length<3)throw Error('Shorten the prompt or reduce the reply limit. Context: '+model.context+' tokens.');
+        turns.splice(0,2);
       }
     }
     function L(d) {
@@ -385,7 +275,7 @@
           ee = 0,
           me;
         try {
-          const ie = Math.max(1, Math.min(768, Math.trunc(Number(F)) || 128)),
+          const ie = Math.max(1, Math.min(window.TerminalModel.advanced?512:128, Math.trunc(Number(F)) || 128)),
             be = await q(T, ie, g);
           (ee = be.promptTokens),
             P?.({ promptTokens: ee, dropped: be.dropped }),
@@ -398,7 +288,7 @@
               top_k: 20,
               min_p: 0,
               seed: Number(f) >>> 0,
-              stop: ["<|im_end|>", "<|im_start|>", "<think>", "</think>"],
+              stop: window.TerminalModel.advanced?["<end_of_turn>","<start_of_turn>"]:[],
               stream: !0,
               stream_options: { include_usage: !0 },
               abortSignal: g,
@@ -768,7 +658,7 @@
     Pe = location.protocol === "file:",
     Qt = "ChewMod runs locally. The model is distributed as verified web files. There is no ChewMod inscription on Zcash or another blockchain.",
     ft = "ChewMod runs in this browser tab on your CPU. Prompts and replies stay in the tab. Reloading clears the chat.",
-    $t = "ChewMod is an independent browser terminal running a third-party Qwen3 0.6B model. All 1,000 giraffes share the same weights. Open /archive model to inspect the checkpoint.";
+    $t = () => p.name+" runs "+p.model+" locally. Each giraffe carries one of 1,000 Genesis records. Open /archive model for details.";
   function Gt(e) {
     if (
       /^(?:what am i wearing|what are you wearing|which (?:giraffe|character) are you|which fragment are you)[?!.]*$/i.test(
@@ -815,145 +705,7 @@
         n,
       )
     )
-      return $t;
-  }
-  const xt = "You are ChewMod, a local AI assistant. Answer directly and concisely in plain language. No emojis.",
-    Xe =
-      "You are an expert historian and scientist. Answer in one sentence. Ask for clarification when necessary. No emojis.",
-    et =
-      "Ask one brief question to clarify which country and time period the user means. No emojis.",
-    Ct = "Give one relevant sentence from the passage. Do not guess.",
-    Zt = "Answer using the reference only. No emojis.",
-    Yt = [
-      [/\b(zcash|zec|shielded address|shielded memo)\b/i, "Zcash protocol", "Zcash is a digital currency. Shielded transactions use zero-knowledge proofs to verify payments while keeping shielded sender, recipient and amount private. A shielded payment may carry an encrypted memo. Transparent transfers remain public."],
-      [
-        /\bproof[ -]of[ -]work\b|\bpow\b/i,
-        "Bitcoin developer guide",
-        "Proof of work shows that a miner found a block header whose hash meets the network target. Finding one usually takes many attempts. Other nodes can check the hash cheaply.",
-      ],
-      [
-        /\b(cryptographic hash|sha-?256|hash function)\b/i,
-        "NIST glossary",
-        "Secure cryptographic hashes are one-way. No practical inverse exists. You can check a guess by hashing it and comparing the digest.",
-      ],
-      [
-        /\b(litecoin|ltc|scrypt)\b/i,
-        "Litecoin Foundation",
-        "Charlie Lee launched Litecoin in October 2011. It uses Scrypt proof of work and has a supply cap of 84 million LTC.",
-      ],
-      [/\b(chewmod|herd|giraffes)\b/i, "ChewMod", "ChewMod pairs 1,000 giraffes with the 1,000 fragments of a single local language model."],
-    ];
-  function At(e) {
-    if (
-      !(
-        !/^(?:who|what|when|where|why|how|is|are|does|can|explain|define|tell me about)\b/i.test(
-          e,
-        ) ||
-        e.includes(`
-`) ||
-        /\b(?:you|write|translate|code|poem|haiku|today|current|price)\b/i.test(
-          e,
-        )
-      )
-    )
-      return Yt.find(([n, , a]) => a && n.test(e));
-  }
-  function Jt(e, n) {
-    if (
-      !/\b(?:did i (?:give|tell|say|mention|call)|(?:what|which) (?:is|was) my|do you remember)\b/i.test(
-        n,
-      )
-    )
-      return;
-    const a = n
-        .toLowerCase()
-        .match(/[a-z0-9]+/g)
-        .filter(
-          (i) =>
-            !/^(what|which|is|was|my|did|i|give|tell|say|mention|call|do|you|remember|the|to|me|earlier)$/.test(
-              i,
-            ),
-        ),
-      o = e
-        .slice(-16)
-        .reverse()
-        .filter((i) => i.role === "user" && !i.content.endsWith("?")),
-      s = o.find((i) =>
-        a.some((l) =>
-          i.content
-            .toLowerCase()
-            .split(/[^a-z0-9]+/)
-            .includes(l),
-        ),
-      );
-    return (a.length ? s : o[0])?.content.slice(-640);
-  }
-  function Xt(e, n) {
-    let a = n.content,
-      o = xt;
-    const s =
-      /\b(?:it|its|that|those|these|him|her|he|she|they|them|their|there|earlier|previous|above|again|you said|i (?:say|tell|give|ask|said|gave|told)|my (?:name|key|code))\b|^(?:and |but |now |why\b|how so|what about|what else|continue|more\b|go on|expand|rewrite|summarize|translate (?:to|into)|shorter|longer)/i.test(
-        a,
-      );
-    let i = e.length;
-    if (
-      s ||
-      !/^(?:who|what|when|where|how|which|explain|write|name|list|define|translate|give|return|can|is|does|do|are|did|tell|show)\b/i.test(
-        a,
-      )
-    )
-      for (; i >= 2 && e.length - i < 6; ) {
-        const h = e[i - 1];
-        if (
-          h.role !== "assistant" ||
-          (i >= 4 &&
-            h.content.length > 20 &&
-            h.content.trim() === e[i - 3].content.trim())
-        )
-          break;
-        i -= 2;
-      }
-    const l = At(a),
-      c = Jt(e, a);
-    return (
-      l && /^(?:how|why|explain|what does)\b/i.test(a)
-        ? ((o = Zt),
-          (a =
-            "Reference: " +
-            l[2] +
-            `
-Question: ` +
-            a),
-          (i = e.length))
-        : l || c
-          ? ((o = Ct),
-            (a =
-              "Question: " +
-              a +
-              `
-Passage: ` +
-              (l ? l[2] : c)),
-            (i = e.length))
-          : /^who(?:'s|s| is| was) (?:the )?(?:current )?(?:president|prime minister|governor|mayor|chancellor|king|queen)[?.!]*$/i.test(
-                a,
-              )
-            ? ((o = et), (i = e.length))
-            : /^who(?:'s|s| is| was) the \d+(?:st|nd|rd|th) (?:president|prime minister|governor|mayor|chancellor)\b/i.test(
-                a,
-              ) &&
-              ((o = Xe),
-              (a = a
-                .replace(/^who(?:'s|s| is| was)/i, "Who was")
-                .replace(/[.?!]*$/, "?"))),
-      [
-        { role: "system", content: o },
-        ...e.slice(i),
-        { role: "user", content: a },
-      ]
-    );
-  }
-  function en(e, n) {
-    return n === 0.25 && [Xe, et].includes(e[0].content) ? 0.1 : n;
+      return $t();
   }
   let Lt = performance.now(),
     D = [],
@@ -988,38 +740,10 @@ Passage: ` +
     }
   }
   async function tn(e, n) {
-    if ((Me.clear(), Je(0), e && e.size !== p.size))
-      throw Error("Select " + p.file);
-    const a = [];
-    for (const [o, s] of p.blocks.entries()) {
-      const i = o * p.blockSize,
-        l = e ? e.slice(i, i + p.blockSize) : await Kt(o);
-      if (l.size !== Math.min(p.blockSize, p.size - i))
-        throw Error(
-          "Missing or incomplete model block " +
-            (o + 1) +
-            ". Check the gateway and retry.",
-        );
-      const c = await crypto.subtle.digest("SHA-256", await l.arrayBuffer());
-      if (
-        Array.from(new Uint8Array(c), (q) =>
-          q.toString(16).padStart(2, "0"),
-        ).join("") !== s
-      )
-        throw Error(
-          "Hash mismatch in block " +
-            (o + 1) +
-            ". Select the original Q4_K_M file.",
-        );
-      !e && !n && a.push(l),
-        Je(o + 1),
-        (t("loadLabel").textContent = "Verifying\u2026"),
-        t("load").style.setProperty(
-          "--pct",
-          (100 * (o + 1)) / p.blocks.length + "%",
-        );
-    }
-    if (!n) return e || new Blob(a);
+    Je(0);
+    const file=await Brains.load(p,e,x=>Je(x));
+    Je(32);
+    return file;
   }
   async function nn() {
     self.origin === "null" ||
@@ -1044,8 +768,7 @@ Passage: ` +
   function he(e) {
     (t("release").hidden = !R),
       (t("verification").textContent = R
-        ? "1,000 fragments verified" +
-          (Me.size ? " \xB7 " + Me.size + " repaired" : "")
+        ? p.name+" verified"
         : e),
       (t("status").textContent = e),
       (t("terminal").dataset.phase = e),
@@ -1059,10 +782,11 @@ Passage: ` +
       ),
       t("send").classList.toggle("stop", n),
       (t("send").disabled = K && !n);
+    t("importBrain").hidden=R;
     for (const a of ["fresh", "load", "help", "release", "back"])
       t(a).disabled = K;
     t("save").disabled = K || !D.length;
-    for (const a of document.querySelectorAll("#starters button,.again"))
+    for (const a of document.querySelectorAll("#starters button,.again,[data-brain],#importBrain"))
       a.disabled = K;
   }
   async function loadVerifiedWeights(bytes) {
@@ -1081,6 +805,7 @@ Passage: ` +
     if (!(K || R)) {
       if (!crypto.subtle)
         return V("Open ChewMod on localhost or in a secure browser context.");
+      if (p.advanced && !e && !confirm("Download 184.5 MB from Hugging Face? Review the Gemma terms linked below before continuing. Your prompts stay on this device."))return;
       fe(!0), V(""), he("Verifying");
       try {
         await nn();
@@ -1141,19 +866,49 @@ Passage: ` +
   }
   t("release").onclick = nt;
   t("load").onclick = () => (R ? nt() : St());
-  t("filename").textContent = p.file;
-  t("digest").textContent = p.sha256;
   t("hash").onclick = () => $e(t("hash"), p.sha256);
-  t("revision").textContent = p.repo + " @ " + p.revision;
-  t("instructions").textContent = [xt, Xe, et, Ct].join(`
-
-`);
   t("verification").textContent = "Standby";
+  function renderBrain(){
+    for(const el of document.querySelectorAll("[data-brain]"))el.setAttribute("aria-pressed",String(el.dataset.brain===(p.advanced?"advanced":"genesis")));
+    t("filename").textContent=p.file;
+    t("digest").textContent=p.sha256;
+    t("hash").firstChild.data=p.sha256.slice(0,6)+"…"+p.sha256.slice(-4)+" ";
+    t("revision").textContent=p.repo+" @ "+p.revision;
+    t("instructions").textContent=p.advanced?"Gemma instruction format, up to three recent turns. No system prompt.":"Raw story prefix. Every generation starts from your latest line.";
+    t("brainTitle").textContent=p.name+" · "+p.model;
+    t("brainText").textContent=p.advanced?"Google’s instruction model in an Unsloth GGUF. Only its SHA-256 fingerprint is embedded in Genesis. Load the weights separately from Hugging Face or your own file.":"A small story-completion model trained by Andrej Karpathy. All the quantized weights can be rebuilt from the 1,000 giraffe records. Try starting a story rather than asking a question.";
+    t("brainModel").textContent=p.model;
+    t("brainFormat").textContent="GGUF · "+p.label;
+    t("brainHint").textContent=p.model+(p.advanced?" · Chat":" · Continue a story");
+    t("brainSize").textContent=p.advanced?"184.5 MB":"512 KB";
+    t("gemmaTerms").hidden=!p.advanced;
+    t("gemmaLink").href=Brains.url;
+    t("limit").max=p.advanced?512:128;
+    t("limit").dispatchEvent(new Event("input"));
+    for(const el of document.querySelectorAll(".capacity"))el.textContent=p.context.toLocaleString("en-US");
+    const suggestions=p.advanced?["What is Zcash?","Is my chat private?","Write a haiku about a giraffe."]:["Once upon a time","Lily and her dog","One day, a little giraffe"];
+    Array.from(t("starters").children).forEach((el,i)=>el.textContent=suggestions[i]);
+    E.placeholder=p.advanced?"Ask Gemma…":"Start a story…";
+    Vt();
+  }
+  for(const el of document.querySelectorAll("[data-brain]"))el.onclick=async()=>{
+    if(K||Brains[el.dataset.brain].advanced===p.advanced)return;
+    if(D.length && !confirm("Switching brains clears this conversation. Continue?"))return;
+    if(R)await nt();else at();
+    Object.assign(p,Brains[el.dataset.brain]);
+    renderBrain(); V(""); he("Standby");
+  };
+  t("importBrain").onclick=()=>{
+    if(R||K)return V("Unload the model first.");
+    t("file").value="";
+    t("file").onchange=()=>{const file=t("file").files[0];if(file)Ge(file)};
+    t("file").click();
+  };
   function qe() {
     const e = Math.floor((performance.now() - Lt) / 1e3);
     (t("age").textContent = Math.floor(e / 60) + "m " + (e % 60) + "s"),
       (t("context").textContent =
-        document.querySelector(".used").textContent + " / 1,024 tokens"),
+        document.querySelector(".used").textContent + " / "+p.context+" tokens"),
       t("info").showModal(),
       (t("info").scrollTop = 0);
   }
@@ -1196,7 +951,7 @@ Passage: ` +
   function Ze(e, n = "") {
     for (const a of document.querySelectorAll(".stats"))
       (a.querySelector(".used").textContent = e),
-        a.style.setProperty("--used", Math.min(100, (e / 1024) * 100) + "%"),
+        a.style.setProperty("--used", Math.min(100, (e / p.context) * 100) + "%"),
         (a.querySelector(".generated").textContent = tt + " tokens"),
         (a.querySelector(".speed").textContent = n);
   }
@@ -1270,9 +1025,7 @@ Passage: ` +
     i.classList.add("typing"), (u.scrollTop = u.scrollHeight);
     const l = performance.now();
     try {
-      const c = Xt(D, a),
-        h = en(c, +t("temp").value);
-      t("instructions").textContent = c[0].content;
+      const c=[...D,a], h=+t("temp").value;
       const q = await Ve.generate({
           messages: c,
           seed: o,
@@ -1314,11 +1067,6 @@ Passage: ` +
       const F = C(w, "details");
       C(F, "summary", "Details"),
         C(F, "p", L + " tokens \xB7 seed " + o + " \xB7 temp " + h);
-      const f = At(e);
-      if (f) {
-        const m = C(w, "details");
-        C(m, "summary", f[1]), C(m, "p", f[2]);
-      }
       const U = C(w, "button", "Copy");
       (U.onclick = () => $e(U, I)), A.querySelector(".again")?.remove();
       const P = C(w, "button", "Retry");
@@ -1560,39 +1308,26 @@ Passage: ` +
         Ue(),
         oe("/")));
   };
-  const Rt = p.blocks.map((e, n) => {
-    const a = C(t("pieces"), "i");
-    return (a.title = "Group " + (n + 1) + " \xB7 expected " + e), a;
-  });
-  function Je(e, n = !1) {
-    !e && !n && (u.scrollTop = 0),
-      (t("verify").hidden = !0),
-      (t("receiptLine").hidden = !1),
-      (t("starters").hidden = !0),
-      (t("checked").textContent = Math.min(e * 32, 1e3) + " / 1,000 verified"),
-      (t("amount").textContent =
-        (Math.min(e * p.blockSize, p.size) / 1e6).toFixed(1) + " MB"),
-      (t("last").textContent = n
-        ? "Stopped at group " + (e + 1)
-        : e
-          ? "SHA-256  " + p.blocks[e - 1].slice(0, 16) + "\u2026"
-          : "Reading model fragments\u2026"),
-      Rt.forEach(
-        (a, o) =>
-          (a.className =
-            o < e ? "pass" : o === e ? (n ? "failed" : "current") : ""),
-      ),
-      (t("back").disabled = K);
+  const Rt = Array.from({length:32},()=>C(t("pieces"),"i"));
+  function Je(e,failed=false){
+    t("verify").hidden=true;
+    t("receiptLine").hidden=false;
+    t("starters").hidden=true;
+    t("checked").textContent=failed?"Verification failed":e===32?"Verified · SHA-256":p.advanced?"Downloading Gemma":"Reading 1,000 records";
+    t("last").textContent=failed?"Check the file and retry.":e===32?p.sha256.slice(0,20)+"…":p.model;
+    t("amount").textContent=e===32?"":Math.floor(e/32*100)+"%";
+    Rt.forEach((el,j)=>el.className=j<e?"pass":j===e?(failed?"failed":"current"):"");
+    t("load").style.setProperty("--pct",e/32*100+"%");
   }
   function _e() {
     (t("receiptLine").hidden = !0), (t("starters").hidden = !1);
   }
   function Vt() {
-    (t("checked").textContent = "1,000 fragments / SHA-256"),
+    (t("checked").textContent = p.advanced?"Gemma / SHA-256":"1,000 records / SHA-256"),
       (t("amount").textContent = "");
     for (const e of Rt) e.className = "";
   }
-  Vt();
+  renderBrain();
   t("back").onclick = _e;
   t("verify").hidden = Pe;
   t("verify").onclick = () => Ge(null, !1, !0);
