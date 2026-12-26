@@ -130,3 +130,20 @@ class PublicSiteTests(unittest.TestCase):
             self.assertIn(name,chewmod.PUBLIC)
             with zipfile.ZipFile(BytesIO(FILES['chewmod-source.zip'])) as source:
                 self.assertEqual(source.read('ChewMod/web/'+name), (chewmod.WEB/name).read_bytes())
+
+    def test_contract_update_boundary(self):
+        import publish_ca
+        from unittest.mock import patch
+
+        page = chewmod.source(chewmod.ENTRY)
+        self.assertIn('id="contractValue">TBA', page)
+        self.assertNotIn('id="full"', page)
+        self.assertNotIn('id="expand" aria-label="Full screen"', page)
+        self.assertIn(publish_ca.URL.split("?")[0], page)
+        self.assertIn(publish_ca.SIGNAL + "/sse", page)
+        self.assertTrue(publish_ca.valid('So11111111111111111111111111111111111111112'))
+        with patch.object(publish_ca, 'git') as command:
+            for bad in ['not an address', '1'*31, 'z'*44, 'O'*43, '1'*33, '']:
+                with self.assertRaises(SystemExit):
+                    publish_ca.publish(bad)
+            command.assert_not_called()

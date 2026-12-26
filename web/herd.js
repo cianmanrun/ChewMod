@@ -297,29 +297,13 @@
         d && t[u].scrollIntoView({ block: "center" }));
     }
     n("zoom").onclick = () => E(!d);
-    let g = n("expand");
     return (
-      (g.hidden = !document.fullscreenEnabled),
-      (g.onclick = async () => {
-        try {
-          await (document.fullscreenElement
-            ? document.exitFullscreen()
-            : document.documentElement.requestFullscreen());
-        } catch {
-          g.hidden = !0;
-        }
-      }),
-      (document.onfullscreenchange = () =>
-        (g.ariaLabel = g.title =
-          document.fullscreenElement ? "Exit full screen" : "Full screen")),
       new ResizeObserver(v).observe(R),
       {
         reset() {
           b(),
             E(!1),
-            (R.scrollTop = 0),
-            document.fullscreenElement &&
-              document.exitFullscreen().catch(() => {});
+            (R.scrollTop = 0);
         },
         show(r, a, c) {
           let s = i !== r;

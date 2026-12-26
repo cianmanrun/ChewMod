@@ -45,3 +45,9 @@ python -m http.server 8080 --bind 127.0.0.1 --directory preview
 ```
 
 Open http://127.0.0.1:8080/ChewMod/. Use an empty output folder for each build. The original offline files are preserved in `site/`.
+
+### Update the contract address
+
+The header reads only `ca.json` from the separate `runtime` branch. From a checkout with write access to the ChewMod remote, run `python publish_ca.py set MINT` with the public Solana mint or `python publish_ca.py clear` to show TBA. This checks the public key format only. Confirm the mint independently before publishing. Never supply a secret key.
+
+The publisher uses an ordinary fast-forward Git push and checks the public result. Only pushes to main trigger Pages. Active tabs re-read the public GitHub API when an ntfy.sh update arrives, when returning to the page, and every two minutes as a fallback. Only a revision number goes to the public notification relay. The raw file on GitHub is a cacheable fallback. Older revisions cannot roll back an open tab. A network or cache delay can increase delivery time. Offline model inference does not depend on this feed.

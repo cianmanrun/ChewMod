@@ -19,9 +19,9 @@ body>header [aria-pressed=true]:before{display:none}
 body>header #controls{background:var(--mint);color:#203c2a;min-height:42px}
 body>header #controls::before,body>header #controls::after{content:none}
 body>header #controls:hover{background:#c3decb;color:#173622}
-body>header .socialX,body>header #full{order:4;width:40px;min-height:42px;align-items:center;justify-content:center;border-radius:12px}
+body>header .socialX{order:4;width:40px;min-height:42px;align-items:center;justify-content:center;border-radius:12px}
 body>header .socialX{display:flex;order:3}
-body>header nav button:hover:enabled,body>header .socialX:hover,body>header #full:hover{background:#eaebee;color:#121621}
+body>header nav button:hover:enabled,body>header .socialX:hover{background:#eaebee;color:#121621}
 body>header .socialX svg{height:18px;width:18px}
 #terminal:not(.stage) #intro:not(.compact) #banner{min-height:410px;background:transparent;color:var(--white);overflow:clip}
 #terminal:not(.stage) #intro:not(.compact) .poster{margin:0;align-items:flex-start;display:flex;flex-direction:row;justify-content:flex-start;padding:0}
@@ -392,4 +392,56 @@ body:has(#terminal:not([hidden]):is(.stage,:has(.compact))){background-size:cove
  #terminal.stage .boot #checks{min-width:146px}
  #terminal.stage .boot #load{height:36px;width:190px;font-size:12px;gap:5px}
  #terminal.stage .boot #gemmaTerms{line-height:1.4}
+}
+
+/* A single read-only contract disclosure, shared by Terminal and Archive. */
+#contractBox{position:relative;order:1;flex:none;letter-spacing:-.03em}
+#contractTrigger{min-height:40px;padding:0 13px;gap:9px;border:1px solid #d8dbe1;border-radius:12px;font:500 13px var(--mono);letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
+#contractTrigger:disabled{opacity:1;color:#535962}
+#contractTrigger:hover:enabled,#contractTrigger[aria-expanded=true]{background:#e8e9ec;color:#172c20}
+#contractTrigger .key{font-weight:650;font-size:11px;letter-spacing:.01em}
+#contractValue{border-left:1px solid #c7cbd2;padding-left:9px}
+#contractPanel{position:absolute;right:0;top:calc(100% + 19px);width:min(344px,calc(100vw - 30px));padding:17px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 28px #06091b30;text-align:left;color:var(--ink);z-index:5}
+#contractPanel small{font:500 12px var(--mono);color:var(--dim)}
+#contractAddress{display:block;font:500 14px/1.6 var(--mono);user-select:all;overflow-wrap:anywhere;margin:9px 0 14px}
+#contractCopy{width:100%;background:var(--mint);border-radius:10px;min-height:38px;font:600 12px var(--mono);color:#203c2a}
+#contractCopy:hover{background:#c3decb}
+#controls svg{display:none}
+@media(max-width:1110px){
+ body>header nav{position:static;transform:none;margin-left:auto}
+ body>header .spacer{display:none}
+ body>header #contractBox{margin-left:auto}
+ body>header:has(#controls[hidden]) .socialX{margin-left:0}
+}
+@media(max-width:890px){
+ body>header #restart strong{display:none}
+}
+@media(max-width:760px){
+ body>header #controls{margin-left:0}
+ body>header nav{margin-left:0}
+ #contractTrigger{min-height:35px;border-radius:10px;font-size:11px;gap:6px;padding:0 9px}
+ #contractValue{padding-left:6px}
+}
+@media(max-width:590px){
+ body>header{gap:3px;padding-inline:7px}
+ body>header nav button{padding-inline:6px}
+ body>header #controls{padding:0;width:33px;flex:none;gap:0}
+ #controls svg{display:block;width:17px;height:17px}
+ #controls span{display:none}
+ #contractPanel{position:fixed;top:72px;right:var(--edge);width:min(344px,calc(100vw - var(--edge)*2))}
+}
+@media(max-width:455px){
+ body>header .socialX{width:27px}
+ #contractTrigger{padding:0 6px;gap:4px}
+ #contractTrigger .key{font-size:10px}
+ #contractValue{padding-left:4px}
+ #contractTrigger:enabled #contractValue{font-size:10px}
+}
+@media(max-width:375px){
+ #contractTrigger:enabled #contractValue{display:none}
+ #contractTrigger:enabled:after{content:"";width:6px;height:6px;border-radius:50%;background:#43845b}
+ body>header{gap:2px;padding-inline:5px}
+ body>header nav button{padding-inline:4px}
+ body>header #controls,body>header .socialX{width:28px}
+ #contractTrigger{padding:0 5px}
 }

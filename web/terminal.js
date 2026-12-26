@@ -104,7 +104,6 @@ main .herd-logo.wordmark:after{content:"_"}
    <button data-random title="Random giraffe" aria-label="Random giraffe"><svg viewBox="0 0 24 24"><path d="M2 6h3q3 0 5 3m4 6q2 3 5 3h3m-3-3 3 3-3 3M2 18h3C11 18 13 6 19 6h3m-3-3 3 3-3 3"/></svg><span>Random</span></button>
    <button id="filter" aria-label="Find and filter giraffes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></svg><span>Filter</span></button>
    <button id="zoom" aria-label="Larger giraffes" title="Larger giraffes"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path id="plus" d="M10 7v6"/></svg></button>
-   <button id="expand" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
    <button id="guide" aria-label="About ChewMod" title="About ChewMod" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg></button>
   </nav>
  </header>
@@ -1308,11 +1307,6 @@ main .herd-logo.wordmark:after{content:"_"}
     !t("terminal").hidden && u === A && ze(!1), ke("#terminal");
   };
   Ue();
-  t("full").hidden = !document.fullscreenEnabled;
-  t("full").onclick = () =>
-    document.fullscreenElement
-      ? document.exitFullscreen()
-      : document.documentElement.requestFullscreen();
   function ot() {
     for (const e of document.querySelectorAll("input[type=range]"))
       (e.previousElementSibling.textContent = (+e.value).toFixed(
@@ -1469,4 +1463,146 @@ main .herd-logo.wordmark:after{content:"_"}
     setTimeout(cleanup,delay+80);
     delay+=70;
   }
+})();
+
+// This file is public and read-only. Only a Git push can change the address.
+(() => {
+  const box = document.getElementById("contractBox");
+  const trigger = document.getElementById("contractTrigger");
+  const label = document.getElementById("contractValue");
+  const panel = document.getElementById("contractPanel");
+  const full = document.getElementById("contractAddress");
+  const copy = document.getElementById("contractCopy");
+  const url = "https://raw.githubusercontent.com/cianmanrun/ChewMod/refs/heads/runtime/ca.json";
+  let revision = 0, timer, request, failures = 0, feedback;
+
+  function valid(value) {
+    const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    if (typeof value !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value)) return false;
+    let n = 0n;
+    for (const c of value) n = n * 58n + BigInt(alphabet.indexOf(c));
+    return (n ? Math.ceil(n.toString(2).length / 8) : 0) + value.match(/^1*/)[0].length === 32;
+  }
+
+  function toggle(open) {
+    if (panel.hidden === !open) return;
+    if (!open) {
+      clearTimeout(feedback);
+      copy.textContent = "Copy address";
+    }
+    panel.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+  }
+  trigger.onclick = () => toggle(panel.hidden);
+  document.addEventListener("pointerdown", e => { if (!box.contains(e.target)) toggle(false); });
+  document.addEventListener("focusin", e => { if (!box.contains(e.target)) toggle(false); });
+  box.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !panel.hidden) {
+      e.stopPropagation();
+      toggle(false);
+      trigger.focus();
+    }
+  });
+  copy.onclick = async () => {
+    const address = full.textContent;
+    if (!valid(address)) return;
+    try {
+      await navigator.clipboard.writeText(address);
+      if (address !== full.textContent) return;
+      copy.textContent = "Copied";
+    } catch {
+      if (address !== full.textContent) return;
+      const range = document.createRange();
+      range.selectNodeContents(full);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      copy.textContent = "Select and copy";
+    }
+    clearTimeout(feedback);
+    feedback = setTimeout(() => {copy.textContent = "Copy address";}, 1800);
+  };
+
+  function apply({address, revision: next}) {
+    if (!Number.isSafeInteger(next) || next <= 0 || !(address === null || valid(address))) throw Error("Invalid address record");
+    if (next <= revision) return;
+    revision = next;
+    box.dataset.revision = String(next);
+    full.textContent = address || "";
+    label.textContent = address ? address.slice(0,4) + "…" + address.slice(-4) : "TBA";
+    trigger.title = address || "Contract address to be announced";
+    trigger.disabled = !address;
+    copy.textContent = "Copy address";
+    if (!address) toggle(false);
+  }
+
+  const api = "https://api.github.com/repos/cianmanrun/ChewMod/contents/ca.json?ref=runtime";
+  let stream, queued = false, lastHint = 0, target = 0, retries = 0;
+  async function read(source) {
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 5000);
+    try {
+      const response = await fetch(source, {
+        cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer", redirect:"error",
+        headers: {Accept:"application/vnd.github.raw+json"}, signal:abort.signal
+      });
+      if (!response.ok) throw Error("Address unavailable");
+      apply(await response.json());
+    } finally {clearTimeout(timeout);}
+  }
+
+  async function refresh() {
+    clearTimeout(timer);
+    if (document.hidden || !navigator.onLine) return;
+    if (request) {queued = true; return;}
+    request = true;
+    let delay = 120000;
+    try {
+      try {await read(api + "&check=" + Date.now());}
+      catch {await read(url);}
+      failures = 0;
+      if (revision < target && retries++ < 2) delay = 1400;
+    } catch {
+      failures = Math.min(failures+1, 5);
+      delay = Math.min(60000,2000*2**failures);
+      if (!revision) {
+        label.textContent = "—";
+        trigger.title = "Contract address unavailable. Retrying automatically.";
+      }
+    } finally {
+      request = false;
+      if (!document.hidden && navigator.onLine) timer = setTimeout(refresh, queued ? 50 : delay);
+      queued = false;
+    }
+  }
+
+  // The stream is untrusted. Ignore address data and only fetch the pinned repository file.
+  function resume() {
+    clearTimeout(timer);
+    if (document.hidden || !navigator.onLine) {
+      stream?.close();
+      stream = null;
+      return;
+    }
+    if (!stream && window.EventSource) {
+      stream = new EventSource("https://ntfy.sh/chewmod-runtime-8b392661719247a5a2ccb7c9/sse?since=30s");
+      stream.onmessage = e => {
+        try {
+          const event = JSON.parse(e.data);
+          const next = Number(event.message);
+          if (event.event !== "message" || !Number.isSafeInteger(next) || next <= revision ||
+              Date.now()-lastHint < 5000) return;
+          lastHint = Date.now();
+          target = next;
+          retries = 0;
+          refresh();
+        } catch {}
+      };
+    }
+    refresh();
+  }
+  document.addEventListener("visibilitychange", resume);
+  window.addEventListener("online", resume);
+  window.addEventListener("offline", resume);
+  window.addEventListener("pageshow", e => {if (e.persisted) resume();});
+  resume();
 })();
