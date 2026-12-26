@@ -41,10 +41,15 @@ class Links(HTMLParser):
 
 class PublicSiteTests(unittest.TestCase):
     def test_site(self):
+        for prefix in ('', '/ChewMod'):
+            with self.subTest(prefix=prefix):
+                self.check_deployment(prefix)
+
+    def check_deployment(self, prefix):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            base = root/'ChewMod'
-            build_pages.build('/ChewMod', base)
+            base = root/prefix.lstrip('/')
+            build_pages.build(prefix, base)
             manifest = json.loads((base/'chewmod/chewmod-model.json').read_bytes())
             raw = (base/'chewmod/genesis.bin').read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), manifest['sha256'])
@@ -64,7 +69,7 @@ class PublicSiteTests(unittest.TestCase):
                         self.assertIn(target.scheme, ('https','data'))
                         continue
                     if target.path:
-                        self.assertTrue(target.path.startswith('/ChewMod/'), url)
+                        self.assertTrue(target.path.startswith(prefix+'/'), url)
                         dest = root/target.path.lstrip('/')
                         self.assertTrue(dest.is_file() or (dest/'index.html').is_file(),url)
                     if target.fragment and not target.path:

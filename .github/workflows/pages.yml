@@ -30,7 +30,7 @@ jobs:
       - name: Check the 1,000 distinct 3D portraits
         run: node render-herd.mjs --test
       - name: Build the static project site
-        run: python3 -B build_pages.py --base /ChewMod
+        run: python3 -B build_pages.py --base /
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

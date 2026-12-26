@@ -1,12 +1,12 @@
 # ChewMod
 
-[Open the terminal](https://cianmanrun.github.io/ChewMod/) · [Full directory](https://cianmanrun.github.io/ChewMod/directory.html) · [Project files](https://cianmanrun.github.io/ChewMod/#archive-files)
+[Open the terminal](https://chewmod.one/) · [Full directory](https://chewmod.one/directory.html) · [Project files](https://chewmod.one/#archive-files)
 
 **Two public brains. A private conversation.**
 
 ChewMod runs two different language models in the browser. **TinyStories** is a tiny story-completion network. Its full quantized weights, vocabulary, 1,000 portraits and offline rendering code can be recovered from the 512 KB CW3 archive. **Gemma 3** uses Google's 270M instruction-tuned model in a separate 184.5 MB [Unsloth GGUF](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF). Only its SHA-256 fingerprint is in the first record. Review the [Gemma terms](https://ai.google.dev/gemma/terms) and [use policy](https://ai.google.dev/gemma/prohibited_use_policy) before loading it. Prompts stay in the tab. The hosting and download providers can see ordinary file requests.
 
-**All 1,000 Genesis records are confirmed on Zcash mainnet.** We recovered the complete 512,000-byte archive from 32 transactions and matched its SHA-256 to the website copy. [Look up a giraffe’s Zcash transaction](https://cianmanrun.github.io/ChewMod/#archive-zcash) or [download all confirmed transaction IDs](https://cianmanrun.github.io/ChewMod/chewmod/txids.txt). The [format, independent recovery and proof tests](ZCASH.md) describe the 1,000 zero-value Sapling records and their public archive viewing key. Never send funds to archive receivers. Using either model does not require a wallet or an API key.
+**All 1,000 Genesis records are confirmed on Zcash mainnet.** We recovered the complete 512,000-byte archive from 32 transactions and matched its SHA-256 to the website copy. [Look up a giraffe’s Zcash transaction](https://chewmod.one/#archive-zcash) or [download all confirmed transaction IDs](https://chewmod.one/chewmod/txids.txt). The [format, independent recovery and proof tests](ZCASH.md) describe the 1,000 zero-value Sapling records and their public archive viewing key. Never send funds to archive receivers. Using either model does not require a wallet or an API key.
 
 ![ChewMod terminal](preview.png)
 
@@ -40,11 +40,11 @@ The main branch workflow checks the untouched archive against its SHA-256 manife
 To preview the Pages layout from a fresh checkout:
 
 ```sh
-python -B build_pages.py --out preview/ChewMod --base /ChewMod
+python -B build_pages.py --out preview --base /
 python -m http.server 8080 --bind 127.0.0.1 --directory preview
 ```
 
-Open http://127.0.0.1:8080/ChewMod/. Use an empty output folder for each build. The original offline files are preserved in `site/`.
+Open http://127.0.0.1:8080/. Use an empty output folder for each build. The original offline files are preserved in `site/`.
 
 ### Update the contract address
 

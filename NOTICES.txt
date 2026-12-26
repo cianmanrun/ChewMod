@@ -5,7 +5,7 @@ Gemma 3 uses a separate third-party GGUF, subject to the Gemma terms.
 https://ai.google.dev/gemma/terms
 
 ChewMod 0.3.0 · Model and software credits
-Website https://cianmanrun.github.io/ChewMod/
+Website https://chewmod.one/
 Source https://github.com/cianmanrun/ChewMod
 The CW3 release combines quantized TinyStories weights with original ChewMod artwork.
 The optional Gemma GGUF is provided separately by Unsloth through Hugging Face.
